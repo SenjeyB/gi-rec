@@ -71,6 +71,15 @@ class CommunityAssumptionsTest(unittest.TestCase):
         audit_community_sim(sim)
         self.assertFalse(sim["team"][0]["kqmArt"])
 
+    def test_artifact_review_applies_only_to_the_reviewed_member(self):
+        sim = self.simulation()
+        sim["team"][0].update(kqmArtOverride=True, total={"er": 0.95102}, subs={})
+        sim["team"][1].update(total={"er": 0.95102}, subs={})
+        audit_community_sim(sim)
+        self.assertTrue(sim["team"][0]["kqmArt"])
+        self.assertFalse(sim["team"][1]["kqmArt"])
+        self.assertEqual(sim["team"][0]["total"], {"er": 0.95102})
+
     def test_craft_weapon_compensation_also_applies_to_odette(self):
         sim = self.simulation()
         sim["team"][0]["name"] = "odette"

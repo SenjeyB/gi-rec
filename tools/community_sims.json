@@ -79793,13 +79793,14 @@
       "hp%": 0.07936
      },
      "mods": {},
-     "kqmArt": false,
+     "kqmArt": true,
      "lvl": 90,
      "talents": [
       10,
       10,
       10
-     ]
+     ],
+     "kqmArtOverride": true
     },
     {
      "name": "linnea",
@@ -82890,13 +82891,14 @@
      },
      "total": null,
      "mods": {},
-     "kqmArt": false,
+     "kqmArt": true,
      "lvl": 90,
      "talents": [
       10,
       10,
       10
-     ]
+     ],
+     "kqmArtOverride": true
     },
     {
      "name": "linnea",

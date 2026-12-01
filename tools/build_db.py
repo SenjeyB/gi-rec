@@ -358,7 +358,10 @@ def audit_community_sim(sim: dict) -> dict:
                 member[key] = value
             else:
                 member.pop(key, None)
-        member["kqmArt"] = kqm_artifacts(member.get("subs") or {}, member.get("sets"), member.get("rollCounts")) and not unknown and not member.get("total")
+        member["kqmArt"] = member.get("kqmArtOverride") is True or (
+            kqm_artifacts(member.get("subs") or {}, member.get("sets"), member.get("rollCounts"))
+            and not unknown and not member.get("total")
+        )
     if sim.get("reconstructed"):
         sim["assumed"] = True
     elif any(m.get("weaponProxy") for m in members):

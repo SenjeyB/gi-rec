@@ -346,8 +346,13 @@ def main():
     for sim in sims:
         if args.reviewed and not sim.get("reconstructed"):
             sim["assumed"] = False
-        if merged.get(sim["key"], {}).get("assumed") is False:
+        existing = merged.get(sim["key"], {})
+        if existing.get("assumed") is False:
             sim["assumed"] = False
+        overrides = {m["name"] for m in existing.get("team", []) if m.get("kqmArtOverride") is True}
+        for member in sim["team"]:
+            if member["name"] in overrides:
+                member["kqmArtOverride"] = True
         merged[sim["key"]] = sim
     for sim in merged.values():
         audit_community_sim(sim)
