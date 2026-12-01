@@ -325,6 +325,12 @@ def audit_community_sim(sim: dict) -> dict:
                 and close(member.get("mods", {}).get("atk%", 0), 0.32)):
             replace_weapon(member, "bladeofatonement", 5)
             allocate(member, "bladeofatonement", {"em": 128, "atk%": 0.32})
+        if (legacy and member["name"] == "linnea" and proxy["weapon"] == "slingshot"
+                and proxy["refine"] == 5 and close(member.get("mods", {}).get("em", 0), 128)
+                and close(member.get("mods", {}).get("cr", 0), -0.036)
+                and re.search(r'linnea\s+add\s+weapon[^\n]*#\s*new bp bow', config, re.I)):
+            replace_weapon(member, "jadevista", 1)
+            allocate(member, "jadevista", {"em": 128, "cr": -0.036})
         if (supported and member["name"] == "odette" and proxy["weapon"] == "lionsroar"
                 and re.search(r"odette\s+add\s+stats[^\n]*ивент\s*[рr]\s*5", config, re.I)):
             em = member.get("mods", {}).get("em", 0)

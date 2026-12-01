@@ -31,6 +31,7 @@ FOUR_STAR_MAIN = {"hp%": 0.348, "atk%": 0.348, "def%": 0.435, "em": 139.3,
                   "er": 0.387, "cr": 0.232, "cd": 0.464, "heal": 0.268,
                   **{s: 0.348 for s in ("pyro%", "hydro%", "cryo%", "electro%", "anemo%", "geo%", "dendro%")},
                   "phys%": 0.435}
+FIXED_MAIN = {"hp": (4780, 3571), "atk": (311, 232)}
 
 
 def workbook_cells(path, sheet_names=None, first_only=False):
@@ -218,7 +219,9 @@ def normalize_result(result, names):
         for stat, value in values:
             slot["sum"][stat] += value
         stat_keys = {s for s, _ in values}
-        if stat_keys == SUB_KEYS or (stat_keys <= SUB_KEYS and len(stat_keys) >= 5 and {"cr", "cd"} <= stat_keys):
+        fixed_main = [(stat, value) for stat, value in values if value in FIXED_MAIN.get(stat, ())]
+        has_substats = stat_keys == SUB_KEYS or (stat_keys <= SUB_KEYS and len(stat_keys) >= 5 and {"cr", "cd"} <= stat_keys)
+        if has_substats and not fixed_main:
             for stat, value in values:
                 slot["subs"][stat] += value
             for stat, expr in STAT_RE.findall(match[2]):
@@ -228,8 +231,7 @@ def normalize_result(result, names):
             continue
         pieces, extras = [], []
         for stat, value in values:
-            if (stat == "hp" and min(abs(value - n) for n in (4780, 3571)) < 0.001
-                    or stat == "atk" and min(abs(value - n) for n in (311, 232)) < 0.001):
+            if (stat, value) in fixed_main:
                 continue
             matched = False
             bases = [MAIN_VALUE.get(stat), FOUR_STAR_MAIN.get(stat)]
@@ -247,6 +249,8 @@ def normalize_result(result, names):
         if len(pieces) == 3 and not slot["main"]:
             slot["main"] = pieces
             values = extras
+        elif fixed_main and re.search(r"(?:#|//)\s*main\b", raw, re.I):
+            slot["unparsedMain"] = True
         for stat, value in values:
             slot["mods"][stat] += value
 
@@ -265,7 +269,7 @@ def normalize_result(result, names):
         subs = {s: _rolls(s, v) for s, v in slot["subs"].items()}
         total = None
         if not slot["main"]:
-            if slot["subs"]:
+            if slot["subs"] and not slot.get("unparsedMain"):
                 total = {s: round(v, 6) for s, v in sorted(slot["subs"].items())}
             else:
                 total = {s: round(v, 6) for s, v in sorted(slot["sum"].items())}

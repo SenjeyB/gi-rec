@@ -117,6 +117,34 @@ class CommunityAssumptionsTest(unittest.TestCase):
         self.assertEqual(member["mods"], {"atk%": 0.32, "em": 128})
         self.assertFalse(member["kqmArt"])
 
+    def test_jade_vista_proxy_in_main_stats_does_not_count_as_artifact_rolls(self):
+        from import_community_sims import normalize_result
+
+        result = {
+            "sim_version": "859270fe6e133da958d9fb01b88b128952c10bb3",
+            "statistics": {"dps": {"mean": 200339}},
+            "target_details": [{}],
+            "character_details": [
+                {"name": "linnea", "weapon": {"name": "slingshot", "refine": 5}},
+                {"name": "zibai"}, {"name": "columbina"}, {"name": "illuga"},
+            ],
+            "config_file": (
+                'linnea add weapon="slingshot" refine=5 lvl=90/90; # new bp bow\n'
+                "linnea add stats hp=4780 atk=311 def%=0.583 def%=0.583 cd=0.622 em=128 cr=-0.036; #main\n"
+                "linnea add stats def%=0.062*8 def=19.68*2 hp=253.94*2 hp%=0.0496*2 atk=16.54*2 "
+                "atk%=0.0496*2 er=0.0551*2 em=19.82*2 cr=0.0331*9 cd=0.0662*9;"
+            ),
+        }
+        names = {m["name"]: {"name": m["name"]} for m in result["character_details"]}
+        sim = normalize_result(result, names)
+        linnea = sim["team"][0]
+        self.assertEqual((linnea["weapon"], linnea["refine"]), ("jadevista", 1))
+        self.assertEqual(linnea["main"], ["def%", "def%", "cd"])
+        self.assertEqual(linnea["subs"]["em"], 2)
+        self.assertEqual(linnea["modifierSources"][0]["stats"], {"em": 128, "cr": -0.036})
+        self.assertTrue(linnea["kqmArt"])
+        self.assertEqual(audit_community_sim(copy.deepcopy(sim)), sim)
+
     def test_party_bonus_requires_a_source_in_the_team(self):
         sim = self.simulation()
         sim["team"][1]["mods"] = {"em": 101}
