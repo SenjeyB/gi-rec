@@ -36,6 +36,8 @@
     "sourceReal": "Real clears only",
     "title": "Settings",
     "willingToObtain": "Willing to obtain:",
+    "decreaseAcquisitionLimit": "Decrease acquisition limit",
+    "increaseAcquisitionLimit": "Increase acquisition limit",
     "characters_0": "0 characters",
     "characters_1": "1 character",
     "characters_2": "2 characters",

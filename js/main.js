@@ -129,7 +129,8 @@ function updateFilterHint() {
     if (input) input.hidden = !show;
     if (label) label.hidden = !show;
   };
-  showField("mode", recommendations);
+  const acquisitionLimit = document.getElementById("acquisition-limit");
+  if (acquisitionLimit) acquisitionLimit.hidden = view !== "#recommendations";
   showField("cons-mode", best && !available);
   showField("five-mode", best && !available);
   const proposals = document.getElementById("recommendation-options");

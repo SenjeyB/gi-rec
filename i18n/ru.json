@@ -36,6 +36,8 @@
     "sourceReal": "Только реальные прохождения",
     "title": "Настройки",
     "willingToObtain": "Готов получить:",
+    "decreaseAcquisitionLimit": "Уменьшить лимит",
+    "increaseAcquisitionLimit": "Увеличить лимит",
     "characters_0": "0 персонажей",
     "characters_1": "1 персонажа",
     "characters_2": "2 персонажей",

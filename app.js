@@ -9,6 +9,8 @@ import { openSheet } from './js/sheet.js';
 import { comparisonBaseline, buildDifferences } from './js/acquisitions.js';
 import { MIN_FLEX_TEAMS, flexibleTeams } from './js/tierlist.js';
 
+const MAX_ACQUISITIONS = 4;
+
 let WEAPON_NAMES = {};
 let SET_NAMES = {};
 let detailOptions = () => ({});
@@ -558,22 +560,39 @@ export async function start(ctx){
   renderOwnedCharacters();
 
   const modeEl = document.getElementById('mode');
+  const decrease = document.getElementById('acquisition-decrease');
+  const increase = document.getElementById('acquisition-increase');
   try{
     const savedMode = localStorage.getItem('settingMode'); if(savedMode) modeEl.value = savedMode;
   }catch{}
-  const budgetValue = ()=> Math.min(48,Math.max(0,parseInt(modeEl.value,10)||0));
-  modeEl.value = String(budgetValue());
+  const budgetValue = ()=> Math.min(MAX_ACQUISITIONS,Math.max(0,Math.trunc(modeEl.valueAsNumber || 0)));
+  const syncBudget = ()=>{
+    const value = budgetValue();
+    if(modeEl.value !== '') modeEl.value = String(value);
+    decrease.disabled = value === 0;
+    increase.disabled = value === MAX_ACQUISITIONS;
+    return value;
+  };
+  modeEl.value = String(syncBudget());
   const updateBudget = ()=>{
-    modeEl.value = String(budgetValue());
+    modeEl.value = String(syncBudget());
     try{ localStorage.setItem('settingMode',modeEl.value); }catch{}
     renderActiveView();
   };
   let budgetTimer;
   modeEl.addEventListener('input', ()=>{
     clearTimeout(budgetTimer);
+    syncBudget();
     if(modeEl.value !== '') budgetTimer = setTimeout(updateBudget,100);
   });
   modeEl.addEventListener('change', ()=>{ clearTimeout(budgetTimer); updateBudget(); });
+  for(const [button, step] of [[decrease,-1], [increase,1]]){
+    button.addEventListener('click', ()=>{
+      clearTimeout(budgetTimer);
+      modeEl.value = String(budgetValue() + step);
+      updateBudget();
+    });
+  }
 
   for(const [id, group] of [['macro-free','free'], ['macro-4star','four'], ['macro-standard','standard'], ['macro-all','all']]){
     document.getElementById(id)?.addEventListener('click', ()=> draft.addAll(groupKeys(group)));
@@ -608,7 +627,7 @@ export async function start(ctx){
   function renderRecommendations(){
     viewControls().innerHTML = '';
     const owned = getOwned();
-    const mode = parseInt(modeEl.value||'1',10);
+    const mode = budgetValue();
     const pred = makeFilterPredicate('main');
     const active = filterActive('main');
     const base = computeSuggestions(parsedTeams, owned, mode);
@@ -935,7 +954,6 @@ export async function start(ctx){
   function renderTier(){
     viewControls().innerHTML = '';
     const owned = getOwned();
-    const mode = parseInt(modeEl.value||'1',10);
     const content = document.getElementById('view-content');
     content.innerHTML = '';
 
@@ -1008,7 +1026,7 @@ export async function start(ctx){
     const sortMode = select.value || 'best';
     const displayMode = displaySelect.value || 'not-owned';
     const pred = makeFilterPredicate('main');
-    const tierData = buildTierlist(names, teamsByMember, owned, mode, sortMode, displayMode).filter(item=> pred(item.name));
+    const tierData = buildTierlist(names, teamsByMember, owned, MAX_ACQUISITIONS, sortMode, displayMode).filter(item=> pred(item.name));
 
     const wrap = createEl('div');
     const area = createEl('div'); area.id = 'tierlist'; area.className = 'tier-grid';
@@ -1019,8 +1037,6 @@ export async function start(ctx){
 
   function renderBestTeams(){
     viewControls().innerHTML = '';
-    const owned = getOwned();
-    const mode = parseInt(modeEl.value||'1',10);
     const content = document.getElementById('view-content');
     content.innerHTML = '';
 
@@ -1056,7 +1072,7 @@ export async function start(ctx){
     filtersDiv.setAttribute('aria-label', T('filters.byElementWeapon','Filter teams by element and weapon'));
     viewControls().appendChild(filtersDiv);
     renderFilters(filtersDiv, 'bestTeams');
-    viewControls().appendChild(bestTeamsCharFilter(()=> renderBestTeamsList(select.value || 'all', mode)));
+    viewControls().appendChild(bestTeamsCharFilter(()=> renderBestTeamsList(select.value || 'all')));
 
     const wrap = createEl('div');
     const list = createEl('div');
@@ -1065,7 +1081,7 @@ export async function start(ctx){
     content.appendChild(wrap);
 
     const showMode = select.value || 'all';
-    renderBestTeamsList(showMode, mode);
+    renderBestTeamsList(showMode);
     document.dispatchEvent(new window.Event('girec:view-filters'));
   }
 
@@ -1137,7 +1153,7 @@ export async function start(ctx){
     return box;
   }
 
-  function renderBestTeamsList(showMode, mode){
+  function renderBestTeamsList(showMode){
     const container = document.getElementById('best-teams-list');
     if(!container) return;
     container.innerHTML = '';
