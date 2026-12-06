@@ -201,6 +201,7 @@ function variantsBlock(team, onPick, options) {
     const current = v.buildIndex === team.buildIndex;
     const row = el("button", `td-variant${current ? " is-current" : ""}`);
     row.type = "button";
+    row.setAttribute("aria-pressed", String(current));
     const who = el("div", "td-variant-members");
     v.build.forEach((slot) => {
       const cell = el("span", "td-variant-cell");
@@ -226,7 +227,7 @@ function variantsBlock(team, onPick, options) {
   return box;
 }
 
-async function fillPanel(panel, team, options = {}) {
+async function fillPanel(panel, team, options = {}, focusVariant = false) {
   const ticket = Symbol();
   panel._ticket = ticket;
   panel.innerHTML = "";
@@ -252,14 +253,22 @@ async function fillPanel(panel, team, options = {}) {
   const source = sourceLink(team);
   if (source) meta.appendChild(source);
   head.appendChild(meta);
-  panel.appendChild(head);
-  if (assumed) panel.appendChild(el("p", "td-assumed-note", t("team.assumedInfo")));
 
-  const variants = variantsBlock(team, (v) => fillPanel(panel, v, options), options);
-  if (variants) panel.appendChild(variants);
-
+  const details = el("div", "td-current-detail");
+  details.appendChild(head);
+  if (assumed) details.appendChild(el("p", "td-assumed-note", t("team.assumedInfo")));
   const grid = el("div", "td-members");
-  panel.appendChild(grid);
+  details.appendChild(grid);
+  const variants = variantsBlock(team, (v) => fillPanel(panel, v, options, true), options);
+  const currentRow = variants?.querySelector(".td-variant.is-current");
+  if (currentRow) currentRow.after(details);
+  if (variants) panel.appendChild(variants);
+  if (!currentRow) panel.appendChild(details);
+
+  if (focusVariant && currentRow) {
+    currentRow.focus({ preventScroll: true });
+    currentRow.scrollIntoView({ block: "nearest" });
+  }
 
   const stats = await loadDetails(team.teamIndex, team.buildIndex);
   if (panel._ticket !== ticket) return;

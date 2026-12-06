@@ -321,6 +321,7 @@
     "sorting": "Sorting: ",
     "bestDps": "Best DPS",
     "moreFlexible": "More flexible",
+    "insufficientTeams": "Not enough eligible teams (need {n})",
     "allTeams": "All Teams",
     "availableTeams": "Available Teams"
   },

@@ -321,6 +321,7 @@
     "sorting": "Сортировка: ",
     "bestDps": "Лучший DPS",
     "moreFlexible": "Универсальность",
+    "insufficientTeams": "Недостаточно подходящих отрядов (нужно {n})",
     "allTeams": "Все отряды",
     "availableTeams": "Доступные отряды"
   },

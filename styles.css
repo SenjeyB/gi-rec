@@ -105,6 +105,10 @@ button:hover{opacity:0.95}
 .tier-member img.avatar{width:28px;height:28px;border-radius:6px;object-fit:cover}
 .tier-member .pill{padding:4px 6px;font-size:13px}
 .tier-name{font-weight:700}
+.tier-unranked{border-top:1px solid var(--line);margin-top:14px;padding:12px 0 4px}
+.tier-unranked-title{margin:0 0 8px;color:var(--muted);font-size:13px}
+.tier-unranked .tier-member{opacity:.62}
+.tier-unranked .tier-member:hover,.tier-unranked .tier-member:focus-visible{opacity:1}
 
 /* Best Teams styles */
 .best-teams-toggle{margin-bottom:12px;display:flex;align-items:center;gap:8px}
@@ -349,6 +353,10 @@ button,.nav-link,.filter-chip,.char,.tier-member,.team-row.clickable,.squad.clic
 .team-source:hover{background:rgba(96,165,250,.12)}
 .team-row.expandable:hover{background:rgba(255,255,255,0.05)}
 .team-row.is-open{background:rgba(96,165,250,0.08);border-radius:8px 8px 0 0}
+.td-variants>.td-current-detail{margin:8px 0 12px}
+.td-variant{scroll-margin-block:5rem 9rem}
+@media (max-width:640px){.td-variant{scroll-margin-block:7rem 12rem}}
+.sheet-body .td-variant{scroll-margin-block:8px 124px}
 
 .adv-filters{margin-top:10px;border-top:1px solid var(--line);padding-top:8px}
 .adv-filters > summary{cursor:pointer;font-size:12px;color:var(--muted);list-style:none;

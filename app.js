@@ -7,6 +7,7 @@ import { groupKeys } from './js/store.js';
 import { openCharacterWindow } from './js/charwindow.js';
 import { openSheet } from './js/sheet.js';
 import { comparisonBaseline, buildDifferences } from './js/acquisitions.js';
+import { MIN_FLEX_TEAMS, flexibleTeams } from './js/tierlist.js';
 
 let WEAPON_NAMES = {};
 let SET_NAMES = {};
@@ -1447,6 +1448,7 @@ function renderSuggestions(list, owned){
 
 function buildTierlist(names, parsedTeams, teamsByMember, ownedDisplaySet, mode=1, sortMode='best', displayMode='not-owned'){
   const results = [];
+  const unranked = [];
   const allKeys = Object.keys(names);
 
   let globalDpsThreshold = 0;
@@ -1467,37 +1469,20 @@ function buildTierlist(names, parsedTeams, teamsByMember, ownedDisplaySet, mode=
         candidates.push({members: s.members, dps: s.dps, build: s.build, src: s.src, origin: s.origin, assumed: !!s.assumed, sims: s.sims, kqmCons: s.kqmCons, kqmArt: s.kqmArt, teamIndex: s.teamIndex, buildIndex: s.buildIndex, ownedCount, acquisition: s.acquisition, comparison: s.comparison});
       }
     }
-    if(candidates.length===0){ continue; }
     candidates.sort((a,b)=> b.dps - a.dps);
 
-    let showteams = [];
-    let score = 0;
+    let showteams = candidates;
+    let score = candidates[0]?.dps || 0;
     if(sortMode === 'average'){
       const viableTeams = candidates.filter(c => c.dps >= globalDpsThreshold);
-      if(viableTeams.length === 0){
-        score = 0;
-        showteams = [];
-      } else {
-        const uniqueTeams = [];
-        const seenMembers = new Set();
-        for(const cand of viableTeams){
-          const candOthers = cand.members.filter(m => m !== disp);
-          const newMembers = candOthers.filter(m => !seenMembers.has(m));
-          const isUnique = uniqueTeams.length === 0 || newMembers.length >= 2;
-          if(isUnique){
-            uniqueTeams.push(cand);
-            for(const m of candOthers) seenMembers.add(m);
-          }
-        }
-        const bestDps = uniqueTeams[0]?.dps || 0;
-        const flexBonus = 1 + 0.05 * (uniqueTeams.length - 1);
-        score = bestDps * flexBonus;
-        showteams = uniqueTeams;
+      showteams = flexibleTeams(viableTeams, disp);
+      if(showteams.length < MIN_FLEX_TEAMS){
+        unranked.push({name:disp, teams:candidates, isOwned});
+        continue;
       }
-    } else {
-      score = candidates[0]?.dps || 0;
-      showteams = candidates;
+      score = showteams[0].dps * (1 + 0.05 * (showteams.length - 1));
     }
+    if(!showteams.length) continue;
     results.push({name:disp, score: score, teams: showteams, isOwned});
   }
   results.sort((a,b)=>b.score - a.score);
@@ -1532,61 +1517,82 @@ function buildTierlist(names, parsedTeams, teamsByMember, ownedDisplaySet, mode=
     }
   }
   for(; pos<N; pos++){ const r = results[pos]; tiered.push({name: r.name, score: r.score, teams: r.teams, tier: tiers[k-1], isOwned: r.isOwned}); }
-  if(displayMode === 'not-owned') return tiered.filter(item=> !item.isOwned);
-  if(displayMode === 'owned') return tiered.filter(item=> item.isOwned);
-  return tiered;
+  const visible = tiered.concat(unranked);
+  if(displayMode === 'not-owned') return visible.filter(item=> !item.isOwned);
+  if(displayMode === 'owned') return visible.filter(item=> item.isOwned);
+  return visible;
+}
+
+function tierMemberChip(member, ownedSet){
+  const key = member.name;
+  const chip = createEl('div','tier-member');
+  chip.tabIndex = 0;
+  chip.setAttribute('role','button');
+  chip.setAttribute('aria-haspopup','dialog');
+  chip.addEventListener('keydown',event=>{
+    if(event.target === chip && (event.key === 'Enter' || event.key === ' ')){ event.preventDefault(); chip.click(); }
+  });
+  const avatar = createAvatarImg(key,'avatar');
+  if(avatar) chip.appendChild(avatar);
+  chip.appendChild(createEl('div','pill',charLabel(key)));
+  const proposed = member.teams?.[0]?.acquisition;
+  const cons = proposed?.constellations.find(item=>item.char === key);
+  if(cons) chip.appendChild(createEl('span','tier-upgrade',`C${cons.from} → C${cons.to}`));
+  else if(proposed?.weapons.some(item=>item.char === key)) chip.appendChild(createEl('span','tier-upgrade',T('acquisitions.weapon','5★ weapon')));
+  chip.addEventListener('click', ()=> openCharacterWindow({
+    chars: [key],
+    teams: member.teams || [],
+    names: NAMES,
+    teamRow: (team)=> buildTeamRow(team, ownedSet),
+  }));
+  return chip;
 }
 
 function renderTierlist(tierData, ownedSet){
   const container = document.getElementById('tierlist');
   container.innerHTML = '';
+  if(!tierData.length){
+    renderEmptyState(container, T('views.emptyTierlist','No characters match this tier list.'));
+    return;
+  }
   const tiersOrder = ['ss','s','A','B','C','D'];
   const grouped = {};
   for(const t of tiersOrder) grouped[t]=[];
-  for(const item of tierData) grouped[item.tier].push(item);
-
-  const table = createEl('table','tier-table');
-  const anyMembers = tierData && tierData.length>0;
-  if(!anyMembers){
-    renderEmptyState(container, T('views.emptyTierlist','Tier list is empty: no characters have teams that include any of your selected characters.'));
-    return;
+  const unranked = [];
+  for(const item of tierData){
+    if(item.tier) grouped[item.tier].push(item);
+    else unranked.push(item);
   }
-  for(const t of tiersOrder){
-    const row = document.createElement('tr'); row.className = 'tier-row';
-  const labelTd = document.createElement('td'); labelTd.className = 'tier-label';
-  const badge = createEl('img','tier-badge'); badge.src = `tiers/${t}.png`;
-  labelTd.appendChild(badge);
-    row.appendChild(labelTd);
 
-    const membersTd = document.createElement('td'); membersTd.className = 'tier-members';
-    for(const member of grouped[t]){
-      const key = member.name;
-      const chip = createEl('div','tier-member');
-      chip.tabIndex = 0;
-      chip.setAttribute('role','button');
-      chip.setAttribute('aria-haspopup','dialog');
-      chip.addEventListener('keydown',event=>{
-        if(event.target === chip && (event.key === 'Enter' || event.key === ' ')){ event.preventDefault(); chip.click(); }
-      });
-      const avatar = createAvatarImg(key,'avatar');
-      if(avatar) chip.appendChild(avatar);
-      chip.appendChild(createEl('div','pill',charLabel(member.name)));
-      const proposed = member.teams?.[0]?.acquisition;
-      const cons = proposed?.constellations.find(item=>item.char === key);
-      if(cons) chip.appendChild(createEl('span','tier-upgrade',`C${cons.from} → C${cons.to}`));
-      else if(proposed?.weapons.some(item=>item.char === key)) chip.appendChild(createEl('span','tier-upgrade',T('acquisitions.weapon','5★ weapon')));
-      chip.addEventListener('click', ()=> openCharacterWindow({
-        chars: [key],
-        teams: member.teams || [],
-        names: NAMES,
-        teamRow: (team)=> buildTeamRow(team, ownedSet),
-      }));
-      membersTd.appendChild(chip);
+  if(unranked.length < tierData.length){
+    const table = createEl('table','tier-table');
+    for(const t of tiersOrder){
+      const row = createEl('tr','tier-row');
+      const labelTd = createEl('td','tier-label');
+      const badge = createEl('img','tier-badge');
+      badge.src = `tiers/${t}.png`;
+      badge.alt = t.toUpperCase();
+      labelTd.appendChild(badge);
+      row.appendChild(labelTd);
+
+      const membersTd = createEl('td','tier-members');
+      for(const member of grouped[t]) membersTd.appendChild(tierMemberChip(member, ownedSet));
+      row.appendChild(membersTd);
+      table.appendChild(row);
     }
-    row.appendChild(membersTd);
-    table.appendChild(row);
+    container.appendChild(table);
   }
-  container.appendChild(table);
+
+  if(unranked.length){
+    const section = createEl('section','tier-unranked');
+    section.appendChild(createEl('h3','tier-unranked-title', T('tier.insufficientTeams',
+      'Not enough eligible teams (need {n})',{n:MIN_FLEX_TEAMS})));
+    const list = createEl('div','tier-members');
+    unranked.sort((a,b)=> charLabel(a.name).localeCompare(charLabel(b.name),lang()));
+    for(const member of unranked) list.appendChild(tierMemberChip(member, ownedSet));
+    section.appendChild(list);
+    container.appendChild(section);
+  }
 }
 function createAvatarImg(key, cls){
   const img = new Image();
