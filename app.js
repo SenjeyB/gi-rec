@@ -1,7 +1,7 @@
 import { t, lang } from './js/i18n.js';
 import { charLabel, weaponLabel, setLabel, statLabel } from './js/labels.js';
 import { toggleDetail, sourceLink } from './js/teamdetail.js';
-import { copiesNeeded, subtractCopies, haveCopies, charactersInDb, meta as dbMeta } from './js/db.js';
+import { copiesNeeded, subtractCopies, haveCopies, charactersInDb, loadTeamExamples, meta as dbMeta } from './js/db.js';
 import * as draft from './js/draft.js';
 import { groupKeys } from './js/store.js';
 import { openCharacterWindow } from './js/charwindow.js';
@@ -97,6 +97,7 @@ function buildTeamRow(team, owned, extraCls, options = {}){
     appendMemberCell(members, m, shown, mi, (owned && !owned.has(m)) ? 'missing' : 'owned');
   });
   row.appendChild(members);
+  if(team.example) return row;
   row.appendChild(dpsCell('team-dps', team));
   const source = sourceLink(team, 'team-source');
   if(source) row.appendChild(source);
@@ -254,15 +255,16 @@ function appendComparisonValues(box,team,baseline){
   const magnitude = Math.abs(delta);
   const difference = delta === 0 ? '0%' : `${delta > 0 ? '+' : '−'}${magnitude < 0.1 ? '<0.1' : magnitude.toFixed(1)}%`;
   box.appendChild(createEl('span','comparison-delta'+(delta < 0 ? ' is-negative' : ''),T('acquisitions.buildDelta','Build difference: {value}',{value:difference})));
+  if(!team.kqmArt || !baseline.kqmArt){
+    box.appendChild(createEl('span','small muted comparison-artifacts',t('acquisitions.artifactDifference')));
+  }
 }
 
 function renderDpsComparison(team,owned){
-  if(!team.acquisition?.constellations.length && !team.acquisition?.weapons.length) return null;
-  const box = createEl('div','dps-comparison');
   const base = team.comparison?.baseline;
-  if(base) appendComparisonValues(box,team,base);
-  else box.appendChild(createEl('span','small muted',T('acquisitions.noBaseline','No comparison without other changes')));
-  if(!base && !team.comparison?.baselines?.length) return box;
+  if(!base) return null;
+  const box = createEl('div','dps-comparison');
+  appendComparisonValues(box,team,base);
   const button = createEl('button','small-btn',T('acquisitions.compare','Compare'));
   button.type = 'button';
   button.addEventListener('click',event=>{
@@ -276,17 +278,15 @@ function renderDpsComparison(team,owned){
     const content = createEl('div','comparison-content');
     const render = ()=>{
       content.replaceChildren();
-      const chosen = comparisonBaseline(team,available,options);
-      if(chosen){
-        const summary = createEl('div','comparison-summary');
-        appendComparisonValues(summary,team,chosen);
-        content.appendChild(summary);
-        const baseline = {...chosen,members:chosen.members || chosen.chars};
-        content.appendChild(createEl('div','comparison-label',T('acquisitions.baseline','Baseline build')));
-        content.appendChild(buildTeamRow(baseline,owned,'',{comparison:false}));
-      }else content.appendChild(createEl('div','small muted comparison-empty',T('acquisitions.noMatchingBaseline','No matching baseline build')));
+      const chosen = comparisonBaseline(team,available,options) || base;
+      const summary = createEl('div','comparison-summary');
+      appendComparisonValues(summary,team,chosen);
+      content.appendChild(summary);
+      const baseline = {...chosen,members:chosen.members || chosen.chars};
+      content.appendChild(createEl('div','comparison-label',T('acquisitions.baseline','Baseline build')));
+      content.appendChild(buildTeamRow(baseline,owned,'',{comparison:false}));
       content.appendChild(createEl('div','comparison-label',T('acquisitions.upgraded','With the suggested upgrades')));
-      content.appendChild(buildTeamRow(team,owned,'',{comparison:false,acquisitions:!chosen,changes:chosen ? buildDifferences(chosen,team) : null}));
+      content.appendChild(buildTeamRow(team,owned,'',{comparison:false,acquisitions:false,changes:buildDifferences(chosen,team)}));
     };
     for(const [key,label] of [['otherConstellations','acquisitions.otherConstellations'],['otherWeapons','acquisitions.otherWeapons']]){
       const other = key === 'otherConstellations' ? 'otherWeapons' : 'otherConstellations';
@@ -739,7 +739,7 @@ export async function start(ctx){
       const out = state.selections.map((sel)=>{
         if(!sel) return null;
         const problems = [];
-        if(sel.gen !== gen){
+        if(!sel.example && sel.gen !== gen){
           const fresh = strictFor(weapons).find(t => sameMembers(t.members, sel.members));
           if(fresh){ Object.assign(sel, pack(fresh)); changed = true; }
         }
@@ -787,7 +787,8 @@ export async function start(ctx){
       titles.appendChild(createEl('div','slot-title', slotTitle(i)));
       if(contentKey === 'abyss') titles.appendChild(createEl('div','slot-sub', T('builder.floor12','Floor 12')));
       head.appendChild(titles);
-      if(sel) head.appendChild(dpsCell('slot-dps', sel));
+      if(sel?.example) head.appendChild(createEl('span','small muted', T('builder.example','Example')));
+      else if(sel) head.appendChild(dpsCell('slot-dps', sel));
       card.appendChild(head);
 
       const context = contentKey === 'abyss' ? abyssHalf(info, enemies, i) : onslaughtBoss(info, enemies, i);
@@ -848,6 +849,7 @@ export async function start(ctx){
       const roster = document.getElementById('team-picker-roster');
       const filterHost = document.getElementById('team-picker-filters');
       const list = document.getElementById('team-picker-list');
+      const modes = document.getElementById('team-picker-modes');
       const title = document.getElementById('team-picker-title');
       title.textContent = T('builder.pickFor','Team {n} · {slot}',{n: idx+1, slot: slotTitle(idx)});
 
@@ -857,10 +859,29 @@ export async function start(ctx){
         .filter(s => s.members.every(m => availOwned.has(m)))
         .sort((a,b)=> b.dps - a.dps);
 
+      let showExamples = !!state.selections[idx]?.example;
+      let examples = null;
+      let examplesFailed = false;
       const anchors = new Set();
-      const currentCandidates = ()=> anchors.size === 0
-        ? baseCandidates
-        : baseCandidates.filter(s => [...anchors].every(a => s.members.includes(a)));
+      const currentCandidates = ()=> (showExamples ? examples || [] : baseCandidates)
+        .filter(s => [...anchors].every(a => s.members.includes(a)));
+      const refreshPicker = ()=>{
+        for(const button of modes.children){
+          const active = (button.dataset.examples === 'true') === showExamples;
+          button.classList.toggle('is-active', active);
+          button.setAttribute('aria-pressed', String(active));
+        }
+        refreshRoster();
+        renderList();
+      };
+      modes.replaceChildren();
+      for(const [exampleMode, label] of [[false, T('picker.suggested','Suggested teams')], [true, T('builder.examples','Team examples')]]){
+        const button = createEl('button','seg-btn', label);
+        button.type = 'button';
+        button.dataset.examples = String(exampleMode);
+        button.addEventListener('click',()=>{ showExamples = exampleMode; refreshPicker(); });
+        modes.appendChild(button);
+      }
 
       function refreshRoster(){
         roster.innerHTML = '';
@@ -913,6 +934,12 @@ export async function start(ctx){
           list.appendChild(selRow);
         }
 
+        if(showExamples && !examples){
+          list.appendChild(createEl('div','small muted', examplesFailed
+            ? T('builder.examplesError','Could not load team examples.')
+            : T('common.loading','Loading...')));
+          return;
+        }
         const candidates = currentCandidates();
         if(candidates.length === 0){
           list.appendChild(createEl('div','small', T('views.noTeamsSelection','No teams available with this selection.')));
@@ -922,16 +949,24 @@ export async function start(ctx){
         const holder = createEl('div');
         list.appendChild(holder);
         paginate(holder, candidates, 15, (team)=>{
-          const row = createEl('div','team-row clickable');
-          const members = createEl('div','members');
-          team.members.forEach((m, mi)=> appendMemberCell(members, m, team, mi, anchors.has(m) ? 'owned' : null));
-          row.appendChild(members);
-          row.appendChild(dpsCell('team-dps', team));
-          row.addEventListener('click',()=>{
-            state.selections[idx] = pack(team);
+          const row = team.example ? buildTeamRow(team, owned, 'clickable') : createEl('div','team-row clickable');
+          if(!team.example){
+            const members = createEl('div','members');
+            team.members.forEach((m, mi)=> appendMemberCell(members, m, team, mi, anchors.has(m) ? 'owned' : null));
+            row.appendChild(members);
+            row.appendChild(dpsCell('team-dps', team));
+          }
+          const choose = ()=>{
+            state.selections[idx] = team.example ? { members: team.members, example: true } : pack(team);
             saveSelections();
             renderSlots();
             closeTeamPicker();
+          };
+          row.tabIndex = 0;
+          row.setAttribute('role','button');
+          row.addEventListener('click', choose);
+          row.addEventListener('keydown', (event)=>{
+            if(event.key === 'Enter' || event.key === ' '){ event.preventDefault(); choose(); }
           });
           return row;
         });
@@ -939,10 +974,15 @@ export async function start(ctx){
 
       renderFilters(filterHost, 'picker');
       pickerRefresh = refreshRoster;
-      refreshRoster();
-      renderList();
+      refreshPicker();
       modal.hidden = false;
       modal.querySelector('.close-btn')?.focus();
+      loadTeamExamples().then((rows)=>{
+        examples = rows.filter(members => members.every(m => availOwned.has(m)))
+          .map(members => ({ members, example: true }));
+      }).catch(()=>{ examplesFailed = true; }).finally(()=>{
+        if(showExamples && !modal.hidden && pickerRefresh === refreshRoster) refreshPicker();
+      });
     }
 
     function closeTeamPicker(){
@@ -1417,7 +1457,8 @@ function renderSuggestions(list, owned){
     card.addEventListener('keydown',event=>{
       if(event.target === card && (event.key === 'Enter' || event.key === ' ')){ event.preventDefault(); card.click(); }
     });
-    const left = createEl('div','left');
+    const header = createEl('div','squad-header');
+    const summary = createEl('div','squad-summary');
     const group = createEl('div','missing-group');
     for(const missingName of item.acquisition ? [] : item.missing){
       const img = createAvatarImg(missingName,'avatar-sm');
@@ -1425,12 +1466,12 @@ function renderSuggestions(list, owned){
       group.appendChild(createEl('div','pill',charLabel(missingName)));
     }
     if(item.acquisition) group.appendChild(renderAcquisitions(item.acquisition));
-    left.appendChild(group);
-    left.appendChild(createEl('div','small',T('views.teamsMatchSet',item.count+' team(s) match this set',{n:item.count})));
+    summary.appendChild(group);
+    summary.appendChild(createEl('div','small',T('views.teamsMatchSet',item.count+' team(s) match this set',{n:item.count})));
 
-    const right = createEl('div','right');
     const medianBadge = createEl('div','dps-badge', T('views.medianDps','Median DPS: '+fmtDps(item.median),{value:fmtDps(item.median)}));
-    right.appendChild(medianBadge);
+    header.append(summary,medianBadge);
+    card.appendChild(header);
 
     if(item.topteams && item.topteams.length){
       const best = item.topteams[0];
@@ -1443,13 +1484,11 @@ function renderSuggestions(list, owned){
       preview.appendChild(members);
       const dpsEl = dpsCell('team-dps', best);
       preview.appendChild(dpsEl);
-      right.appendChild(preview);
+      card.appendChild(preview);
       const comparison = renderDpsComparison(best,owned);
-      if(comparison) right.appendChild(comparison);
+      if(comparison) card.appendChild(comparison);
     }
 
-    card.appendChild(left);
-    card.appendChild(right);
     card.addEventListener('click',()=> openCharacterWindow({
       chars: item.acquisition ? [...new Set([...item.acquisition.characters, ...item.acquisition.constellations].map(change=>change.char))] : item.missing,
       title: item.acquisition ? [...new Set([...item.acquisition.characters, ...item.acquisition.constellations].map(change=>charLabel(change.char)))].concat([...new Set(item.acquisition.weapons.map(change=>weaponLabel(change.weapon)))]).join(' + ') : undefined,

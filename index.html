@@ -16,10 +16,10 @@
   <meta property="twitter:title" content="GI-Rec - Genshin Impact Character Pulling Recommendations & Tier Lists">
   <meta property="twitter:description" content="Free Genshin Impact character pulling recommendations, tier lists, team builder and best team compositions based on your characters. Find out who to pull next!">
   <meta property="twitter:image" content="https://senjeyb.github.io/gi-rec/preview.png">
-  <link rel="stylesheet" href="styles.css?v=05ec48b353">
+  <link rel="stylesheet" href="styles.css?v=5f3df73112">
   <link rel="icon" href="https://senjeyb.github.io/gi-rec/assets/favicon.png" type="image/png" sizes="64x64">
   <link rel="apple-touch-icon" href="https://senjeyb.github.io/gi-rec/assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="teamdetail.css?v=a8eb08e82c">
+  <link rel="stylesheet" href="teamdetail.css?v=edc9c858bd">
   <link rel="preload" href="tiers/ss.png" as="image">
   <link rel="preload" href="tiers/s.png" as="image">
   <link rel="preload" href="tiers/A.png" as="image">
@@ -113,21 +113,29 @@
               <details id="advanced-filters" class="adv-filters">
                 <summary data-i18n="filters.advanced">Advanced</summary>
                 <label class="side-check">
-                  <input id="show-assumed" type="checkbox" data-default="true" aria-describedby="assumed-info" checked />
-                  <span data-i18n="filters.showAssumed">Show assumed builds</span>
+                  <input id="complete-builds" type="checkbox" data-default="true" checked />
+                  <span data-i18n="filters.completeBuilds">Only builds with weapons and sets</span>
                 </label>
-                <div id="assumed-info" class="small muted" data-i18n="team.assumedInfo">The team and DPS are known. Some equipment details may be inferred or missing.</div>
                 <label class="side-check">
-                  <input id="show-boss-runs" type="checkbox" data-default="true" checked />
+                  <input id="kqm-art" type="checkbox" data-default="true" checked />
+                  <span data-i18n="filters.kqmArtOnly">Only KQMS artifacts</span>
+                </label>
+                <div class="filter-with-info">
+                  <label class="side-check">
+                    <input id="show-assumed" type="checkbox" data-default="true" aria-describedby="assumed-info" checked />
+                    <span data-i18n="filters.showAssumed">Show assumed builds</span>
+                  </label>
+                  <button type="button" class="info-tip-trigger" aria-describedby="assumed-info"
+                          data-i18n-attr="aria-label:team.assumed">ⓘ</button>
+                  <span id="assumed-info" class="info-tip-text" role="tooltip" data-i18n="team.assumedInfo">The team and DPS are known. Some equipment details may be inferred or missing.</span>
+                </div>
+                <label class="side-check">
+                  <input id="show-boss-runs" type="checkbox" data-default="false" disabled />
                   <span data-i18n="filters.showBossRuns">Show Boss Runs</span>
                 </label>
                 <label class="side-check">
                   <input id="kqm-full" type="checkbox" />
                   <span data-i18n="filters.kqmFullOnly">Only fully KQMS-compliant</span>
-                </label>
-                <label class="side-check">
-                  <input id="kqm-art" type="checkbox" />
-                  <span data-i18n="filters.kqmArtOnly">KQM artifacts only</span>
                 </label>
                 <button id="reset-filters" type="button" class="macro-btn" data-i18n="filters.reset">Reset filters</button>
               </details>
@@ -201,8 +209,8 @@
   </button>
   <nav id="mobile-nav" class="mobile-nav" aria-label="Views"></nav>
 
-  <script type="importmap" id="app-modules">{"imports":{"./app.js":"./app.js?v=e2a089bd35","./js/acquisitions.js":"./js/acquisitions.js?v=bd47a174b8","./js/charwindow.js":"./js/charwindow.js?v=c7de0f74c5","./js/db.js":"./js/db.js?v=81ab731a39","./js/draft.js":"./js/draft.js?v=7df7f12366","./js/good.js":"./js/good.js?v=7bb1c6f2bc","./js/i18n.js":"./js/i18n.js?v=99e49da2c2","./js/inventory.js":"./js/inventory.js?v=fd11c7ca57","./js/labels.js":"./js/labels.js?v=ca0e220029","./js/main.js":"./js/main.js?v=a602b12cff","./js/mobile.js":"./js/mobile.js?v=dcf9bedf67","./js/paths.js":"./js/paths.js?v=9dc1449202","./js/sheet.js":"./js/sheet.js?v=6f263d8eef","./js/staticteams.js":"./js/staticteams.js?v=1001bffc4b","./js/store.js":"./js/store.js?v=eadc930fa5","./js/teamdetail.js":"./js/teamdetail.js?v=49bf0d5fc7","./js/tierlist.js":"./js/tierlist.js?v=c2aa84e876","./js/tour.js":"./js/tour.js?v=c0cb9d7bea"}}</script>
-  <script type="module" src="js/main.js?v=a602b12cff"></script>
+  <script type="importmap" id="app-modules">{"imports":{"./app.js":"./app.js?v=315afb5104","./js/acquisitions.js":"./js/acquisitions.js?v=ad0c63b4c6","./js/charwindow.js":"./js/charwindow.js?v=c7de0f74c5","./js/db.js":"./js/db.js?v=e81668f4c5","./js/draft.js":"./js/draft.js?v=7df7f12366","./js/good.js":"./js/good.js?v=7bb1c6f2bc","./js/i18n.js":"./js/i18n.js?v=99e49da2c2","./js/inventory.js":"./js/inventory.js?v=fd11c7ca57","./js/labels.js":"./js/labels.js?v=ca0e220029","./js/main.js":"./js/main.js?v=6ee9d93b21","./js/mobile.js":"./js/mobile.js?v=3542404b8c","./js/paths.js":"./js/paths.js?v=9dc1449202","./js/sheet.js":"./js/sheet.js?v=6f263d8eef","./js/staticteams.js":"./js/staticteams.js?v=1001bffc4b","./js/store.js":"./js/store.js?v=eadc930fa5","./js/teamdetail.js":"./js/teamdetail.js?v=dc359c38b3","./js/tierlist.js":"./js/tierlist.js?v=c2aa84e876","./js/tour.js":"./js/tour.js?v=c0cb9d7bea"}}</script>
+  <script type="module" src="js/main.js?v=6ee9d93b21"></script>
   <script type="application/ld+json" id="structured-data">
     {
         "@context": "https://schema.org",
@@ -268,7 +276,7 @@
             <div id="team-picker-roster" class="picker-grid" aria-live="polite"></div>
           </div>
           <div>
-            <div class="picker-title" data-i18n="picker.suggested">Suggested teams</div>
+            <div id="team-picker-modes" class="seg picker-modes"></div>
             <div id="team-picker-list"></div>
           </div>
         </div>

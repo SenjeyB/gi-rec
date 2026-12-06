@@ -62,7 +62,7 @@ function activeFilterCount() {
   if (location.hash === "#inventory") return 0;
   let n = document.querySelectorAll("#view-controls .filter-chip.selected, #view-controls .char-filter-chosen .anchor-chip").length;
   for (const box of document.querySelectorAll("#settings-card input[type=checkbox]")) {
-    if (box.closest("[hidden]")) continue;
+    if (box.disabled || box.closest("[hidden]")) continue;
     if (box.checked !== (box.dataset.default === "true")) n++;
   }
   for (const sel of document.querySelectorAll("#settings-card select[data-default], #view-controls select[data-default]")) {

@@ -66,7 +66,7 @@ export function acquisitionPlan(team, inventory, names, options = {}) {
 }
 
 function comparisonKey(team) {
-  if ((team.origin && team.origin !== "dummy") || !team.build?.length) return null;
+  if ((team.origin && team.origin !== "dummy") || !team.build?.length || !(team.dps > 0) || !Number.isFinite(team.dps)) return null;
   return JSON.stringify([team.origin || "sim", !!team.assumed, team.build.map(slot => slot.char).sort()]);
 }
 
@@ -109,30 +109,35 @@ export function buildDifferences(baseline, team) {
 }
 
 export function affordableTeams(teams, inventory, names, options, budget) {
-  const unique = new Map();
+  const planned = [];
   const baselines = new Map();
   for (const team of teams) {
     const acquisition = acquisitionPlan(team, inventory, names, options);
     if (!acquisition || acquisition.cost > budget) continue;
+    const candidate = { ...team, acquisition };
+    planned.push(candidate);
     if (!acquisition.constellations.length && !acquisition.weapons.length) {
       const baseKey = comparisonKey(team);
       if (baseKey) {
         if (!baselines.has(baseKey)) baselines.set(baseKey, []);
-        baselines.get(baseKey).push({ ...team, acquisition });
+        baselines.get(baseKey).push(candidate);
       }
+    }
+  }
+  const unique = new Map();
+  for (const team of planned) {
+    let candidate = team;
+    const { acquisition } = team;
+    if (acquisition.constellations.length || acquisition.weapons.length) {
+      const available = baselines.get(comparisonKey(team)) || [];
+      const baseline = comparisonBaseline(team, available);
+      if (!baseline || team.dps <= baseline.dps) continue;
+      candidate = { ...team, comparison: { baseline, baselines: available, changes: buildDifferences(baseline, team) } };
     }
     const composition = team.chars || team.members || [];
     const key = composition.slice().sort().join(",") + acquisition.signature;
     const previous = unique.get(key);
-    if (!previous || team.dps > previous.dps) unique.set(key, { ...team, acquisition });
+    if (!previous || team.dps > previous.dps) unique.set(key, candidate);
   }
-  const candidates = [...unique.values()];
-  return candidates.flatMap(team => {
-    if (!team.acquisition.constellations.length && !team.acquisition.weapons.length) return [team];
-    const key = comparisonKey(team);
-    const available = key ? baselines.get(key) || [] : [];
-    const baseline = comparisonBaseline(team, available);
-    if (baseline && team.dps <= baseline.dps) return [];
-    return [{ ...team, comparison: { baseline, baselines: available, changes: baseline ? buildDifferences(baseline, team) : [] } }];
-  }).sort((a, b) => b.dps - a.dps);
+  return [...unique.values()].sort((a, b) => b.dps - a.dps);
 }

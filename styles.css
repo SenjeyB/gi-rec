@@ -68,16 +68,18 @@ body{background:linear-gradient(180deg,#071129 0%,#071322 80%);color:#e6eef8;mar
 button{padding:8px 12px;border-radius:6px;border:0;background:#1f2937;color:#e6eef8;cursor:pointer}
 button:hover{opacity:0.95}
 #suggestions{margin-top:8px}
-.squad{padding:10px;border-radius:6px;background:rgba(0,0,0,0.2);margin-bottom:8px;display:flex;justify-content:space-between;align-items:center}
-.squad .left{display:flex;gap:10px;align-items:center}
+.squad{padding:10px;border-radius:6px;background:rgba(0,0,0,0.2);margin-bottom:8px;display:grid;gap:8px;grid-template-columns:minmax(0,1fr)}
+.squad-header{display:flex;align-items:flex-start;flex-wrap:wrap;gap:6px 12px}
+.squad-summary{flex:1 1 190px;min-width:0;display:grid;gap:5px}
 .squad img.avatar-sm{width:40px;height:40px;border-radius:8px;object-fit:cover}
 .squad.clickable{cursor:pointer}
 .pill{background:rgba(255,255,255,0.03);padding:6px 8px;border-radius:999px;font-size:13px}
 .dps{font-weight:700;color:var(--accent)}
 .small{color:var(--muted);font-size:13px}
-.squad .right{display:flex;flex-direction:column;gap:6px;align-items:flex-end}
-.dps-badge{background:rgba(96,165,250,0.15);color:#cfe6ff;border:1px solid rgba(96,165,250,0.35);padding:4px 8px;border-radius:6px;font-weight:700;font-size:12px}
-.team-row.preview{border:1px dashed var(--line);padding:4px 6px;border-radius:6px;background:rgba(255,255,255,0.02)}
+.dps-badge{background:rgba(96,165,250,0.15);color:#cfe6ff;border:1px solid rgba(96,165,250,0.35);padding:4px 8px;border-radius:6px;
+  font-weight:700;font-size:12px;margin-inline-start:auto}
+.team-row.preview{display:grid;grid-template-columns:minmax(0,1fr) 6.25rem;margin:0;
+  border:1px dashed var(--line);padding:4px 6px;border-radius:6px;background:rgba(255,255,255,0.02)}
 .member-pill.missing{background:rgba(220,38,38,0.15);border:1px solid rgba(220,38,38,0.35)}
 .member-pill.owned{background:rgba(34,197,94,0.12);border:1px solid rgba(34,197,94,0.35)}
 
@@ -306,10 +308,6 @@ button,.nav-link,.filter-chip,.char,.tier-member,.team-row.clickable,.squad.clic
   .inv-tabs{width:100%}
   .inv-tab{flex:1 1 0;justify-content:center}
 
-  .squad{flex-direction:column;align-items:stretch;gap:8px}
-  .squad .right{align-items:stretch}
-  .squad .left{flex-wrap:wrap}
-  .dps-badge{align-self:flex-start}
   .team-row .members{flex-wrap:wrap}
 
   .members{gap:6px}
@@ -366,6 +364,9 @@ button,.nav-link,.filter-chip,.char,.tier-member,.team-row.clickable,.squad.clic
 .adv-filters[open] > summary::before{content:'▾ '}
 .adv-filters > summary:hover{color:#e6eef8}
 .adv-filters .macro-btn{margin-top:8px}
+.filter-with-info{display:flex;align-items:center;gap:6px;position:relative;margin:8px 0 0}
+.filter-with-info .side-check{margin:0}
+.filter-with-info .info-tip-text{inset-inline-start:0}
 
 .drawer-toggle{display:none;width:40px;height:40px;align-items:center;justify-content:center;
   font-size:18px;line-height:1;border:1px solid var(--line);border-radius:8px;
@@ -546,6 +547,9 @@ body.sheet-open{overflow:hidden}
 .seg-btn{border:0;background:transparent;color:var(--muted);padding:7px 14px;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer}
 .seg-btn:hover{color:#e6eef8;background:rgba(255,255,255,0.04)}
 .seg-btn.is-active{background:rgba(96,165,250,0.18);color:#e6eef8;box-shadow:inset 0 0 0 1px rgba(96,165,250,0.45)}
+.picker-modes{display:flex;width:fit-content;max-width:100%;margin-bottom:8px}
+.picker-modes .seg-btn{padding-inline:10px}
+#team-picker-list .team-row[role="button"]:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
 .builder-cycle{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--muted)}
 .builder-cycle.is-stale{color:#fbbf24}
 .builder-source{color:var(--accent);text-decoration:none}
@@ -731,8 +735,6 @@ body.sheet-open{overflow:hidden}
 .side-actions{flex-wrap:wrap}
 .side-input{min-height:36px;font-size:13px}
 #settings-card[hidden],#settings-card>[hidden],#settings-card .side-check[hidden],#roster-card[hidden],#drawer-toggle[hidden]{display:none}
-#settings-card.inventory-filters>.adv-filters{grid-row:2;border-top:0;margin-top:0;padding-top:0}
-#settings-card.inventory-filters>.adv-filters>summary{display:none}
 .filter-group{margin:0;padding:0;border:0;min-width:0;flex-basis:100%}
 .filter-group-label{display:block;padding:0 0 6px;font-size:11px;color:var(--muted)}
 .filter-group-options{display:flex;flex-wrap:wrap;gap:6px}
@@ -774,11 +776,11 @@ body.sheet-open{overflow:hidden}
 .comparison-delta{color:#86efac;font-weight:600;font-variant-numeric:tabular-nums}
 .comparison-delta.is-negative{color:#fca5a5}
 .comparison-summary{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:12px;margin-bottom:14px}
+.comparison-artifacts{flex-basis:100%;order:1}
 .comparison-options{display:flex;flex-wrap:wrap;gap:10px 20px;border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:0 0 16px;min-width:0}
 .comparison-options legend{padding:0 4px;font-size:12px;color:var(--muted)}
 .comparison-options label{display:flex;align-items:center;gap:7px;font-size:13px;cursor:pointer}
 .comparison-options input{margin:0;accent-color:var(--accent)}
-.comparison-empty{margin:0 0 16px}
 .dps-comparison .small-btn{font-size:11px;padding:4px 7px}
 .comparison-label{font-size:13px;font-weight:600;margin:4px 0 10px}
 .comparison-sheet .team-row{margin-bottom:22px}
@@ -788,10 +790,6 @@ body.sheet-open{overflow:hidden}
 .build-differences .acquisition-tag{max-width:100%;white-space:normal}
 .build-differences .acquisition-tag span{min-width:0;overflow-wrap:anywhere}
 .missing-group{flex-wrap:wrap;min-width:0}
-.squad:has(.acquisition-list){gap:14px;flex-wrap:wrap}
-.squad:has(.acquisition-list) .left{flex-direction:column;align-items:flex-start;flex:1 1 250px;min-width:0}
-.squad:has(.acquisition-list) .right{flex:1 1 480px;min-width:0}
-.team-row.preview{flex-wrap:wrap}
 .cw-sheet .sheet-body>.acquisition-list{margin-bottom:14px}
 .tier-upgrade{font-size:10px;padding:2px 5px;color:#fde68a;border:1px solid rgba(251,191,36,.4);border-radius:5px;white-space:nowrap}
 .roster-options{margin:0 0 10px}
@@ -821,6 +819,15 @@ body.sheet-open{overflow:hidden}
 .team-row>.team-source{order:2}
 .team-row>.team-dps{order:3;width:auto;flex:none;min-width:80px;text-align:right;margin-left:auto;font-size:16px}
 .row-expand-indicator{order:4;align-self:center;font-size:20px;color:var(--muted);transition:transform .15s;flex:none}
+.team-row.expandable{display:grid;grid-template-columns:minmax(0,1fr) 6.25rem 6.25rem 1rem}
+.team-row.expandable>.members{grid-column:1;grid-row:1}
+.team-row.expandable>.team-source{grid-column:2;grid-row:1;justify-self:start}
+.team-row.expandable>.team-dps{grid-column:3;grid-row:1;justify-self:end}
+.team-row.expandable>.row-expand-indicator{grid-column:4;grid-row:1;justify-self:center}
+.team-row.expandable>.acquisition-list,.team-row.expandable>.dps-comparison{grid-column:1 / -1}
+.slot-team.expandable{grid-template-columns:minmax(0,1fr) 6.25rem 1rem}
+.slot-team.expandable>.team-dps{display:none}
+.slot-team.expandable>.row-expand-indicator{grid-column:3}
 .team-row.is-open>.row-expand-indicator{transform:rotate(180deg)}
 .best-team-row{padding:12px;border-radius:12px;background:rgba(255,255,255,.025);margin-bottom:10px}
 .view-content{border-radius:12px;padding:16px}
@@ -866,8 +873,12 @@ body.sheet-open{overflow:hidden}
   .inv-actions{gap:6px}
 }
 @media(max-width:640px){
-  .squad:has(.acquisition-list) .left,.squad:has(.acquisition-list) .right{flex:0 0 auto;width:100%}
+  .team-row.preview{grid-template-columns:minmax(0,1fr)}
   .team-row>.members{grid-template-columns:repeat(2,minmax(0,1fr));flex-basis:100%;gap:8px}
+  .team-row.expandable{grid-template-columns:minmax(0,1fr) 5.75rem 6rem .75rem;grid-template-rows:auto minmax(28px,auto);column-gap:6px}
+  .team-row.expandable>.members{grid-column:1 / -1}
+  .team-row.expandable>.team-source,.team-row.expandable>.team-dps,.team-row.expandable>.row-expand-indicator{grid-row:2}
+  .slot-team.expandable{grid-template-columns:minmax(0,1fr) 5.75rem .75rem}
   .team-row .member-cell{padding:7px 6px;column-gap:7px}
   .team-row .member-avatar{width:36px;height:36px}
   .team-row .loadout-weapon,.team-row .loadout-set{width:22px;height:22px}

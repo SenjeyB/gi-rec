@@ -69,9 +69,10 @@ test("budget filtering retains affordable alternatives and deduplicates artifact
 
 test("characters, constellations and weapons share a single exact limit", () => {
   const team = { chars: ["mavuika"], dps: 150000, build: [slot("mavuika", 2, "sword", 1)] };
+  const baseline = { ...team, dps: 100000, build: [slot("mavuika")] };
   assert.equal(acquisitionPlan(team, {}, names, all).cost, 4);
-  assert.equal(affordableTeams([team], {}, names, all, 3).length, 0);
-  assert.equal(affordableTeams([team], {}, names, all, 4).length, 1);
+  assert(!affordableTeams([baseline, team], {}, names, all, 3).some(row => row.dps === team.dps));
+  assert(affordableTeams([baseline, team], {}, names, all, 4).some(row => row.dps === team.dps));
 });
 
 test("planning does not modify the user's inventory", () => {
@@ -106,7 +107,7 @@ test("comparisons do not use Boss Runs, different characters, or assumptions as 
     const target = { chars: ["mavuika"], dps: 200000, build: withSets([slot("mavuika", 2)]) };
     const baseline = { chars: ["mavuika"], dps: 100000, build: withSets([slot("mavuika")]), ...extra };
     const result = affordableTeams([target, baseline], { characters: { mavuika: { cons: 0 } } }, names, all, 2);
-    assert.equal(result.find(team => team.acquisition.cost === 2).comparison.baseline, null);
+    assert(!result.some(team => team.acquisition.cost === 2));
   }
 });
 
@@ -125,6 +126,17 @@ test("recommendations do not spend extra acquisitions for a weaker comparable bu
     { chars: ["mavuika"], dps: 100000, build: withSets([slot("mavuika")]) },
   ];
   assert.equal(affordableTeams(teams, { characters: { mavuika: { cons: 0 } } }, names, all, 2).length, 1);
+});
+
+test("the strongest comparable build survives an incomparable build for the same purchase", () => {
+  const support = { ...slot("bennett", 6, "favoniussword"), fiveStar: false };
+  const composition = ["mavuika", "bennett"];
+  const baseline = { chars: composition, dps: 100000, build: [slot("mavuika"), support] };
+  const comparable = { ...baseline, dps: 120000, build: [slot("mavuika", 1), support] };
+  const incomparable = { ...comparable, dps: 200000, build: [slot("mavuika", 1), { ...support, weapon: "woodensword" }] };
+  const inventory = { characters: { mavuika: { cons: 0 }, bennett: { cons: 6 } } };
+  const result = affordableTeams([incomparable, comparable, baseline], inventory, names, all, 1);
+  assert.deepEqual(result.map(team => team.dps), [120000, 100000]);
 });
 
 test("weapon comparisons retain owned and required copies, including allocated copies", () => {
@@ -151,9 +163,10 @@ const huTaoNames = { hutao: { stars: 4 }, yelan: { stars: 4 }, kazuha: { stars: 
 
 test("Hu Tao's C1 proposal also charges for Yelan C2 and both missing five-star weapons", () => {
   const inventory = { characters: { hutao: { cons: 0 }, yelan: { cons: 0 }, kazuha: { cons: 0 }, bennett: { cons: 6 } } };
+  const matching = { ...huTaoBaseline, build: [...huTaoBaseline.build.slice(0, 2), huTaoUpgrade.build[2], huTaoBaseline.build[3]] };
   assert.equal(acquisitionPlan(huTaoUpgrade, inventory, huTaoNames, all).cost, 5);
-  assert(!affordableTeams([huTaoBaseline, huTaoUpgrade], inventory, huTaoNames, all, 4).some(team => team.dps === 106623));
-  assert(affordableTeams([huTaoBaseline, huTaoUpgrade], inventory, huTaoNames, all, 5).some(team => team.dps === 106623));
+  assert(!affordableTeams([matching, huTaoUpgrade], inventory, huTaoNames, all, 4).some(team => team.dps === 106623));
+  assert(affordableTeams([matching, huTaoUpgrade], inventory, huTaoNames, all, 5).some(team => team.dps === 106623));
 });
 
 test("owned Yelan C2 and weapons require explicit comparison allowances when only Hu Tao C1 is proposed", () => {
@@ -162,13 +175,14 @@ test("owned Yelan C2 and weapons require explicit comparison allowances when onl
     weapons: { staffofthescarletsands: [1], elegyfortheend: [1] },
   };
   const result = affordableTeams([huTaoBaseline, huTaoUpgrade], inventory, huTaoNames, all, 1);
-  const upgrade = result.find(team => team.dps === 106623);
+  assert(!result.some(team => team.dps === huTaoUpgrade.dps));
+  const upgrade = { ...huTaoUpgrade, acquisition: acquisitionPlan(huTaoUpgrade, inventory, huTaoNames, all) };
+  const baselines = [huTaoBaseline];
   assert.equal(upgrade.acquisition.cost, 1);
   assert.equal(upgrade.acquisition.weapons.length, 0);
-  assert.equal(upgrade.comparison.baseline, null);
-  assert.equal(comparisonBaseline(upgrade, upgrade.comparison.baselines, { otherConstellations: true }), null);
-  assert.equal(comparisonBaseline(upgrade, upgrade.comparison.baselines, { otherWeapons: true }), null);
-  const baseline = comparisonBaseline(upgrade, upgrade.comparison.baselines, { otherConstellations: true, otherWeapons: true });
+  assert.equal(comparisonBaseline(upgrade, baselines, { otherConstellations: true }), null);
+  assert.equal(comparisonBaseline(upgrade, baselines, { otherWeapons: true }), null);
+  const baseline = comparisonBaseline(upgrade, baselines, { otherConstellations: true, otherWeapons: true });
   assert.equal(baseline.dps, 76724);
   assert.deepEqual(buildDifferences(baseline, upgrade).map(change => [change.char, change.cons, change.weapon?.to.key]), [
     ["hutao", { from: 0, to: 1 }, "staffofthescarletsands"],
@@ -228,12 +242,12 @@ test("Nefer's C1 Dummy test compares to C0 without artifact data and separately 
   assert.deepEqual(upgrade.comparison.changes, [{ char: "nefer", cons: { from: 0, to: 1 }, weapon: null }]);
 });
 
-test("a Dummy test has no baseline when only a simulation or boss run is available", () => {
+test("a Dummy upgrade is skipped when only a simulation or boss run is available", () => {
   for (const origin of [null, "clear"]) {
     const target = { chars: ["mavuika"], origin: "dummy", dps: 200000, build: [slot("mavuika", 1)] };
     const baseline = { ...target, origin, dps: 100000, build: [slot("mavuika")] };
     const upgrade = affordableTeams([target, baseline], { characters: { mavuika: { cons: 0 } } }, names, all, 1).find(team => team.dps === 200000);
-    assert.equal(upgrade.comparison.baseline, null);
+    assert.equal(upgrade, undefined);
   }
 });
 

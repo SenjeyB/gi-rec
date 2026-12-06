@@ -29,6 +29,15 @@ export function ready() { return !!db; }
 export function meta() { return db ? { ...db.stats, generated: db.generated } : null; }
 export function references() { return refs; }
 
+let examplesRequest;
+export function loadTeamExamples() {
+  examplesRequest ??= loadJSON("data/team-examples.json").catch((error) => {
+    examplesRequest = null;
+    throw error;
+  });
+  return examplesRequest;
+}
+
 export function charactersInDb() {
   const out = new Set();
   if (!db) return out;
@@ -40,6 +49,11 @@ export function weaponKey(idx) {
   return idx == null ? null : db.dict.weapons[idx];
 }
 export function setKey(idx) { return db.dict.sets[idx]; }
+
+export function hasCompleteEquipment(members) {
+  return members?.length === 4 && members.every(member =>
+    member.weapon != null && member.weapon !== "" && member.sets?.length > 0);
+}
 
 function isFiveStar(weaponIdx) {
   if (weaponIdx == null) return false;
@@ -92,6 +106,7 @@ export function query(opts = {}) {
 
     for (let bi = 0; bi < team.builds.length; bi++) {
       const build = team.builds[bi];
+      if (opts.completeBuilds && !hasCompleteEquipment(build.members)) continue;
       if (opts.showAssumed === false && build.assumed) continue;
       if (opts.showBossRuns === false && build.origin === "clear") continue;
       if (source === "kqm" && build.origin) continue;

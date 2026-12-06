@@ -19,8 +19,8 @@ let aliases = {};
 let refs = null;
 let app = null;
 
-const DEFAULTS = { fiveStar: "none", kqmFull: false, kqmArt: false, consMode: "mine", showAssumed: true, showBossRuns: true,
-  suggestCharacters: true, suggestConstellations: false, suggestWeapons: false };
+const DEFAULTS = { fiveStar: "none", kqmFull: false, kqmArt: true, consMode: "mine", showAssumed: true, showBossRuns: false,
+  completeBuilds: true, suggestCharacters: true, suggestConstellations: false, suggestWeapons: false };
 const settings = { ...DEFAULTS };
 const FIVE_MODES = ["none", "r1", "any", "mine"];
 
@@ -50,10 +50,11 @@ function loadSettings() {
     if (raw.onlyMyWeapons && five !== "none") five = "mine";
     settings.fiveStar = five;
     settings.kqmFull = !!(raw.kqmFull ?? raw.kqmCons);
-    settings.kqmArt = !!raw.kqmArt;
+    settings.kqmArt = raw.kqmArt ?? DEFAULTS.kqmArt;
     settings.consMode = ["standard", "mine", "any"].includes(raw.consMode) ? raw.consMode : "mine";
     settings.showAssumed = raw.showAssumed !== false;
-    settings.showBossRuns = raw.showBossRuns ?? (raw.source !== "kqm");
+    settings.showBossRuns = raw.showBossRuns ?? (raw.source === "real" || DEFAULTS.showBossRuns);
+    settings.completeBuilds = raw.completeBuilds ?? DEFAULTS.completeBuilds;
     settings.suggestCharacters = raw.suggestCharacters !== false;
     settings.suggestConstellations = !!raw.suggestConstellations;
     settings.suggestWeapons = !!raw.suggestWeapons;
@@ -70,12 +71,16 @@ function ownedCons() {
   return cons;
 }
 
+const bossRunsAllowed = () => !settings.kqmFull && !settings.kqmArt;
+const showBossRuns = () => settings.showBossRuns && bossRunsAllowed();
+
 function currentTeams() {
   const pool = db.query({
     allBuilds: true, consMode: "any", fiveStar: "any",
     kqmFull: settings.kqmFull,
     kqmArt: settings.kqmArt,
-    showAssumed: settings.showAssumed, showBossRuns: settings.showBossRuns,
+    completeBuilds: settings.completeBuilds,
+    showAssumed: settings.showAssumed, showBossRuns: showBossRuns(),
   });
   return affordableTeams(pool, {
     characters: Object.fromEntries(Object.entries(ownedCons()).map(([key, cons]) => [key, { cons }])),
@@ -95,7 +100,8 @@ function strictTeams(weapons) {
     fiveStar: "mine",
     kqmFull: settings.kqmFull,
     kqmArt: settings.kqmArt,
-    showAssumed: settings.showAssumed, showBossRuns: settings.showBossRuns,
+    completeBuilds: settings.completeBuilds,
+    showAssumed: settings.showAssumed, showBossRuns: showBossRuns(),
   });
 }
 
@@ -106,7 +112,8 @@ function baseTeams() {
     fiveStar: settings.fiveStar,
     kqmFull: settings.kqmFull,
     kqmArt: settings.kqmArt,
-    showAssumed: settings.showAssumed, showBossRuns: settings.showBossRuns,
+    completeBuilds: settings.completeBuilds,
+    showAssumed: settings.showAssumed, showBossRuns: showBossRuns(),
   });
 }
 
@@ -121,7 +128,6 @@ function updateFilterHint() {
   const inventory = view === "#inventory";
   const best = view === "#best-teams";
   const available = best && document.getElementById("best-teams-mode")?.value === "available";
-  const fromInventory = view === "#team-builder" || available;
   const recommendations = view === "#recommendations" || view === "#tierlist";
   const showField = (id, show) => {
     const input = document.getElementById(id);
@@ -147,15 +153,14 @@ function updateFilterHint() {
     cons.value = best && settings.consMode === "mine" ? "standard" : settings.consMode;
   }
   const card = document.getElementById("settings-card");
-  if (card) {
-    card.hidden = inventory;
-    card.classList.toggle("inventory-filters", fromInventory);
-    if (fromInventory) card.querySelector("details").open = true;
-  }
+  if (card) card.hidden = inventory;
   const artifact = document.getElementById("kqm-art");
   if (artifact) artifact.closest("label").hidden = settings.kqmFull;
   const bossRuns = document.getElementById("show-boss-runs");
-  if (bossRuns) bossRuns.closest("label").hidden = settings.kqmFull || settings.kqmArt;
+  if (bossRuns) {
+    bossRuns.disabled = !bossRunsAllowed();
+    bossRuns.checked = showBossRuns();
+  }
   const quickInventory = !inventory && !(best && !available);
   const roster = document.getElementById("roster-card");
   if (roster) roster.hidden = !quickInventory;
@@ -176,11 +181,13 @@ function wireSettings() {
     });
   }
   for (const [id, key] of [["kqm-full", "kqmFull"], ["kqm-art", "kqmArt"], ["show-assumed", "showAssumed"], ["show-boss-runs", "showBossRuns"],
-    ["suggest-characters", "suggestCharacters"], ["suggest-constellations", "suggestConstellations"], ["suggest-weapons", "suggestWeapons"]]) {
+    ["complete-builds", "completeBuilds"], ["suggest-characters", "suggestCharacters"],
+    ["suggest-constellations", "suggestConstellations"], ["suggest-weapons", "suggestWeapons"]]) {
     const box = document.getElementById(id);
     if (!box) continue;
     box.checked = settings[key];
     box.addEventListener("change", () => {
+      if (box.disabled) return;
       settings[key] = box.checked;
       if (location.hash === "#tierlist" && ((["suggestConstellations", "suggestWeapons"].includes(key) && box.checked)
           || (key === "suggestCharacters" && !box.checked))) {
@@ -204,7 +211,7 @@ function wireSettings() {
   const reset = document.getElementById("reset-filters");
   if (reset) {
     reset.addEventListener("click", () => {
-      const keys = ["kqmFull", "kqmArt", "showAssumed", "showBossRuns"];
+      const keys = ["kqmFull", "kqmArt", "showAssumed", "showBossRuns", "completeBuilds"];
       if (location.hash === "#best-teams") keys.push("consMode", "fiveStar");
       if (["#recommendations", "#tierlist"].includes(location.hash)) keys.push("suggestCharacters", "suggestConstellations", "suggestWeapons");
       for (const key of keys) settings[key] = DEFAULTS[key];
@@ -214,7 +221,8 @@ function wireSettings() {
       const fm = document.getElementById("five-mode");
       if (fm) fm.value = settings.fiveStar;
       for (const [id, key] of [["kqm-full", "kqmFull"], ["kqm-art", "kqmArt"], ["show-assumed", "showAssumed"], ["show-boss-runs", "showBossRuns"],
-        ["suggest-characters", "suggestCharacters"], ["suggest-constellations", "suggestConstellations"], ["suggest-weapons", "suggestWeapons"]]) {
+        ["complete-builds", "completeBuilds"], ["suggest-characters", "suggestCharacters"],
+        ["suggest-constellations", "suggestConstellations"], ["suggest-weapons", "suggestWeapons"]]) {
         const box = document.getElementById(id);
         if (box) box.checked = settings[key];
       }
@@ -419,7 +427,9 @@ async function boot() {
     names, refs, content,
     teams: currentTeams(), strictTeams: strictTeams(), baseTeams: baseTeams(),
     strictWith: (weapons) => strictTeams(weapons),
-    detailOptions: () => ({ excludeAssumed: !settings.showAssumed, excludeBossRuns: !settings.showBossRuns }),
+    detailOptions: () => ({
+      excludeAssumed: !settings.showAssumed, excludeBossRuns: !showBossRuns(), completeBuilds: settings.completeBuilds,
+    }),
     recommendationOptions,
     weaponCopies: () => store.weaponCopies(),
   });

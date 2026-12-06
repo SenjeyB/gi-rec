@@ -1,6 +1,6 @@
 import { t } from "./i18n.js";
 import { charLabel, weaponLabel, setLabel, statLabel } from "./labels.js";
-import { loadDetails, teamBuilds } from "./db.js";
+import { hasCompleteEquipment, loadDetails, teamBuilds } from "./db.js";
 import { siteURL } from "./paths.js";
 
 const ROLL_VALUE = {
@@ -193,7 +193,8 @@ const fmtDps = (n) => Math.round(n || 0).toLocaleString("en-US").replace(/,/g, "
 
 function variantsBlock(team, onPick, options) {
   const builds = teamBuilds(team.teamIndex).filter((b) => (!options.excludeBossRuns || b.origin !== "clear")
-    && (!options.excludeAssumed || !b.assumed));
+    && (!options.excludeAssumed || !b.assumed)
+    && (!options.completeBuilds || hasCompleteEquipment(b.build)));
   if (builds.length < 2) return null;
   const box = el("div", "td-variants");
   box.appendChild(el("div", "td-stats-title", t("team.variants", { n: builds.length })));
@@ -227,6 +228,8 @@ function variantsBlock(team, onPick, options) {
   return box;
 }
 
+let infoId = 0;
+
 async function fillPanel(panel, team, options = {}, focusVariant = false) {
   const ticket = Symbol();
   panel._ticket = ticket;
@@ -241,6 +244,14 @@ async function fillPanel(panel, team, options = {}, focusVariant = false) {
   const assumed = team.assumed || original?.assumed || team.reconstructed || original?.reconstructed;
   if (assumed) {
     meta.appendChild(el("span", "td-meta-item assumed-badge", "⚑ " + t("team.assumed")));
+    const trigger = el("button", "info-tip-trigger", "ⓘ");
+    trigger.type = "button";
+    trigger.setAttribute("aria-label", t("team.assumed"));
+    const tip = el("span", "info-tip-text", t(team.origin ? "team.assumedRunInfo" : "team.assumedInfo"));
+    tip.id = "td-assumed-info-" + (++infoId);
+    tip.setAttribute("role", "tooltip");
+    trigger.setAttribute("aria-describedby", tip.id);
+    meta.append(trigger, tip);
   }
   if (team.origin === "clear") {
     meta.appendChild(el("span", "td-meta-item boss-run-badge", t("team.basedOnClear")));
@@ -256,7 +267,6 @@ async function fillPanel(panel, team, options = {}, focusVariant = false) {
 
   const details = el("div", "td-current-detail");
   details.appendChild(head);
-  if (assumed) details.appendChild(el("p", "td-assumed-note", t(team.origin ? "team.assumedRunInfo" : "team.assumedInfo")));
   const grid = el("div", "td-members");
   details.appendChild(grid);
   const variants = variantsBlock(team, (v) => fillPanel(panel, v, options, true), options);

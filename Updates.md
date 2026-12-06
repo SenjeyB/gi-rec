@@ -1,6 +1,12 @@
 ## Upcoming features:
 - Saving your own teams
 
+## 3.0.2 (2026/12/06)
+- Added 190 mhydps runs and 271 lineup examples for the team builder.
+- Complete equipment and KQMS artifacts are on by default. Boss runs are off.
+- Upgrade suggestions require a comparable build, with a note about non-KQMS artifacts.
+- Moved the Assumed note into a tooltip and aligned team rows and previews.
+
 ## 3.0.1 (2026/12/05)
 - Build details expand directly below the selected variant.
 - The "More flexible" ranking requires three lineups with at least two character changes between each pair. The DPS cutoff was removed.
