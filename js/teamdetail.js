@@ -112,7 +112,7 @@ function memberBlock(slot, stats, real) {
     row.appendChild(w);
     const txt = el("div", "td-row-text");
     txt.appendChild(el("div", "td-row-title", weaponLabel(slot.weapon)));
-    txt.appendChild(el("div", "td-row-sub", `R${slot.refine}`));
+    if (slot.refine != null) txt.appendChild(el("div", "td-row-sub", `R${slot.refine}`));
     row.appendChild(txt);
     card.appendChild(row);
   }
@@ -256,7 +256,7 @@ async function fillPanel(panel, team, options = {}, focusVariant = false) {
 
   const details = el("div", "td-current-detail");
   details.appendChild(head);
-  if (assumed) details.appendChild(el("p", "td-assumed-note", t("team.assumedInfo")));
+  if (assumed) details.appendChild(el("p", "td-assumed-note", t(team.origin ? "team.assumedRunInfo" : "team.assumedInfo")));
   const grid = el("div", "td-members");
   details.appendChild(grid);
   const variants = variantsBlock(team, (v) => fillPanel(panel, v, options, true), options);

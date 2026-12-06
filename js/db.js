@@ -103,9 +103,11 @@ export function query(opts = {}) {
       for (let i = 0; i < build.members.length; i++) {
         const m = build.members[i];
         if (m.cons > capFor(charKeys[i])) { ok = false; break; }
+        if (fiveMode !== "any" && build.source === "mhydps" && m.weapon == null) { ok = false; break; }
         if (isFiveStar(m.weapon)) {
           const key = weaponKey(m.weapon);
-          if (!db.weaponMeta[m.weapon]?.free && (!allowFive || m.refine > refineCap)) { ok = false; break; }
+          if (!db.weaponMeta[m.weapon]?.free && (!allowFive || (m.refine ?? 5) > refineCap)) { ok = false; break; }
+          if (needed && m.refine == null) { ok = false; break; }
           if (needed) (needed[key] ||= []).push(m.refine);
         }
       }
@@ -126,6 +128,7 @@ export function query(opts = {}) {
       reconstructed: !!best.reconstructed,
       assumed: !!best.assumed,
       origin: best.origin || null,
+      source: best.source || null,
       kqmCons: !!best.kqmCons,
       kqmArt: !!best.kqmArt,
       build: expandBuild(team, best),

@@ -56,6 +56,7 @@ SITE = os.environ.get("GIREC_SITE") or os.path.dirname(ROOT)
 DATA = os.path.join(SITE, "data")
 STYGIAN = os.path.join(ROOT, "stygian_snapshot.json")
 COMMUNITY = os.path.join(ROOT, "community_sims.json")
+MHYDPS = os.path.join(ROOT, "mhydps_snapshot.json")
 FREE_WEAPONS = {"exaiphanesblade"}
 IN_CI = os.environ.get("GITHUB_ACTIONS") == "true"
 
@@ -567,6 +568,31 @@ def short_link(url: str) -> str:
     return url
 
 
+def load_mhydps(existing: List[dict]) -> List[dict]:
+    if not os.path.exists(MHYDPS):
+        return []
+    with open(MHYDPS, encoding="utf-8") as f:
+        snapshot = json.load(f)
+    if snapshot.get("version") != 1:
+        raise ValueError("Unsupported mhydps snapshot version")
+    seen = {(run["origin"], short_link(run["id"])) for run in existing}
+    out = []
+    for row in snapshot["runs"]:
+        origin = row["origin"]
+        members = row["team"]
+        chars = [m["name"] for m in members]
+        if origin not in ("clear", "dummy") or len(chars) != 4 or len(set(chars)) != 4:
+            raise ValueError(f"Invalid mhydps run: {row['video']}")
+        key = (origin, short_link(row["video"]))
+        if key in seen:
+            continue
+        seen.add(key)
+        dps = row["bossHp"] / row["seconds"] if origin == "clear" else row["dps"]
+        out.append({"id": row["video"], "source": "mhydps", "origin": origin, "dps": dps,
+                    "assumed": bool(row.get("assumed")), "chars": chars, "team": members})
+    return out
+
+
 def load_community() -> List[dict]:
     if not os.path.exists(COMMUNITY):
         return []
@@ -705,7 +731,9 @@ def build(sims: List[dict], char_idx: Dict[str, str], weapons: Dict[str, dict],
         # Внутри них сборку определяют только созвездия и 5* оружие — то, на что
         # смотрят фильтры; разное 4* оружие склеивается в одну сборку.
         origin = s.get("origin")
-        if origin:
+        if s.get("source") == "mhydps":
+            sig = (origin, s["id"])
+        elif origin:
             sig = (origin,) + tuple(
                 (m["char"], m["cons"]) + ((m["weapon"], m["refine"]) if is_five(m["weapon"]) else ("", 0))
                 for m in members)
@@ -716,6 +744,8 @@ def build(sims: List[dict], char_idx: Dict[str, str], weapons: Dict[str, dict],
                                    tuple(sorted(m["subValues"].items())),
                                    tuple(sorted(m["weaponProxy"].items()))) for m in members)
         agg = slot["builds"].setdefault(sig, {"members": members, "dps": [], "ids": [], "keys": [], "origin": origin, "runs": []})
+        if s.get("source"):
+            agg["source"] = s["source"]
         if s.get("reconstructed"):
             agg["reconstructed"] = True
         if s.get("assumed"):
@@ -742,6 +772,33 @@ def build(sims: List[dict], char_idx: Dict[str, str], weapons: Dict[str, dict],
         """Оружие до 4* и бесплатный Клинок озарения."""
         rarity = (weapons.get(weapon_key) or {}).get("rarity")
         return not rarity or rarity <= 4 or bool((weapons.get(weapon_key) or {}).get("free"))
+
+    def pack_members(members: List[dict]) -> List[dict]:
+        return [{"cons": m["cons"], "weapon": w_i(m["weapon"]) if m["weapon"] else None,
+                 "refine": m["refine"], "sets": [[s_i(k), n] for k, n in m["sets"]]} for m in members]
+
+    def pack_stats(members: List[dict]) -> dict:
+        packed = []
+        for m in members:
+            if m["total"]:
+                stats = {"main": [], "subs": [],
+                         "tot": [[st_i(k), v] for k, v in sorted(m["total"].items())]}
+            else:
+                stats = {"main": [st_i(x) for x in m["main"]],
+                         "subs": [_compact(m["subs"].get(k, 0)) for k in SUB_ORDER]}
+            for key, field in (("mods", "mods"), ("values", "subValues"), ("counts", "rollCounts")):
+                if m[field]:
+                    stats[key] = [[st_i(k), v] for k, v in sorted(m[field].items())]
+            if m["modifierSources"]:
+                stats["modSources"] = [
+                    {"weapon": source["weapon"], "approximate": source["approximate"],
+                     "stats": [[st_i(k), v] for k, v in sorted(source["stats"].items())]}
+                    for source in m["modifierSources"]]
+            if m["unverifiedModifiers"]:
+                stats["unverified"] = [[st_i(k), v] for k, v in sorted(m["unverifiedModifiers"].items())]
+            packed.append(stats)
+        return {"members": packed}
+
     teams = []
     stats_by_team = []
     n_builds = 0
@@ -758,42 +815,14 @@ def build(sims: List[dict], char_idx: Dict[str, str], weapons: Dict[str, dict],
                 # оружие и видео — лучшего из них
                 ordered = sorted(vals)
                 best = max(agg["runs"], key=lambda r: r[0])
-                real.append({"dps": int(round(ordered[len(ordered) // 2])), "sims": len(vals),
-                             "src": short_link(best[1]), "origin": origin, "members": best[2]})
+                record = {"dps": int(round(ordered[len(ordered) // 2])), "sims": len(vals),
+                          "src": short_link(best[1]), "origin": origin, "members": best[2]}
+                if agg.get("source"):
+                    record["source"] = agg["source"]
+                if agg.get("assumed"):
+                    record["assumed"] = True
+                real.append(record)
                 continue
-            # члены отряда уже в порядке order
-            mem = []
-            stats_mem = []
-            for m in agg["members"]:
-                mem.append({
-                    "cons": m["cons"],
-                    "weapon": w_i(m["weapon"]) if m["weapon"] else None,
-                    "refine": m["refine"],
-                    "sets": [[s_i(k), n] for k, n in m["sets"]],
-                })
-                if m["total"]:
-                    # сим дал только сумму статов артефактов — храним её как есть
-                    stats_mem.append({"main": [], "subs": [],
-                                      "tot": [[st_i(k), v] for k, v in sorted(m["total"].items())]})
-                else:
-                    stats_mem.append({
-                        "main": [st_i(x) for x in m["main"]],
-                        # роллы сабстатов в порядке SUB_ORDER; дробные — у живых аккаунтов
-                        "subs": [_compact(m["subs"].get(k, 0)) for k in SUB_ORDER],
-                    })
-                if m["mods"]:
-                    stats_mem[-1]["mods"] = [[st_i(k), v] for k, v in sorted(m["mods"].items())]
-                if m["subValues"]:
-                    stats_mem[-1]["values"] = [[st_i(k), v] for k, v in sorted(m["subValues"].items())]
-                if m["rollCounts"]:
-                    stats_mem[-1]["counts"] = [[st_i(k), v] for k, v in sorted(m["rollCounts"].items())]
-                if m["modifierSources"]:
-                    stats_mem[-1]["modSources"] = [
-                        {"weapon": source["weapon"], "approximate": source["approximate"],
-                         "stats": [[st_i(k), v] for k, v in sorted(source["stats"].items())]}
-                        for source in m["modifierSources"]]
-                if m["unverifiedModifiers"]:
-                    stats_mem[-1]["unverified"] = [[st_i(k), v] for k, v in sorted(m["unverifiedModifiers"].items())]
             out_builds.append({
                 "dps": int(round(sum(vals) / len(vals))),
                 "sims": len(vals),
@@ -803,7 +832,7 @@ def build(sims: List[dict], char_idx: Dict[str, str], weapons: Dict[str, dict],
                 "kqmCons": all(kqm_cons_ok(m["char"], m["cons"]) and kqm_weapon_ok(m["weapon"])
                                for m in agg["members"]),
                 "kqmArt": all(m["kqmArt"] for m in agg["members"]),
-                "members": mem,
+                "members": pack_members(agg["members"]),
             })
             if agg["keys"]:
                 out_builds[-1]["key"] = agg["keys"][0]
@@ -811,7 +840,7 @@ def build(sims: List[dict], char_idx: Dict[str, str], weapons: Dict[str, dict],
                 out_builds[-1]["reconstructed"] = True
             if agg.get("assumed"):
                 out_builds[-1]["assumed"] = True
-            out_stats.append({"members": stats_mem})
+            out_stats.append(pack_stats(agg["members"]))
             n_builds += 1
         # Сборку, у которой в том же источнике есть не менее сильная с не большими
         # требованиями (созвездия, 5* оружие и его пробуждение), не выберет ни один
@@ -825,13 +854,20 @@ def build(sims: List[dict], char_idx: Dict[str, str], weapons: Dict[str, dict],
             return True
         kept = []
         for b in sorted(real, key=lambda x: (-x["dps"], -x["sims"])):
-            if not any(k["origin"] == b["origin"] and covers(k, b) for k in kept):
+            if b.get("source") == "mhydps" or not any(
+                k["origin"] == b["origin"] and k.get("source") != "mhydps" and covers(k, b) for k in kept
+            ):
                 kept.append(b)
         for b in kept:
-            b["members"] = [{"cons": m["cons"], "weapon": w_i(m["weapon"]) if m["weapon"] else None,
-                             "refine": m["refine"]} for m in b["members"]]
+            members = b["members"]
+            if b.get("source") == "mhydps":
+                b["members"] = pack_members(members)
+                out_stats.append(pack_stats(members))
+            else:
+                b["members"] = [{"cons": m["cons"], "weapon": w_i(m["weapon"]) if m["weapon"] else None,
+                                 "refine": m["refine"]} for m in members]
+                out_stats.append({"members": []})
             out_builds.append(b)
-            out_stats.append({"members": []})
             n_builds += 1
         order_idx = sorted(range(len(out_builds)), key=lambda i: -out_builds[i]["dps"])
         out_builds = [out_builds[i] for i in order_idx]
@@ -968,6 +1004,8 @@ def main():
     print(f"Симов получено: {len(sims)}")
     real = load_stygian()
     print(f"Реальных прохождений (stygian.moe): {len(real)}")
+    mhydps = load_mhydps(real)
+    print(f"Замеров mhydps: {len(mhydps)}")
     community = load_community()
     print(f"Симуляций сообщества: {len(community)}")
 
@@ -977,7 +1015,7 @@ def main():
                 f.write(json.dumps(s, ensure_ascii=False) + "\n")
         print("Кэш сохранён в", args.save_cache)
 
-    db, stats_by_team, full, unknown_chars, unknown_weapons = build(sims + community + real, char_idx, weapons, names)
+    db, stats_by_team, full, unknown_chars, unknown_weapons = build(sims + community + real + mhydps, char_idx, weapons, names)
     print(f"Отрядов: {db['stats']['teams']}, сборок: {db['stats']['builds']} (из {len(full)} полных симов)")
 
     os.makedirs(DATA, exist_ok=True)

@@ -89,7 +89,7 @@
     "progress": "Step {n} of {total}",
     "welcome": {
       "title": "Welcome to GI-Rec",
-      "text": "GI-Rec suggests who to pull and which teams you can build from your characters. Teams come from KQM sims and real Stygian Onslaught clears from stygian.moe. Here is a quick tour."
+      "text": "GI-Rec suggests who to pull and which teams you can build from your characters. Teams come from simulations and recorded runs. Here is a quick tour."
     },
     "roster": {
       "title": "Mark your characters",
@@ -194,11 +194,12 @@
     "basedOnClear": "Based on a Stygian Onslaught clear",
     "bossRun": "Boss Run",
     "assumed": "Assumed",
-    "assumedInfo": "The team and DPS are known. Missing weapon, artifact and stat details are inferred.",
+    "assumedInfo": "The team and DPS are known. Some equipment details may be inferred or missing.",
+    "assumedRunInfo": "Equipment details come from the video description or the player's showcase. Some of the loadout used in the run is unverified.",
     "simModifiers": "Simulation bonuses",
     "weaponModel": "Weapon effect approximation",
     "unverifiedBonuses": "Unverified extra stats",
-    "originFull": { "dummy": "Training dummy runs · stygian.moe" },
+    "originFull": { "dummy": "Training dummy runs" },
     "runs": { "dummy": "Runs: {n}" },
     "refine": "R{n}",
     "source": "View Sim",

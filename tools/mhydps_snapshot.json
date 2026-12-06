@@ -1,0 +1,7524 @@
+{
+  "version": 1,
+  "runs": [
+    {
+      "video": "https://www.youtube.com/watch?v=2wg4kfEW3Sg",
+      "origin": "dummy",
+      "assumed": true,
+      "videoPublished": "2026-08-01",
+      "dps": 715556,
+      "profile": "https://enka.network/u/Aerorai/",
+      "profileBuildDate": null,
+      "profileChecked": "2026-12-07",
+      "team": [
+        {
+          "name": "raiden",
+          "cons": 6,
+          "weapon": "engulfinglightning",
+          "refine": 5,
+          "sets": {
+            "emblemofseveredfate": 4
+          },
+          "main": [
+            "er",
+            "electro%",
+            "cr"
+          ],
+          "subs": {
+            "atk": 1.88,
+            "er": 3.06,
+            "cr": 13.51,
+            "cd": 20.42,
+            "hp": 0.82,
+            "atk%": 2.94,
+            "def": 2.59,
+            "def%": 0.94
+          },
+          "subValues": {
+            "atk": 31.13,
+            "er": 0.1684,
+            "cr": 0.4472,
+            "cd": 1.352,
+            "hp": 209.13,
+            "atk%": 0.1457,
+            "def": 50.92,
+            "def%": 0.0583
+          },
+          "rollCounts": {
+            "atk": 2,
+            "er": 3,
+            "cr": 13,
+            "cd": 19,
+            "hp": 1,
+            "atk%": 3,
+            "def": 3,
+            "def%": 1
+          }
+        },
+        {
+          "name": "chevreuse",
+          "cons": 6,
+          "weapon": "symphonistofscents",
+          "refine": 1,
+          "sets": {
+            "noblesseoblige": 4
+          },
+          "main": [
+            "hp%",
+            "hp%",
+            "hp%"
+          ],
+          "subs": {
+            "def": 2.82,
+            "atk%": 4.94,
+            "hp%": 6.11,
+            "er": 13.28,
+            "cr": 2.23,
+            "cd": 1.88,
+            "hp": 5.65,
+            "em": 1.18,
+            "def%": 4.0
+          },
+          "subValues": {
+            "def": 55.55,
+            "atk%": 0.2448,
+            "hp%": 0.303,
+            "er": 0.7319,
+            "cr": 0.0739,
+            "cd": 0.1244,
+            "hp": 1434.01,
+            "em": 23.31,
+            "def%": 0.2478
+          },
+          "rollCounts": {
+            "def": 3,
+            "atk%": 5,
+            "hp%": 6,
+            "er": 13,
+            "cr": 2,
+            "cd": 2,
+            "hp": 5,
+            "em": 1,
+            "def%": 4
+          }
+        },
+        {
+          "name": "durin",
+          "cons": 6,
+          "weapon": "athameartis",
+          "refine": 2,
+          "sets": {
+            "adaycarvedfromrisingwinds": 4
+          },
+          "main": [
+            "atk%",
+            "pyro%",
+            "cd"
+          ],
+          "subs": {
+            "atk": 4.23,
+            "atk%": 6.23,
+            "cr": 12.8,
+            "cd": 13.85,
+            "def": 2.94,
+            "hp%": 2.12,
+            "def%": 2.23
+          },
+          "subValues": {
+            "atk": 70.02,
+            "atk%": 0.3089,
+            "cr": 0.4238,
+            "cd": 0.9169,
+            "def": 57.87,
+            "hp%": 0.105,
+            "def%": 0.1385
+          },
+          "rollCounts": {
+            "atk": 4,
+            "atk%": 6,
+            "cr": 13,
+            "cd": 13,
+            "def": 3,
+            "hp%": 2,
+            "def%": 2
+          }
+        },
+        {
+          "name": "nicole",
+          "cons": 6,
+          "weapon": "angelosheptades",
+          "refine": 1,
+          "sets": {
+            "celestialgift": 4
+          },
+          "main": [
+            "atk%",
+            "atk%",
+            "atk%"
+          ],
+          "subs": {
+            "er": 10.46,
+            "atk": 5.18,
+            "atk%": 6.58,
+            "em": 2.82,
+            "cd": 3.4,
+            "def": 4.94,
+            "def%": 1.76,
+            "hp": 4.0,
+            "hp%": 3.17
+          },
+          "subValues": {
+            "er": 0.5765,
+            "atk": 85.6,
+            "atk%": 0.3264,
+            "em": 55.95,
+            "cd": 0.2253,
+            "def": 97.21,
+            "def%": 0.1093,
+            "hp": 1015.77,
+            "hp%": 0.1574
+          },
+          "rollCounts": {
+            "er": 10,
+            "atk": 5,
+            "atk%": 7,
+            "em": 3,
+            "cd": 3,
+            "def": 5,
+            "def%": 2,
+            "hp": 4,
+            "hp%": 3
+          }
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1Xe4z6iEeh",
+      "origin": "dummy",
+      "assumed": true,
+      "videoPublished": "2026-11-06T16:11:09+03:00",
+      "dps": 579991,
+      "team": [
+        {
+          "name": "wriothesley",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {
+            "disenchantmentindeepshadow": 4
+          }
+        },
+        {
+          "name": "odette",
+          "cons": 0,
+          "weapon": "exaiphanesblade",
+          "refine": null,
+          "sets": {
+            "heartofthefurnace": 4
+          }
+        },
+        {
+          "name": "mitya",
+          "cons": 0,
+          "weapon": "clashofkings",
+          "refine": 1,
+          "sets": {}
+        },
+        {
+          "name": "sucrose",
+          "cons": 6,
+          "weapon": "thrillingtalesofdragonslayers",
+          "refine": null,
+          "sets": {
+            "viridescentvenerer": 4
+          }
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV11D4z6RE1C",
+      "origin": "dummy",
+      "assumed": true,
+      "videoPublished": "2026-11-06T16:49:01+03:00",
+      "dps": 479408,
+      "team": [
+        {
+          "name": "wriothesley",
+          "cons": 3,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "odette",
+          "cons": 0,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "mitya",
+          "cons": 2,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "sucrose",
+          "cons": 6,
+          "weapon": "thrillingtalesofdragonslayers",
+          "refine": 5,
+          "sets": {}
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1R1kvz2Eoz/",
+      "origin": "dummy",
+      "assumed": true,
+      "videoPublished": "2026-12-02T16:09:54+03:00",
+      "dps": 461418,
+      "team": [
+        {
+          "name": "wriothesley",
+          "cons": 2,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "mitya",
+          "cons": 2,
+          "weapon": "wanderingevenstar",
+          "refine": 3,
+          "sets": {}
+        },
+        {
+          "name": "odette",
+          "cons": 0,
+          "weapon": "exaiphanesblade",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "sucrose",
+          "cons": 6,
+          "weapon": "thrillingtalesofdragonslayers",
+          "refine": null,
+          "sets": {}
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1T3VV6nEZy",
+      "origin": "clear",
+      "assumed": true,
+      "videoPublished": "2026-05-30T18:05:32+03:00",
+      "difficulty": 6,
+      "boss": "Battle-Hardened Glacial Wolf: Glacial Soul",
+      "bossHp": 20201840,
+      "bossHpSource": "https://meropide.com/en/stygian/Battle-Hardened%20Glacial%20Wolf:%20Glacial%20Soul/",
+      "seconds": 114,
+      "team": [
+        {
+          "name": "nefer",
+          "cons": 2,
+          "weapon": "dawningfrost",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "columbina",
+          "cons": 0,
+          "weapon": "favoniuscodex",
+          "refine": null,
+          "sets": {
+            "silkenmoonsserenade": 4
+          }
+        },
+        {
+          "name": "fischl",
+          "cons": 6,
+          "weapon": "favoniuswarbow",
+          "refine": null,
+          "sets": {
+            "deepwoodmemories": 4
+          }
+        },
+        {
+          "name": "sucrose",
+          "cons": 6,
+          "weapon": "sacrificialfragments",
+          "refine": null,
+          "sets": {
+            "instructor": 4
+          }
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1KNss6VESG",
+      "origin": "clear",
+      "assumed": true,
+      "videoPublished": "2026-11-15T17:48:56+03:00",
+      "difficulty": 6,
+      "boss": "Emperor of Fire and Iron: Ordained Conquest",
+      "bossHp": 14042886,
+      "bossHpSource": "https://gamesandchill.com/en/end-game/conflagration/?v=7.2",
+      "seconds": 84,
+      "team": [
+        {
+          "name": "neuvillette",
+          "cons": 0,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "xingqiu",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "sucrose",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "fischl",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1ds13z9ELC",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 1868633,
+      "videoPublished": "2026-11-28T19:51:12+03:00",
+      "team": [
+        {
+          "name": "mitya",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "odette",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "yaemiko",
+          "cons": 6,
+          "weapon": "athousandfloatingdreams",
+          "refine": 5,
+          "sets": {}
+        },
+        {
+          "name": "xilonen",
+          "cons": 3,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1QLJB6LEhp",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 1780000,
+      "videoPublished": "2026-10-17T18:12:43+03:00",
+      "team": [
+        {
+          "name": "durin",
+          "cons": 6,
+          "weapon": "azurelight",
+          "refine": 1,
+          "sets": {}
+        },
+        {
+          "name": "nicole",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "citlali",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "xilonen",
+          "cons": 2,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1caE86BEfQ",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 1680000,
+      "videoPublished": "2026-06-07T21:00:51+03:00",
+      "team": [
+        {
+          "name": "durin",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "citlali",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {
+            "scrolloftheheroofcindercity": 4
+          }
+        },
+        {
+          "name": "furina",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {
+            "noblesseoblige": 4
+          }
+        },
+        {
+          "name": "nicole",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1FYgg6oExz",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 1334756,
+      "videoPublished": "2026-08-15T08:52:12+03:00",
+      "team": [
+        {
+          "name": "wriothesley",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "odette",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "fischl",
+          "cons": 6,
+          "weapon": "elegyfortheend",
+          "refine": 5,
+          "sets": {}
+        },
+        {
+          "name": "nicole",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1Nbpw6rExB",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 1267948,
+      "videoPublished": "2026-10-06T14:26:13+03:00",
+      "team": [
+        {
+          "name": "vesna",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "odette",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "vodyanitsa",
+          "cons": 2,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "faruzan",
+          "cons": 6,
+          "weapon": "elegyfortheend",
+          "refine": null,
+          "sets": {}
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1EBhK68Ex5",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 1240000,
+      "videoPublished": "2026-08-24T16:07:42+03:00",
+      "team": [
+        {
+          "name": "sandrone",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "yaemiko",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "odette",
+          "cons": 6,
+          "weapon": "primordialjadecutter",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "nicole",
+          "cons": 2,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1NApg6hEtk",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 1200312,
+      "videoPublished": "2026-10-10T14:32:13+03:00",
+      "team": [
+        {
+          "name": "vesna",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "odette",
+          "cons": 1,
+          "weapon": "freedomsworn",
+          "refine": 5,
+          "sets": {}
+        },
+        {
+          "name": "vodyanitsa",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "nicole",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1U7eS6CESK",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 1151803,
+      "videoPublished": "2026-09-18T18:36:22+03:00",
+      "team": [
+        {
+          "name": "yaemiko",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "odette",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "nicole",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {
+            "celestialgift": 4
+          }
+        },
+        {
+          "name": "durin",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {
+            "adaycarvedfromrisingwinds": 4
+          }
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1Cdnw6NEm8",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 1080894,
+      "videoPublished": "2026-10-20T17:11:33+03:00",
+      "team": [
+        {
+          "name": "vesna",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "odette",
+          "cons": 2,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "vodyanitsa",
+          "cons": 2,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "diona",
+          "cons": 6,
+          "weapon": "breezebornerefrain",
+          "refine": 5,
+          "sets": {}
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV14veH6tEvM",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 1066594,
+      "videoPublished": "2026-09-15T18:20:57+03:00",
+      "team": [
+        {
+          "name": "wriothesley",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "odette",
+          "cons": 2,
+          "weapon": "azurelight",
+          "refine": 1,
+          "sets": {}
+        },
+        {
+          "name": "yaemiko",
+          "cons": 3,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "nicole",
+          "cons": 2,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1cPs86JEFk/",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 1064560,
+      "videoPublished": "2026-11-19T08:07:34+03:00",
+      "team": [
+        {
+          "name": "wriothesley",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "mitya",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {
+            "tenacityofthemillelith": 4
+          }
+        },
+        {
+          "name": "odette",
+          "cons": 2,
+          "weapon": "",
+          "refine": null,
+          "sets": {
+            "heartofthefurnace": 4
+          }
+        },
+        {
+          "name": "nicole",
+          "cons": 1,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1b4bR65ENZ",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 1057698,
+      "videoPublished": "2026-08-16T18:04:25+03:00",
+      "team": [
+        {
+          "name": "wriothesley",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "odette",
+          "cons": 2,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "yaemiko",
+          "cons": 2,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "nicole",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {
+            "instructor": 4
+          }
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV11LbY6GEr6",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 1055574,
+      "videoPublished": "2026-08-17T07:49:21+03:00",
+      "team": [
+        {
+          "name": "wriothesley",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {
+            "marechausseehunter": 4
+          }
+        },
+        {
+          "name": "odette",
+          "cons": 2,
+          "weapon": "",
+          "refine": null,
+          "sets": {
+            "tenacityofthemillelith": 4
+          }
+        },
+        {
+          "name": "yaemiko",
+          "cons": 1,
+          "weapon": "",
+          "refine": null,
+          "sets": {
+            "heartofthefurnace": 4
+          }
+        },
+        {
+          "name": "nicole",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {
+            "instructor": 4
+          }
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1bqtn61EnN",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 1043000,
+      "videoPublished": "2026-08-30T16:57:53+03:00",
+      "team": [
+        {
+          "name": "chasca",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "bennett",
+          "cons": 6,
+          "weapon": "aquilafavonia",
+          "refine": null,
+          "sets": {
+            "noblesseoblige": 4
+          }
+        },
+        {
+          "name": "citlali",
+          "cons": 2,
+          "weapon": "",
+          "refine": null,
+          "sets": {
+            "scrolloftheheroofcindercity": 4
+          }
+        },
+        {
+          "name": "nicole",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1xyTi6eEb4",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 1015730,
+      "videoPublished": "2026-07-01T18:54:43+03:00",
+      "team": [
+        {
+          "name": "durin",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "nicole",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "xilonen",
+          "cons": 2,
+          "weapon": "favoniussword",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "citlali",
+          "cons": 2,
+          "weapon": "sacrificialfragments",
+          "refine": null,
+          "sets": {}
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV16RHB6vEm8",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 1006075,
+      "videoPublished": "2026-10-03T21:41:49+03:00",
+      "team": [
+        {
+          "name": "vesna",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "odette",
+          "cons": 2,
+          "weapon": "newbough",
+          "refine": 5,
+          "sets": {}
+        },
+        {
+          "name": "vodyanitsa",
+          "cons": 2,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "diona",
+          "cons": 6,
+          "weapon": "breezebornerefrain",
+          "refine": 5,
+          "sets": {}
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1Ajxc6rEqr",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 1003331,
+      "videoPublished": "2026-10-29T18:10:14+03:00",
+      "team": [
+        {
+          "name": "mizuki",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "odette",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "vodyanitsa",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "sucrose",
+          "cons": 6,
+          "weapon": "athousandfloatingdreams",
+          "refine": 1,
+          "sets": {}
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1YqhR6sE6z",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 979239,
+      "videoPublished": "2026-09-26T12:30:06+03:00",
+      "team": [
+        {
+          "name": "vesna",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "odette",
+          "cons": 2,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "vodyanitsa",
+          "cons": 2,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "nicole",
+          "cons": 2,
+          "weapon": "thrillingtalesofdragonslayers",
+          "refine": null,
+          "sets": {
+            "instructor": 4
+          }
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1gNsb6fEAB",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 975285,
+      "videoPublished": "2026-11-19T10:32:12+03:00",
+      "team": [
+        {
+          "name": "mitya",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "odette",
+          "cons": 2,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "valeriy",
+          "cons": 6,
+          "weapon": "favoniussword",
+          "refine": null,
+          "sets": {
+            "instructor": 4
+          }
+        },
+        {
+          "name": "sucrose",
+          "cons": 6,
+          "weapon": "sacrificialfragments",
+          "refine": null,
+          "sets": {
+            "viridescentvenerer": 4
+          }
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1LFW46hEYk",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 969756,
+      "videoPublished": "2026-11-09T08:05:02+03:00",
+      "team": [
+        {
+          "name": "mitya",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "odette",
+          "cons": 2,
+          "weapon": "",
+          "refine": null,
+          "sets": {
+            "heartofthefurnace": 4
+          }
+        },
+        {
+          "name": "valeriy",
+          "cons": 6,
+          "weapon": "fleuvecendreferryman",
+          "refine": null,
+          "sets": {
+            "instructor": 4
+          }
+        },
+        {
+          "name": "sucrose",
+          "cons": 6,
+          "weapon": "sacrificialfragments",
+          "refine": null,
+          "sets": {
+            "viridescentvenerer": 4
+          }
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1JCnc6sE1q/",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 956330,
+      "videoPublished": "2026-10-20T11:09:07+03:00",
+      "team": [
+        {
+          "name": "vesna",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "odette",
+          "cons": 2,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "vodyanitsa",
+          "cons": 2,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "diona",
+          "cons": 6,
+          "weapon": "breezebornerefrain",
+          "refine": null,
+          "sets": {}
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV14i4G6nEHi",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 947998,
+      "videoPublished": "2026-11-03T15:54:46+03:00",
+      "team": [
+        {
+          "name": "vesna",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "odette",
+          "cons": 2,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "vodyanitsa",
+          "cons": 2,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "faruzan",
+          "cons": 6,
+          "weapon": "breezebornerefrain",
+          "refine": 3,
+          "sets": {}
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1SRJF6PEMK",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 900000,
+      "videoPublished": "2026-06-14T07:02:55+03:00",
+      "team": [
+        {
+          "name": "chasca",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "durin",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "citlali",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "nicole",
+          "cons": 2,
+          "weapon": "skywardatlas",
+          "refine": null,
+          "sets": {}
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1eFs96uEGR",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 890986,
+      "videoPublished": "2026-10-28T17:11:00+03:00",
+      "team": [
+        {
+          "name": "vesna",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "odette",
+          "cons": 2,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "vodyanitsa",
+          "cons": 2,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "luminecryo",
+          "cons": 4,
+          "weapon": "favoniussword",
+          "refine": null,
+          "sets": {}
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1rgaV6REKX",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 880729,
+      "videoPublished": "2026-09-28T15:46:57+03:00",
+      "team": [
+        {
+          "name": "wriothesley",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "odette",
+          "cons": 2,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "yaemiko",
+          "cons": 2,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "sucrose",
+          "cons": 6,
+          "weapon": "thrillingtalesofdragonslayers",
+          "refine": null,
+          "sets": {}
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1Rw4p6WEWS",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 869309,
+      "videoPublished": "2026-11-07T21:06:16+03:00",
+      "team": [
+        {
+          "name": "mitya",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "odette",
+          "cons": 2,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "valeriy",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {
+            "instructor": 4
+          }
+        },
+        {
+          "name": "sucrose",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1b74i6DEgb/",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 840872,
+      "videoPublished": "2026-11-06T07:02:17+03:00",
+      "team": [
+        {
+          "name": "mitya",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "odette",
+          "cons": 0,
+          "weapon": "exaiphanesblade",
+          "refine": null,
+          "sets": {
+            "heartofthefurnace": 4
+          }
+        },
+        {
+          "name": "valeriy",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "sucrose",
+          "cons": 6,
+          "weapon": "sacrificialfragments",
+          "refine": null,
+          "sets": {}
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1CjJT6VEEL",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 833688,
+      "videoPublished": "2026-06-15T01:04:37+03:00",
+      "team": [
+        {
+          "name": "varka",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "prune",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "nicole",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "durin",
+          "cons": 2,
+          "weapon": "aquilafavonia",
+          "refine": null,
+          "sets": {}
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1G1JR6fEqi",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 832300,
+      "videoPublished": "2026-10-19T16:54:32+03:00",
+      "team": [
+        {
+          "name": "chasca",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "citlali",
+          "cons": 2,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "bennett",
+          "cons": 6,
+          "weapon": "aquilafavonia",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "nicole",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1mpxX6tE6t",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 823671,
+      "videoPublished": "2026-11-04T08:58:38+03:00",
+      "team": [
+        {
+          "name": "sandrone",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "odette",
+          "cons": 2,
+          "weapon": "exaiphanesblade",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "mitya",
+          "cons": 0,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "alyosha",
+          "cons": 6,
+          "weapon": "symphonistofscents",
+          "refine": 1,
+          "sets": {}
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1HA1TzWEse",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 823210,
+      "videoPublished": "2026-11-28T14:40:53+03:00",
+      "profile": "https://enka.network/u/227219192/",
+      "profileBuildDate": null,
+      "profileChecked": "2026-12-07",
+      "team": [
+        {
+          "name": "zibai",
+          "cons": 2,
+          "weapon": "lightbearingmoonshard",
+          "refine": 1,
+          "sets": {
+            "nightoftheskysunveiling": 4
+          },
+          "main": [
+            "def%",
+            "def%",
+            "def%"
+          ],
+          "subs": {
+            "atk": 0.82,
+            "cd": 17.84,
+            "cr": 14.92,
+            "def": 0.94,
+            "def%": 3.53,
+            "em": 4.94,
+            "hp": 1.18,
+            "hp%": 1.06
+          },
+          "subValues": {
+            "atk": 13.62,
+            "cd": 1.1811,
+            "cr": 0.4938,
+            "def": 18.52,
+            "def%": 0.2187,
+            "em": 97.91,
+            "hp": 298.75,
+            "hp%": 0.0525
+          },
+          "rollCounts": {
+            "atk": 1,
+            "cd": 17,
+            "cr": 15,
+            "def": 1,
+            "def%": 3,
+            "em": 5,
+            "hp": 1,
+            "hp%": 1
+          }
+        },
+        {
+          "name": "linnea",
+          "cons": 2,
+          "weapon": "covenantoffrostandsnow",
+          "refine": 5,
+          "sets": {
+            "huskofopulentdreams": 4
+          },
+          "main": [
+            "def%",
+            "def%",
+            "def%"
+          ],
+          "subs": {
+            "atk": 2.0,
+            "atk%": 2.0,
+            "cd": 14.08,
+            "cr": 10.92,
+            "def": 2.82,
+            "def%": 6.82,
+            "em": 3.18,
+            "er": 1.76
+          },
+          "subValues": {
+            "atk": 33.07,
+            "atk%": 0.0991,
+            "cd": 0.9324,
+            "cr": 0.3616,
+            "def": 55.55,
+            "def%": 0.4227,
+            "em": 62.94,
+            "er": 0.0971
+          },
+          "rollCounts": {
+            "atk": 2,
+            "atk%": 2,
+            "cd": 13,
+            "cr": 11,
+            "def": 3,
+            "def%": 7,
+            "em": 3,
+            "er": 2
+          }
+        },
+        {
+          "name": "columbina",
+          "cons": 6,
+          "weapon": "nocturnescurtaincall",
+          "refine": 1,
+          "sets": {
+            "aubadeofmorningstarandmoon": 4
+          },
+          "main": [
+            "hp%",
+            "hp%",
+            "cd"
+          ],
+          "subs": {
+            "atk": 0.82,
+            "cd": 10.45,
+            "cr": 14.8,
+            "em": 3.06,
+            "er": 6.82,
+            "hp": 0.82,
+            "hp%": 6.11
+          },
+          "subValues": {
+            "atk": 13.62,
+            "cd": 0.6915,
+            "cr": 0.4899,
+            "em": 60.61,
+            "er": 0.3756,
+            "hp": 209.13,
+            "hp%": 0.3031
+          },
+          "rollCounts": {
+            "atk": 1,
+            "cd": 10,
+            "cr": 15,
+            "em": 3,
+            "er": 7,
+            "hp": 1,
+            "hp%": 6
+          }
+        },
+        {
+          "name": "illuga",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {
+            "silkenmoonsserenade": 4
+          }
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1PCHe6tEio",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 816540,
+      "videoPublished": "2026-10-03T14:00:25+03:00",
+      "team": [
+        {
+          "name": "vesna",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "odette",
+          "cons": 0,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "vodyanitsa",
+          "cons": 2,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "faruzan",
+          "cons": 6,
+          "weapon": "breezebornerefrain",
+          "refine": 5,
+          "sets": {}
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1kX8H63Ecx",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 796837,
+      "videoPublished": "2026-08-19T19:50:32+03:00",
+      "team": [
+        {
+          "name": "wriothesley",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "odette",
+          "cons": 2,
+          "weapon": "exaiphanesblade",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "fischl",
+          "cons": 6,
+          "weapon": "elegyfortheend",
+          "refine": 1,
+          "sets": {}
+        },
+        {
+          "name": "nicole",
+          "cons": 2,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1wAxw6gENf",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 795742,
+      "videoPublished": "2026-10-29T16:29:51+03:00",
+      "team": [
+        {
+          "name": "zibai",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "columbina",
+          "cons": 2,
+          "weapon": "sacrificialjade",
+          "refine": 5,
+          "sets": {}
+        },
+        {
+          "name": "linnea",
+          "cons": 2,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "illuga",
+          "cons": 6,
+          "weapon": "frostbreath",
+          "refine": 2,
+          "sets": {}
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1n5nX6KESK",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 791075,
+      "videoPublished": "2026-10-26T02:27:50+03:00",
+      "team": [
+        {
+          "name": "sandrone",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "odette",
+          "cons": 2,
+          "weapon": "exaiphanesblade",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "yaemiko",
+          "cons": 1,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "alyosha",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1uQGX6aEVq",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 777500,
+      "videoPublished": "2026-05-28T09:35:21+03:00",
+      "team": [
+        {
+          "name": "chasca",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "nicole",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "citlali",
+          "cons": 2,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "bennett",
+          "cons": 6,
+          "weapon": "aquilafavonia",
+          "refine": null,
+          "sets": {}
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1PdpN6SE19/",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 770817,
+      "videoPublished": "2026-10-06T22:08:36+03:00",
+      "team": [
+        {
+          "name": "mizuki",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "odette",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {
+            "heartofthefurnace": 4
+          }
+        },
+        {
+          "name": "vodyanitsa",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {
+            "instructor": 4
+          }
+        },
+        {
+          "name": "luminecryo",
+          "cons": 4,
+          "weapon": "",
+          "refine": null,
+          "sets": {
+            "tenacityofthemillelith": 4
+          }
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1SPYv6AEUL",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 767166,
+      "videoPublished": "2026-09-13T11:08:18+03:00",
+      "team": [
+        {
+          "name": "zibai",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "columbina",
+          "cons": 2,
+          "weapon": "sacrificialjade",
+          "refine": 5,
+          "sets": {}
+        },
+        {
+          "name": "linnea",
+          "cons": 2,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "illuga",
+          "cons": 6,
+          "weapon": "frostbreath",
+          "refine": 1,
+          "sets": {
+            "instructor": 4
+          }
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1WuHP6uEGP",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 760424,
+      "videoPublished": "2026-10-24T11:02:50+03:00",
+      "team": [
+        {
+          "name": "sandrone",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "odette",
+          "cons": 2,
+          "weapon": "primordialjadecutter",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "yaemiko",
+          "cons": 1,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "alyosha",
+          "cons": 6,
+          "weapon": "symphonistofscents",
+          "refine": null,
+          "sets": {}
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1AYHD6uE7C/",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 746554,
+      "videoPublished": "2026-10-08T13:54:15+03:00",
+      "team": [
+        {
+          "name": "sandrone",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "odette",
+          "cons": 2,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "yaemiko",
+          "cons": 1,
+          "weapon": "thrillingtalesofdragonslayers",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "alyosha",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1YnJk6tEVp",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 740636,
+      "videoPublished": "2026-10-15T09:18:49+03:00",
+      "team": [
+        {
+          "name": "skirk",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {
+            "noblesseoblige": 4
+          }
+        },
+        {
+          "name": "escoffier",
+          "cons": 1,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "furina",
+          "cons": 2,
+          "weapon": "favoniussword",
+          "refine": null,
+          "sets": {
+            "scrolloftheheroofcindercity": 4
+          }
+        },
+        {
+          "name": "vodyanitsa",
+          "cons": 2,
+          "weapon": "",
+          "refine": null,
+          "sets": {
+            "tenacityofthemillelith": 4
+          }
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1vyJV6EE6h",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 738000,
+      "videoPublished": "2026-06-12T19:48:18+03:00",
+      "team": [
+        {
+          "name": "durin",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {
+            "tenacityofthemillelith": 4
+          }
+        },
+        {
+          "name": "lohen",
+          "cons": 0,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "xilonen",
+          "cons": 2,
+          "weapon": "favoniussword",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "nicole",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1vn8M6dEsS",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 720898,
+      "videoPublished": "2026-08-21T08:54:32+03:00",
+      "team": [
+        {
+          "name": "sandrone",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "odette",
+          "cons": 2,
+          "weapon": "primordialjadecutter",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "alyosha",
+          "cons": 6,
+          "weapon": "symphonistofscents",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "yaemiko",
+          "cons": 1,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1j3hy6aEtY",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 720694,
+      "videoPublished": "2026-09-25T12:01:03+03:00",
+      "team": [
+        {
+          "name": "vesna",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "odette",
+          "cons": 2,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "vodyanitsa",
+          "cons": 0,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "faruzan",
+          "cons": 6,
+          "weapon": "favoniuswarbow",
+          "refine": null,
+          "sets": {}
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV15Zh56UESU",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 711395,
+      "videoPublished": "2026-08-25T15:19:29+03:00",
+      "team": [
+        {
+          "name": "zibai",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "linnea",
+          "cons": 2,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "columbina",
+          "cons": 2,
+          "weapon": "sacrificialjade",
+          "refine": 2,
+          "sets": {}
+        },
+        {
+          "name": "illuga",
+          "cons": 6,
+          "weapon": "favoniuslance",
+          "refine": null,
+          "sets": {}
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1Ws7y61Edt",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 707000,
+      "videoPublished": "2026-06-05T18:29:32+03:00",
+      "team": [
+        {
+          "name": "escoffier",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "xilonen",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {
+            "scrolloftheheroofcindercity": 4
+          }
+        },
+        {
+          "name": "durin",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "nicole",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1oH8G6zEra",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 705861,
+      "videoPublished": "2026-08-18T15:27:53+03:00",
+      "team": [
+        {
+          "name": "sandrone",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "odette",
+          "cons": 2,
+          "weapon": "exaiphanesblade",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "alyosha",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "yaemiko",
+          "cons": 1,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1eosD6YE2D/",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 665435,
+      "videoPublished": "2026-11-18T19:29:16+03:00",
+      "team": [
+        {
+          "name": "mitya",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "odette",
+          "cons": 0,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "yaemiko",
+          "cons": 4,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "valeriy",
+          "cons": 6,
+          "weapon": "favoniussword",
+          "refine": null,
+          "sets": {}
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1Bahf65ENu",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 661587,
+      "videoPublished": "2026-09-23T20:26:42+03:00",
+      "team": [
+        {
+          "name": "vesna",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "odette",
+          "cons": 2,
+          "weapon": "exaiphanesblade",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "vodyanitsa",
+          "cons": 0,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "faruzan",
+          "cons": 6,
+          "weapon": "favoniuswarbow",
+          "refine": null,
+          "sets": {
+            "noblesseoblige": 4
+          }
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1xb1Uz2EZz",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 653536,
+      "videoPublished": "2026-11-29T22:56:37+03:00",
+      "team": [
+        {
+          "name": "wriothesley",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "odette",
+          "cons": 2,
+          "weapon": "exaiphanesblade",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "fischl",
+          "cons": 6,
+          "weapon": "favoniuswarbow",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "sucrose",
+          "cons": 6,
+          "weapon": "thrillingtalesofdragonslayers",
+          "refine": null,
+          "sets": {}
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1Mo3N6fEJj?p=5",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 652563,
+      "videoPublished": "2026-07-27T23:39:21+03:00",
+      "team": [
+        {
+          "name": "venti",
+          "cons": 6,
+          "weapon": "skywardharp",
+          "refine": 5,
+          "sets": {}
+        },
+        {
+          "name": "faruzan",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "nicole",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "bennett",
+          "cons": 6,
+          "weapon": "aquilafavonia",
+          "refine": null,
+          "sets": {}
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1pYhg6JEZc",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 607416,
+      "videoPublished": "2026-08-25T08:19:38+03:00",
+      "team": [
+        {
+          "name": "zibai",
+          "cons": 0,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "linnea",
+          "cons": 2,
+          "weapon": "",
+          "refine": null,
+          "sets": {
+            "huskofopulentdreams": 4
+          }
+        },
+        {
+          "name": "columbina",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "illuga",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV18GxT6BECM",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 603512,
+      "videoPublished": "2026-10-27T05:18:59+03:00",
+      "team": [
+        {
+          "name": "vesna",
+          "cons": 0,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "odette",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "vodyanitsa",
+          "cons": 2,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "luminecryo",
+          "cons": 4,
+          "weapon": "exaiphanesblade",
+          "refine": null,
+          "sets": {}
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1aqH764EMU",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 602854,
+      "videoPublished": "2026-10-04T18:10:27+03:00",
+      "team": [
+        {
+          "name": "vesna",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "vodyanitsa",
+          "cons": 0,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "odette",
+          "cons": 0,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "diona",
+          "cons": 6,
+          "weapon": "breezebornerefrain",
+          "refine": 4,
+          "sets": {}
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1ndMh6yEbB",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 599366,
+      "videoPublished": "2026-07-07T18:30:29+03:00",
+      "team": [
+        {
+          "name": "sandrone",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "yaemiko",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "qiqi",
+          "cons": 0,
+          "weapon": "freedomsworn",
+          "refine": 2,
+          "sets": {
+            "tenacityofthemillelith": 4
+          }
+        },
+        {
+          "name": "nicole",
+          "cons": 2,
+          "weapon": "",
+          "refine": null,
+          "sets": {
+            "celestialgift": 4
+          }
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV19KHx6SEVV",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 594238,
+      "videoPublished": "2026-10-05T17:27:28+03:00",
+      "team": [
+        {
+          "name": "vesna",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "odette",
+          "cons": 0,
+          "weapon": "newbough",
+          "refine": 5,
+          "sets": {}
+        },
+        {
+          "name": "faruzan",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "diona",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1zQhZ6rEL7",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 592918,
+      "videoPublished": "2026-09-23T20:53:06+03:00",
+      "team": [
+        {
+          "name": "flins",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "sucrose",
+          "cons": 6,
+          "weapon": "sacrificialfragments",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "columbina",
+          "cons": 2,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "ineffa",
+          "cons": 1,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1pfGt6SEnJ",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 583000,
+      "videoPublished": "2026-05-22T12:00:27+03:00",
+      "team": [
+        {
+          "name": "durin",
+          "cons": 6,
+          "weapon": "wolffang",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "citlali",
+          "cons": 2,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "sucrose",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "nicole",
+          "cons": 0,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV14WeS6zE7D",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 581800,
+      "videoPublished": "2026-09-18T17:05:11+03:00",
+      "team": [
+        {
+          "name": "odette",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "sandrone",
+          "cons": 0,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "yaemiko",
+          "cons": 1,
+          "weapon": "thewidsith",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "qiqi",
+          "cons": 0,
+          "weapon": "favoniussword",
+          "refine": null,
+          "sets": {}
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1ZLaa6PEN8",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 563701,
+      "videoPublished": "2026-09-27T17:05:23+03:00",
+      "team": [
+        {
+          "name": "vesna",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "odette",
+          "cons": 0,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "vodyanitsa",
+          "cons": 0,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "diona",
+          "cons": 6,
+          "weapon": "breezebornerefrain",
+          "refine": 3,
+          "sets": {}
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1zNau6kEDb",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 563090,
+      "videoPublished": "2026-09-24T23:03:21+03:00",
+      "team": [
+        {
+          "name": "kazuha",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "faruzan",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {
+            "tenacityofthemillelith": 4
+          }
+        },
+        {
+          "name": "durin",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "nicole",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {
+            "celestialgift": 4
+          }
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1ZZbi6gEao",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 562680,
+      "videoPublished": "2026-08-17T16:32:22+03:00",
+      "team": [
+        {
+          "name": "wriothesley",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "odette",
+          "cons": 0,
+          "weapon": "",
+          "refine": null,
+          "sets": {
+            "heartofthefurnace": 4
+          }
+        },
+        {
+          "name": "yaemiko",
+          "cons": 1,
+          "weapon": "",
+          "refine": null,
+          "sets": {
+            "tenacityofthemillelith": 4
+          }
+        },
+        {
+          "name": "xilonen",
+          "cons": 2,
+          "weapon": "favoniussword",
+          "refine": null,
+          "sets": {
+            "instructor": 4
+          }
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1yH1MzFEyC",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 553900,
+      "videoPublished": "2026-11-28T11:20:05+03:00",
+      "team": [
+        {
+          "name": "zibai",
+          "cons": 2,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "columbina",
+          "cons": 2,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "linnea",
+          "cons": 2,
+          "weapon": "covenantoffrostandsnow",
+          "refine": 5,
+          "sets": {}
+        },
+        {
+          "name": "illuga",
+          "cons": 6,
+          "weapon": "frostbreath",
+          "refine": 2,
+          "sets": {}
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1Z3nt6cEvJ",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 541894,
+      "videoPublished": "2026-10-23T06:04:07+03:00",
+      "team": [
+        {
+          "name": "vesna",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "odette",
+          "cons": 0,
+          "weapon": "favoniussword",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "faruzan",
+          "cons": 6,
+          "weapon": "favoniuswarbow",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "diona",
+          "cons": 6,
+          "weapon": "breezebornerefrain",
+          "refine": null,
+          "sets": {}
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1vFaY6PEQG",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 540589,
+      "videoPublished": "2026-09-27T14:45:38+03:00",
+      "team": [
+        {
+          "name": "vesna",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "odette",
+          "cons": 0,
+          "weapon": "favoniussword",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "diona",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "faruzan",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1xFeA6zEL4",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 537849,
+      "videoPublished": "2026-09-16T18:27:53+03:00",
+      "team": [
+        {
+          "name": "odette",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "sandrone",
+          "cons": 0,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "alyosha",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "qiqi",
+          "cons": 0,
+          "weapon": "favoniussword",
+          "refine": null,
+          "sets": {}
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1boNwzDEdw",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 520000,
+      "videoPublished": "2026-03-07T14:42:47+03:00",
+      "team": [
+        {
+          "name": "flins",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "ineffa",
+          "cons": 1,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "columbina",
+          "cons": 2,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "sucrose",
+          "cons": 6,
+          "weapon": "sacrificialfragments",
+          "refine": null,
+          "sets": {}
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1mkbQ6iEbs",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 518313,
+      "videoPublished": "2026-08-16T08:38:18+03:00",
+      "team": [
+        {
+          "name": "wriothesley",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "odette",
+          "cons": 0,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "fischl",
+          "cons": 6,
+          "weapon": "elegyfortheend",
+          "refine": 1,
+          "sets": {}
+        },
+        {
+          "name": "nicole",
+          "cons": 0,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1pE1KzWE1b",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 513465,
+      "videoPublished": "2026-11-28T07:56:48+03:00",
+      "team": [
+        {
+          "name": "vesna",
+          "cons": 2,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "odette",
+          "cons": 2,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "vodyanitsa",
+          "cons": 0,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "luminecryo",
+          "cons": 6,
+          "weapon": "exaiphanesblade",
+          "refine": null,
+          "sets": {}
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1iYMA6dEW5",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 510000,
+      "videoPublished": "2026-07-04T12:04:28+03:00",
+      "team": [
+        {
+          "name": "sandrone",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "yaemiko",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "nicole",
+          "cons": 2,
+          "weapon": "skywardatlas",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "qiqi",
+          "cons": 0,
+          "weapon": "favoniussword",
+          "refine": null,
+          "sets": {}
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1qjhU6yEmB",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 508972,
+      "videoPublished": "2026-09-25T18:51:14+03:00",
+      "team": [
+        {
+          "name": "vesna",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "odette",
+          "cons": 0,
+          "weapon": "favoniussword",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "faruzan",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "diona",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1actB6PEBS",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 508548,
+      "videoPublished": "2026-09-04T14:53:35+03:00",
+      "team": [
+        {
+          "name": "wriothesley",
+          "cons": 2,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "odette",
+          "cons": 2,
+          "weapon": "exaiphanesblade",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "yaemiko",
+          "cons": 2,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "nicole",
+          "cons": 2,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1h9sW6DED3",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 492405,
+      "videoPublished": "2026-11-15T19:13:03+03:00",
+      "team": [
+        {
+          "name": "zibai",
+          "cons": 1,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "linnea",
+          "cons": 2,
+          "weapon": "covenantoffrostandsnow",
+          "refine": null,
+          "sets": {
+            "huskofopulentdreams": 4
+          }
+        },
+        {
+          "name": "columbina",
+          "cons": 2,
+          "weapon": "",
+          "refine": null,
+          "sets": {
+            "aubadeofmorningstarandmoon": 4
+          }
+        },
+        {
+          "name": "illuga",
+          "cons": 6,
+          "weapon": "frostbreath",
+          "refine": null,
+          "sets": {
+            "silkenmoonsserenade": 4
+          }
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1hZxX6eEwH",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 479174,
+      "videoPublished": "2026-11-04T15:36:51+03:00",
+      "team": [
+        {
+          "name": "vesna",
+          "cons": 2,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "odette",
+          "cons": 2,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "vodyanitsa",
+          "cons": 0,
+          "weapon": "",
+          "refine": null,
+          "sets": {
+            "tenacityofthemillelith": 4
+          }
+        },
+        {
+          "name": "luminecryo",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {
+            "noblesseoblige": 4
+          }
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1jMRkBJEEC",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 478624,
+      "videoPublished": "2026-05-05T05:43:57+03:00",
+      "team": [
+        {
+          "name": "nefer",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "lauma",
+          "cons": 0,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "columbina",
+          "cons": 0,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "sucrose",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {
+            "instructor": 4
+          }
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1GK3U6XERU",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 471917,
+      "videoPublished": "2026-08-01T18:05:01+03:00",
+      "team": [
+        {
+          "name": "arlecchino",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "citlali",
+          "cons": 2,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "sucrose",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "bennett",
+          "cons": 6,
+          "weapon": "aquilafavonia",
+          "refine": null,
+          "sets": {}
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1oF4w6NEDa",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 462612,
+      "videoPublished": "2026-11-02T14:48:16+03:00",
+      "team": [
+        {
+          "name": "wriothesley",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "odette",
+          "cons": 0,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "fischl",
+          "cons": 6,
+          "weapon": "breezebornerefrain",
+          "refine": 1,
+          "sets": {}
+        },
+        {
+          "name": "xilonen",
+          "cons": 0,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1y6s869EJ8",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 450588,
+      "videoPublished": "2026-11-19T16:37:22+03:00",
+      "team": [
+        {
+          "name": "vesna",
+          "cons": 2,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "odette",
+          "cons": 2,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "vodyanitsa",
+          "cons": 0,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "luminecryo",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {
+            "noblesseoblige": 4
+          }
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1zS1zz3Exh/",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 450000,
+      "videoPublished": "2026-12-02T02:20:46+03:00",
+      "team": [
+        {
+          "name": "wriothesley",
+          "cons": 2,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "odette",
+          "cons": 0,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "mitya",
+          "cons": 2,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "sucrose",
+          "cons": 6,
+          "weapon": "thrillingtalesofdragonslayers",
+          "refine": null,
+          "sets": {}
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1WsAdzsENK",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 444127,
+      "videoPublished": "2026-03-03T07:56:53+03:00",
+      "team": [
+        {
+          "name": "flins",
+          "cons": 2,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "columbina",
+          "cons": 2,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "ineffa",
+          "cons": 1,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "sucrose",
+          "cons": 6,
+          "weapon": "sacrificialfragments",
+          "refine": null,
+          "sets": {}
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1EGgr6kEPB",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 435511,
+      "videoPublished": "2026-07-22T09:42:58+03:00",
+      "team": [
+        {
+          "name": "zibai",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "linnea",
+          "cons": 0,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "columbina",
+          "cons": 0,
+          "weapon": "favoniuscodex",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "illuga",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1qeb26qEWt/",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 429721,
+      "videoPublished": "2026-08-15T18:29:27+03:00",
+      "team": [
+        {
+          "name": "sandrone",
+          "cons": 2,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "odette",
+          "cons": 2,
+          "weapon": "exaiphanesblade",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "alyosha",
+          "cons": 6,
+          "weapon": "favoniuslance",
+          "refine": null,
+          "sets": {
+            "noblesseoblige": 4
+          }
+        },
+        {
+          "name": "yaemiko",
+          "cons": 1,
+          "weapon": "thewidsith",
+          "refine": null,
+          "sets": {
+            "tenacityofthemillelith": 4
+          }
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1T8WY6NECr/",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 428694,
+      "videoPublished": "2026-11-13T04:39:54+03:00",
+      "team": [
+        {
+          "name": "vesna",
+          "cons": 1,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "odette",
+          "cons": 2,
+          "weapon": "newbough",
+          "refine": 3,
+          "sets": {}
+        },
+        {
+          "name": "vodyanitsa",
+          "cons": 1,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "luminecryo",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1szgE6REFG",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 424332,
+      "videoPublished": "2026-08-13T06:44:40+03:00",
+      "team": [
+        {
+          "name": "sandrone",
+          "cons": 2,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "odette",
+          "cons": 2,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "alyosha",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {
+            "heartofthefurnace": 4
+          }
+        },
+        {
+          "name": "yaemiko",
+          "cons": 1,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1fDaa6gEtF",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 419823,
+      "videoPublished": "2026-09-27T16:36:19+03:00",
+      "team": [
+        {
+          "name": "vesna",
+          "cons": 2,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "odette",
+          "cons": 2,
+          "weapon": "exaiphanesblade",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "diona",
+          "cons": 6,
+          "weapon": "favoniuswarbow",
+          "refine": null,
+          "sets": {
+            "heartofthefurnace": 4
+          }
+        },
+        {
+          "name": "faruzan",
+          "cons": 6,
+          "weapon": "breezebornerefrain",
+          "refine": null,
+          "sets": {}
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1BUykz1E5o",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 408354,
+      "videoPublished": "2026-11-25T15:02:05+03:00",
+      "team": [
+        {
+          "name": "mitya",
+          "cons": 2,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "diona",
+          "cons": 6,
+          "weapon": "breezebornerefrain",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "valeriy",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "sucrose",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV16sah6uErP/?share_source=copy_web&vd_source=911817573ffc20c351a8855b9316911a",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 402373,
+      "videoPublished": "2026-09-27T10:20:28+03:00",
+      "team": [
+        {
+          "name": "vesna",
+          "cons": 2,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "odette",
+          "cons": 2,
+          "weapon": "exaiphanesblade",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "qiqi",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {
+            "heartofthefurnace": 4
+          }
+        },
+        {
+          "name": "faruzan",
+          "cons": 6,
+          "weapon": "breezebornerefrain",
+          "refine": null,
+          "sets": {}
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1RCEt6HE7x",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 401844,
+      "videoPublished": "2026-06-07T15:41:37+03:00",
+      "team": [
+        {
+          "name": "baizhu",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "fischl",
+          "cons": 6,
+          "weapon": "elegyfortheend",
+          "refine": 5,
+          "sets": {}
+        },
+        {
+          "name": "durin",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "nicole",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1A9FQzMErv",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 401373,
+      "videoPublished": "2026-02-10T13:39:36+03:00",
+      "team": [
+        {
+          "name": "flins",
+          "cons": 2,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "ineffa",
+          "cons": 1,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "columbina",
+          "cons": 2,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "sucrose",
+          "cons": 6,
+          "weapon": "sacrificialfragments",
+          "refine": null,
+          "sets": {}
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1BCGB66E4t",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 400000,
+      "videoPublished": "2026-05-23T15:23:03+03:00",
+      "team": [
+        {
+          "name": "eula",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "raiden",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "durin",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {
+            "noblesseoblige": 4
+          }
+        },
+        {
+          "name": "nicole",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1i7426hESH",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 395328,
+      "videoPublished": "2026-08-29T16:27:13+03:00",
+      "team": [
+        {
+          "name": "durin",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "lohen",
+          "cons": 0,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "nicole",
+          "cons": 0,
+          "weapon": "skywardatlas",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "citlali",
+          "cons": 0,
+          "weapon": "sacrificialfragments",
+          "refine": null,
+          "sets": {}
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1DhGH6yETW",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 390345,
+      "videoPublished": "2026-05-24T17:11:55+03:00",
+      "team": [
+        {
+          "name": "varesa",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "iansan",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "chevreuse",
+          "cons": 6,
+          "weapon": "favoniuslance",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "dehya",
+          "cons": 2,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1yhh96zENy",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 380545,
+      "videoPublished": "2026-09-26T07:52:41+03:00",
+      "team": [
+        {
+          "name": "sandrone",
+          "cons": 0,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "odette",
+          "cons": 2,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "alyosha",
+          "cons": 6,
+          "weapon": "favoniuslance",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "yaemiko",
+          "cons": 1,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1cVHB6eE4B",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 364589,
+      "videoPublished": "2026-10-04T05:00:00+03:00",
+      "team": [
+        {
+          "name": "skirk",
+          "cons": 2,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "escoffier",
+          "cons": 1,
+          "weapon": "favoniuslance",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "furina",
+          "cons": 2,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "vodyanitsa",
+          "cons": 0,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1jTy7zqEPi",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 363005,
+      "videoPublished": "2026-11-22T17:47:37+03:00",
+      "team": [
+        {
+          "name": "mitya",
+          "cons": 2,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "diona",
+          "cons": 6,
+          "weapon": "breezebornerefrain",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "valeriy",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "sucrose",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1j4ju6eE1K",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 353451,
+      "videoPublished": "2026-06-16T10:57:52+03:00",
+      "team": [
+        {
+          "name": "nefer",
+          "cons": 2,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "lauma",
+          "cons": 2,
+          "weapon": "athousandfloatingdreams",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "columbina",
+          "cons": 0,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "nahida",
+          "cons": 2,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1VLPwzREfw",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 352781,
+      "videoPublished": "2026-03-04T13:00:00+03:00",
+      "team": [
+        {
+          "name": "zhongli",
+          "cons": 5,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "xianyun",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "citlali",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "bennett",
+          "cons": 6,
+          "weapon": "freedomsworn",
+          "refine": null,
+          "sets": {
+            "instructor": 4
+          }
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1Ty1VzSEDV?p=1",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 349700,
+      "videoPublished": "2026-11-29T08:49:40+03:00",
+      "team": [
+        {
+          "name": "varesa",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "durin",
+          "cons": 2,
+          "weapon": "favoniussword",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "chevreuse",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "iansan",
+          "cons": 6,
+          "weapon": "skywardspine",
+          "refine": null,
+          "sets": {}
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1M61wzXEmG",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 348576,
+      "videoPublished": "2026-11-24T22:42:33+03:00",
+      "team": [
+        {
+          "name": "zibai",
+          "cons": 2,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "linnea",
+          "cons": 2,
+          "weapon": "",
+          "refine": null,
+          "sets": {
+            "huskofopulentdreams": 4
+          }
+        },
+        {
+          "name": "columbina",
+          "cons": 0,
+          "weapon": "favoniuscodex",
+          "refine": 5,
+          "sets": {
+            "silkenmoonsserenade": 4
+          }
+        },
+        {
+          "name": "illuga",
+          "cons": 6,
+          "weapon": "favoniuslance",
+          "refine": 5,
+          "sets": {
+            "instructor": 4
+          }
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1winG6fE32/",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 345955,
+      "videoPublished": "2026-10-18T12:05:34+03:00",
+      "team": [
+        {
+          "name": "vesna",
+          "cons": 2,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "odette",
+          "cons": 0,
+          "weapon": "favoniussword",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "vodyanitsa",
+          "cons": 0,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "faruzan",
+          "cons": 6,
+          "weapon": "breezebornerefrain",
+          "refine": 5,
+          "sets": {}
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1DDNu6oEUY",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 344253,
+      "videoPublished": "2026-07-12T13:25:28+03:00",
+      "team": [
+        {
+          "name": "ganyu",
+          "cons": 6,
+          "weapon": "aquasimulacra",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "nicole",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "emilie",
+          "cons": 0,
+          "weapon": "sacrificersstaff",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "durin",
+          "cons": 2,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1v9V26fE92",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 340000,
+      "videoPublished": "2026-06-03T13:11:23+03:00",
+      "team": [
+        {
+          "name": "emilie",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "xiangling",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "durin",
+          "cons": 0,
+          "weapon": "favoniussword",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "nicole",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1VShb6nER4",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 339821,
+      "videoPublished": "2026-09-23T18:23:10+03:00",
+      "team": [
+        {
+          "name": "vesna",
+          "cons": 2,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "odette",
+          "cons": 2,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "qiqi",
+          "cons": 3,
+          "weapon": "favoniussword",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "faruzan",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1Gi826FEWm",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 335719,
+      "videoPublished": "2026-08-22T18:11:14+03:00",
+      "team": [
+        {
+          "name": "sandrone",
+          "cons": 0,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "odette",
+          "cons": 2,
+          "weapon": "exaiphanesblade",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "alyosha",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "qiqi",
+          "cons": 0,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1hdybzYEzN",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 333810,
+      "videoPublished": "2026-11-21T09:15:10+03:00",
+      "team": [
+        {
+          "name": "linnea",
+          "cons": 2,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "columbina",
+          "cons": 2,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "illuga",
+          "cons": 6,
+          "weapon": "dragonsbane",
+          "refine": 5,
+          "sets": {
+            "silkenmoonsserenade": 4
+          }
+        },
+        {
+          "name": "gorou",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1LEgX6TEXJ",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 333213,
+      "videoPublished": "2026-07-26T19:04:45+03:00",
+      "team": [
+        {
+          "name": "zibai",
+          "cons": 2,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "columbina",
+          "cons": 0,
+          "weapon": "favoniuscodex",
+          "refine": 5,
+          "sets": {
+            "silkenmoonsserenade": 4
+          }
+        },
+        {
+          "name": "illuga",
+          "cons": 6,
+          "weapon": "favoniuslance",
+          "refine": 5,
+          "sets": {
+            "instructor": 4
+          }
+        },
+        {
+          "name": "linnea",
+          "cons": 2,
+          "weapon": "skywardharp",
+          "refine": 1,
+          "sets": {
+            "huskofopulentdreams": 4
+          }
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV13jj66kEcW",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 329661,
+      "videoPublished": "2026-06-19T19:06:36+03:00",
+      "team": [
+        {
+          "name": "varesa",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "iansan",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "chevreuse",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "durin",
+          "cons": 0,
+          "weapon": "",
+          "refine": null,
+          "sets": {
+            "noblesseoblige": 4
+          }
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1nyaT6MERE",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 329000,
+      "videoPublished": "2026-09-24T19:11:27+03:00",
+      "team": [
+        {
+          "name": "luminecryo",
+          "cons": 4,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "odette",
+          "cons": 2,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "yaemiko",
+          "cons": 2,
+          "weapon": "skywardatlas",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "qiqi",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1NKbQ6wEqo",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 325977,
+      "videoPublished": "2026-08-16T09:16:42+03:00",
+      "team": [
+        {
+          "name": "linnea",
+          "cons": 2,
+          "weapon": "sacrificialbow",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "columbina",
+          "cons": 2,
+          "weapon": "sacrificialjade",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "illuga",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "gorou",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {
+            "instructor": 4
+          }
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1Jq7G67EuJ",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 321371,
+      "videoPublished": "2026-06-26T08:47:50+03:00",
+      "team": [
+        {
+          "name": "venti",
+          "cons": 2,
+          "weapon": "skywardharp",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "faruzan",
+          "cons": 6,
+          "weapon": "favoniuswarbow",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "nicole",
+          "cons": 2,
+          "weapon": "skywardatlas",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "bennett",
+          "cons": 6,
+          "weapon": "aquilafavonia",
+          "refine": null,
+          "sets": {}
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1zSbR6bEG4/",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 320361,
+      "videoPublished": "2026-08-16T17:19:50+03:00",
+      "team": [
+        {
+          "name": "wriothesley",
+          "cons": 4,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "odette",
+          "cons": 0,
+          "weapon": "exaiphanesblade",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "sucrose",
+          "cons": 6,
+          "weapon": "thrillingtalesofdragonslayers",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "fischl",
+          "cons": 6,
+          "weapon": "sacrificialbow",
+          "refine": null,
+          "sets": {}
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1wLaP6hEhL/?vd_source=ade71ad208b87cfdc464ddc0b8850bcc#reply117324581442904",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 319993,
+      "videoPublished": "2026-09-24T09:26:52+03:00",
+      "team": [
+        {
+          "name": "vesna",
+          "cons": 1,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "vodyanitsa",
+          "cons": 0,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "odette",
+          "cons": 2,
+          "weapon": "exaiphanesblade",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "faruzan",
+          "cons": 6,
+          "weapon": "favoniuswarbow",
+          "refine": null,
+          "sets": {}
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1dFp86PEeH",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 311422,
+      "videoPublished": "2026-10-09T14:13:13+03:00",
+      "team": [
+        {
+          "name": "wriothesley",
+          "cons": 1,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "odette",
+          "cons": 2,
+          "weapon": "exaiphanesblade",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "yaemiko",
+          "cons": 1,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "nicole",
+          "cons": 0,
+          "weapon": "skywardatlas",
+          "refine": null,
+          "sets": {}
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1vCHx6sEi2",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 305765,
+      "videoPublished": "2026-10-05T16:43:42+03:00",
+      "team": [
+        {
+          "name": "vesna",
+          "cons": 2,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "odette",
+          "cons": 0,
+          "weapon": "exaiphanesblade",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "vodyanitsa",
+          "cons": 0,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "diona",
+          "cons": 6,
+          "weapon": "breezebornerefrain",
+          "refine": 3,
+          "sets": {}
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1bFaf6FEz8",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 304295,
+      "videoPublished": "2026-09-30T19:05:57+03:00",
+      "team": [
+        {
+          "name": "vesna",
+          "cons": 2,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "odette",
+          "cons": 0,
+          "weapon": "exaiphanesblade",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "faruzan",
+          "cons": 6,
+          "weapon": "favoniuswarbow",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "diona",
+          "cons": 6,
+          "weapon": "breezebornerefrain",
+          "refine": null,
+          "sets": {}
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV15NHx6HEPW",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 304104,
+      "videoPublished": "2026-10-05T17:37:57+03:00",
+      "team": [
+        {
+          "name": "vesna",
+          "cons": 2,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "odette",
+          "cons": 0,
+          "weapon": "exaiphanesblade",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "vodyanitsa",
+          "cons": 0,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "diona",
+          "cons": 6,
+          "weapon": "breezebornerefrain",
+          "refine": 3,
+          "sets": {}
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1abWx6QEER",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 303476,
+      "videoPublished": "2026-11-09T10:40:15+03:00",
+      "team": [
+        {
+          "name": "sandrone",
+          "cons": 0,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "odette",
+          "cons": 2,
+          "weapon": "exaiphanesblade",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "alyosha",
+          "cons": 6,
+          "weapon": "favoniuslance",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "qiqi",
+          "cons": 6,
+          "weapon": "favoniussword",
+          "refine": null,
+          "sets": {}
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1YRaj6pEiy",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 303187,
+      "videoPublished": "2026-09-29T06:00:00+03:00",
+      "team": [
+        {
+          "name": "vesna",
+          "cons": 2,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "vodyanitsa",
+          "cons": 0,
+          "weapon": "",
+          "refine": null,
+          "sets": {
+            "tenacityofthemillelith": 4
+          }
+        },
+        {
+          "name": "odette",
+          "cons": 0,
+          "weapon": "exaiphanesblade",
+          "refine": 3,
+          "sets": {}
+        },
+        {
+          "name": "faruzan",
+          "cons": 6,
+          "weapon": "breezebornerefrain",
+          "refine": 5,
+          "sets": {}
+        }
+      ]
+    },
+    {
+      "video": "https://www.youtube.com/watch?v=PSK-E1_kz2s",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 299500,
+      "team": [
+        {
+          "name": "zibai",
+          "cons": 2,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "linnea",
+          "cons": 0,
+          "weapon": "",
+          "refine": null,
+          "sets": {
+            "aubadeofmorningstarandmoon": 4
+          }
+        },
+        {
+          "name": "columbina",
+          "cons": 2,
+          "weapon": "",
+          "refine": null,
+          "sets": {
+            "aubadeofmorningstarandmoon": 4
+          }
+        },
+        {
+          "name": "illuga",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1dyaW6GEXX/?share_source=copy_web&vd_source=2e5000d8a9b0f712355697c19db8b585",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 299080,
+      "videoPublished": "2026-09-29T17:00:03+03:00",
+      "team": [
+        {
+          "name": "sandrone",
+          "cons": 0,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "odette",
+          "cons": 2,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "alyosha",
+          "cons": 6,
+          "weapon": "favoniuslance",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "qiqi",
+          "cons": 6,
+          "weapon": "favoniussword",
+          "refine": null,
+          "sets": {}
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1wSaF6QExJ/",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 298974,
+      "videoPublished": "2026-09-24T00:30:03+03:00",
+      "team": [
+        {
+          "name": "nefer",
+          "cons": 2,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "lauma",
+          "cons": 0,
+          "weapon": "athousandfloatingdreams",
+          "refine": null,
+          "sets": {
+            "silkenmoonsserenade": 4
+          }
+        },
+        {
+          "name": "nilou",
+          "cons": 2,
+          "weapon": "keyofkhajnisut",
+          "refine": null,
+          "sets": {
+            "instructor": 4
+          }
+        },
+        {
+          "name": "nahida",
+          "cons": 2,
+          "weapon": "",
+          "refine": null,
+          "sets": {
+            "deepwoodmemories": 4
+          }
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV15u8V6zED9",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 298704,
+      "videoPublished": "2026-08-18T22:03:34+03:00",
+      "team": [
+        {
+          "name": "sandrone",
+          "cons": 0,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "odette",
+          "cons": 2,
+          "weapon": "",
+          "refine": null,
+          "sets": {
+            "heartofthefurnace": 4
+          }
+        },
+        {
+          "name": "yaemiko",
+          "cons": 1,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "qiqi",
+          "cons": 0,
+          "weapon": "",
+          "refine": null,
+          "sets": {
+            "tenacityofthemillelith": 4
+          }
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1oD9PBGEuo",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 296000,
+      "videoPublished": "2026-04-03T06:17:26+03:00",
+      "team": [
+        {
+          "name": "nefer",
+          "cons": 2,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "lauma",
+          "cons": 0,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "columbina",
+          "cons": 0,
+          "weapon": "",
+          "refine": null,
+          "sets": {
+            "instructor": 4
+          }
+        },
+        {
+          "name": "sucrose",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV15ua56LEQ3",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 294030,
+      "videoPublished": "2026-09-28T14:31:13+03:00",
+      "team": [
+        {
+          "name": "sandrone",
+          "cons": 0,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "odette",
+          "cons": 2,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "alyosha",
+          "cons": 6,
+          "weapon": "favoniuslance",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "qiqi",
+          "cons": 6,
+          "weapon": "favoniussword",
+          "refine": null,
+          "sets": {}
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1aS7k6DE55",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 293790,
+      "videoPublished": "2026-06-05T13:58:17+03:00",
+      "team": [
+        {
+          "name": "zibai",
+          "cons": 3,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "columbina",
+          "cons": 0,
+          "weapon": "",
+          "refine": null,
+          "sets": {
+            "aubadeofmorningstarandmoon": 4
+          }
+        },
+        {
+          "name": "linnea",
+          "cons": 0,
+          "weapon": "",
+          "refine": null,
+          "sets": {
+            "huskofopulentdreams": 4
+          }
+        },
+        {
+          "name": "illuga",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {
+            "silkenmoonsserenade": 4
+          }
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1RCJe6zEYi",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 283684,
+      "videoPublished": "2026-10-17T11:20:06+03:00",
+      "team": [
+        {
+          "name": "varka",
+          "cons": 1,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "nicole",
+          "cons": 2,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "prune",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "bennett",
+          "cons": 6,
+          "weapon": "skywardblade",
+          "refine": null,
+          "sets": {}
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1f6En63EmR",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 282000,
+      "videoPublished": "2026-06-06T14:56:55+03:00",
+      "team": [
+        {
+          "name": "venti",
+          "cons": 2,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "durin",
+          "cons": 0,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "faruzan",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "nicole",
+          "cons": 2,
+          "weapon": "skywardatlas",
+          "refine": null,
+          "sets": {}
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1oQWg6DEaB",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 280000,
+      "videoPublished": "2026-11-10T17:07:02+03:00",
+      "team": [
+        {
+          "name": "cyno",
+          "cons": 1,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "odette",
+          "cons": 2,
+          "weapon": "exaiphanesblade",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "yaemiko",
+          "cons": 1,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "alyosha",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1UEbU6xEgU",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 279538,
+      "videoPublished": "2026-08-15T22:42:45+03:00",
+      "team": [
+        {
+          "name": "wriothesley",
+          "cons": 2,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "odette",
+          "cons": 0,
+          "weapon": "",
+          "refine": null,
+          "sets": {
+            "heartofthefurnace": 4
+          }
+        },
+        {
+          "name": "yaemiko",
+          "cons": 1,
+          "weapon": "",
+          "refine": null,
+          "sets": {
+            "tenacityofthemillelith": 4
+          }
+        },
+        {
+          "name": "sucrose",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {
+            "viridescentvenerer": 4
+          }
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV12ry5z2ECq",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 276229,
+      "videoPublished": "2026-11-22T15:45:38+03:00",
+      "team": [
+        {
+          "name": "mitya",
+          "cons": 1,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "diona",
+          "cons": 6,
+          "weapon": "breezebornerefrain",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "valeriy",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "sucrose",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1hBH76dEd8",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 274415,
+      "videoPublished": "2026-10-04T16:55:00+03:00",
+      "team": [
+        {
+          "name": "vesna",
+          "cons": 2,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "luminecryo",
+          "cons": 4,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "faruzan",
+          "cons": 6,
+          "weapon": "favoniuswarbow",
+          "refine": null,
+          "sets": {
+            "heartofthefurnace": 4
+          }
+        },
+        {
+          "name": "diona",
+          "cons": 6,
+          "weapon": "breezebornerefrain",
+          "refine": null,
+          "sets": {
+            "noblesseoblige": 4
+          }
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1SCH66DEuL",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 263054,
+      "videoPublished": "2026-10-04T09:43:54+03:00",
+      "team": [
+        {
+          "name": "sandrone",
+          "cons": 0,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "odette",
+          "cons": 2,
+          "weapon": "silverlight",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "alyosha",
+          "cons": 6,
+          "weapon": "favoniuslance",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "iansan",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1Mvaa6HEEf",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 261531,
+      "videoPublished": "2026-09-27T16:00:35+03:00",
+      "team": [
+        {
+          "name": "vesna",
+          "cons": 2,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "vodyanitsa",
+          "cons": 0,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "odette",
+          "cons": 0,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "faruzan",
+          "cons": 6,
+          "weapon": "favoniuswarbow",
+          "refine": 5,
+          "sets": {}
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1CbY866EJA",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 254924,
+      "videoPublished": "2026-09-09T20:42:19+03:00",
+      "team": [
+        {
+          "name": "varka",
+          "cons": 1,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "nicole",
+          "cons": 2,
+          "weapon": "skywardatlas",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "prune",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "bennett",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1Wp8E6NEAd",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 250081,
+      "videoPublished": "2026-08-19T09:44:41+03:00",
+      "team": [
+        {
+          "name": "cyno",
+          "cons": 2,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "odette",
+          "cons": 0,
+          "weapon": "exaiphanesblade",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "yaemiko",
+          "cons": 2,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "alyosha",
+          "cons": 6,
+          "weapon": "favoniuslance",
+          "refine": null,
+          "sets": {}
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1rDkpzREN9",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 248168,
+      "videoPublished": "2026-12-04T10:41:30+03:00",
+      "team": [
+        {
+          "name": "vesna",
+          "cons": 0,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "odette",
+          "cons": 0,
+          "weapon": "silverlight",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "vodyanitsa",
+          "cons": 0,
+          "weapon": "thrillingtalesofdragonslayers",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "luminecryo",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV15eJD6DEoW",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 243000,
+      "videoPublished": "2026-10-16T08:26:16+03:00",
+      "team": [
+        {
+          "name": "vesna",
+          "cons": 0,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "odette",
+          "cons": 0,
+          "weapon": "",
+          "refine": null,
+          "sets": {
+            "heartofthefurnace": 4
+          }
+        },
+        {
+          "name": "faruzan",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "diona",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1VuHD6REkg",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 241053,
+      "videoPublished": "2026-10-08T05:49:45+03:00",
+      "team": [
+        {
+          "name": "vesna",
+          "cons": 1,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "odette",
+          "cons": 0,
+          "weapon": "silverlight",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "qiqi",
+          "cons": 0,
+          "weapon": "favoniussword",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "faruzan",
+          "cons": 6,
+          "weapon": "breezebornerefrain",
+          "refine": null,
+          "sets": {}
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1gHE36YE2c",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 240065,
+      "videoPublished": "2026-06-08T18:56:15+03:00",
+      "team": [
+        {
+          "name": "varka",
+          "cons": 2,
+          "weapon": "serpentspine",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "prune",
+          "cons": 6,
+          "weapon": "skywardatlas",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "bennett",
+          "cons": 6,
+          "weapon": "skywardblade",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "nicole",
+          "cons": 2,
+          "weapon": "skywardatlas",
+          "refine": null,
+          "sets": {}
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV11EEN6gEdW",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 235000,
+      "videoPublished": "2026-06-04T22:37:15+03:00",
+      "team": [
+        {
+          "name": "venti",
+          "cons": 2,
+          "weapon": "skywardharp",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "nicole",
+          "cons": 2,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "faruzan",
+          "cons": 6,
+          "weapon": "favoniuswarbow",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "bennett",
+          "cons": 6,
+          "weapon": "aquilafavonia",
+          "refine": null,
+          "sets": {}
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1Ga8d69EzM",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 233793,
+      "videoPublished": "2026-08-26T15:17:54+03:00",
+      "team": [
+        {
+          "name": "cyno",
+          "cons": 1,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "odette",
+          "cons": 2,
+          "weapon": "exaiphanesblade",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "alyosha",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "qiqi",
+          "cons": 0,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1z4Yv67Ehz",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 233480,
+      "videoPublished": "2026-09-13T09:37:33+03:00",
+      "team": [
+        {
+          "name": "flins",
+          "cons": 0,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "ineffa",
+          "cons": 0,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "columbina",
+          "cons": 2,
+          "weapon": "sacrificialjade",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "sucrose",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1Wsb26CEcS",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 232087,
+      "videoPublished": "2026-08-16T04:00:00+03:00",
+      "team": [
+        {
+          "name": "tighnari",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "yaemiko",
+          "cons": 3,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "odette",
+          "cons": 0,
+          "weapon": "exaiphanesblade",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "nahida",
+          "cons": 2,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1ktpE6jEGJ",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 232049,
+      "videoPublished": "2026-10-11T13:43:05+03:00",
+      "team": [
+        {
+          "name": "vesna",
+          "cons": 0,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "odette",
+          "cons": 0,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "faruzan",
+          "cons": 6,
+          "weapon": "breezebornerefrain",
+          "refine": 5,
+          "sets": {}
+        },
+        {
+          "name": "vodyanitsa",
+          "cons": 0,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1D1HH6qEgj",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 231367,
+      "videoPublished": "2026-10-05T08:25:18+03:00",
+      "team": [
+        {
+          "name": "vesna",
+          "cons": 1,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "odette",
+          "cons": 0,
+          "weapon": "silverlight",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "qiqi",
+          "cons": 1,
+          "weapon": "favoniussword",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "faruzan",
+          "cons": 6,
+          "weapon": "breezebornerefrain",
+          "refine": null,
+          "sets": {}
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1a8xK6TEUn/",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 231156,
+      "videoPublished": "2026-10-27T06:08:46+03:00",
+      "team": [
+        {
+          "name": "vesna",
+          "cons": 0,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "odette",
+          "cons": 0,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "vodyanitsa",
+          "cons": 0,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "faruzan",
+          "cons": 6,
+          "weapon": "breezebornerefrain",
+          "refine": 5,
+          "sets": {}
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1ZC4L6GECF",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 231000,
+      "videoPublished": "2026-11-07T01:24:43+03:00",
+      "team": [
+        {
+          "name": "mitya",
+          "cons": 1,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "diona",
+          "cons": 6,
+          "weapon": "favoniuswarbow",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "valeriy",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "sucrose",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1mDa66GEWn",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 224096,
+      "videoPublished": "2026-10-01T15:33:14+03:00",
+      "team": [
+        {
+          "name": "vesna",
+          "cons": 0,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "odette",
+          "cons": 0,
+          "weapon": "exaiphanesblade",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "vodyanitsa",
+          "cons": 0,
+          "weapon": "thrillingtalesofdragonslayers",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "faruzan",
+          "cons": 6,
+          "weapon": "breezebornerefrain",
+          "refine": null,
+          "sets": {}
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1URsH6GENE",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 217236,
+      "videoPublished": "2026-11-15T15:54:37+03:00",
+      "team": [
+        {
+          "name": "mitya",
+          "cons": 1,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "odette",
+          "cons": 0,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "valeriy",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "sucrose",
+          "cons": 6,
+          "weapon": "athousandfloatingdreams",
+          "refine": null,
+          "sets": {}
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1fdVN6jEL8",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 215200,
+      "videoPublished": "2026-05-26T16:01:59+03:00",
+      "team": [
+        {
+          "name": "varka",
+          "cons": 0,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "prune",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "nicole",
+          "cons": 2,
+          "weapon": "skywardatlas",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "bennett",
+          "cons": 6,
+          "weapon": "skywardblade",
+          "refine": null,
+          "sets": {}
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1Lotx6MEsN",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 213219,
+      "videoPublished": "2026-08-31T05:29:46+03:00",
+      "team": [
+        {
+          "name": "mizuki",
+          "cons": 4,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "odette",
+          "cons": 0,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "luminecryo",
+          "cons": 6,
+          "weapon": "silverlight",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "faruzan",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1df4y6REAN",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 208628,
+      "videoPublished": "2026-08-29T10:46:05+03:00",
+      "team": [
+        {
+          "name": "wriothesley",
+          "cons": 1,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "odette",
+          "cons": 0,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "yaemiko",
+          "cons": 1,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "sucrose",
+          "cons": 6,
+          "weapon": "thrillingtalesofdragonslayers",
+          "refine": null,
+          "sets": {}
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1YbgC6BEKk",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 203988,
+      "videoPublished": "2026-07-22T13:19:35+03:00",
+      "team": [
+        {
+          "name": "flins",
+          "cons": 0,
+          "weapon": "skywardspine",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "fischl",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "columbina",
+          "cons": 2,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "sucrose",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV15iYv63EkH",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 203847,
+      "videoPublished": "2026-09-13T09:28:35+03:00",
+      "team": [
+        {
+          "name": "flins",
+          "cons": 0,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "fischl",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "columbina",
+          "cons": 2,
+          "weapon": "sacrificialjade",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "sucrose",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1HJho6yEs9",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 203470,
+      "videoPublished": "2026-09-26T17:57:16+03:00",
+      "team": [
+        {
+          "name": "vesna",
+          "cons": 1,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "odette",
+          "cons": 0,
+          "weapon": "exaiphanesblade",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "faruzan",
+          "cons": 6,
+          "weapon": "favoniuswarbow",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "diona",
+          "cons": 6,
+          "weapon": "favoniuswarbow",
+          "refine": null,
+          "sets": {}
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1Y4jj62E9f",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 202800,
+      "videoPublished": "2026-06-17T02:05:06+03:00",
+      "team": [
+        {
+          "name": "venti",
+          "cons": 2,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "durin",
+          "cons": 0,
+          "weapon": "wolffang",
+          "refine": 5,
+          "sets": {
+            "noblesseoblige": 4
+          }
+        },
+        {
+          "name": "nicole",
+          "cons": 0,
+          "weapon": "skywardatlas",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "faruzan",
+          "cons": 6,
+          "weapon": "favoniuswarbow",
+          "refine": null,
+          "sets": {
+            "tenacityofthemillelith": 4
+          }
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1jTsq68Ea7",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 202782,
+      "videoPublished": "2026-11-20T11:07:17+03:00",
+      "team": [
+        {
+          "name": "nefer",
+          "cons": 2,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "columbina",
+          "cons": 0,
+          "weapon": "favoniuscodex",
+          "refine": 5,
+          "sets": {}
+        },
+        {
+          "name": "fischl",
+          "cons": 6,
+          "weapon": "favoniuswarbow",
+          "refine": 4,
+          "sets": {}
+        },
+        {
+          "name": "sucrose",
+          "cons": 6,
+          "weapon": "sacrificialfragments",
+          "refine": 5,
+          "sets": {}
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1vZhZ6qEmP",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 201600,
+      "videoPublished": "2026-09-23T21:43:28+03:00",
+      "team": [
+        {
+          "name": "tighnari",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "nahida",
+          "cons": 2,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "fischl",
+          "cons": 6,
+          "weapon": "favoniuswarbow",
+          "refine": null,
+          "sets": {
+            "scrolloftheheroofcindercity": 4
+          }
+        },
+        {
+          "name": "nicole",
+          "cons": 2,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1teMK6XEM5",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 200126,
+      "videoPublished": "2026-07-04T20:17:49+03:00",
+      "team": [
+        {
+          "name": "venti",
+          "cons": 2,
+          "weapon": "skywardharp",
+          "refine": 4,
+          "sets": {}
+        },
+        {
+          "name": "faruzan",
+          "cons": 6,
+          "weapon": "favoniuswarbow",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "prune",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "bennett",
+          "cons": 6,
+          "weapon": "aquilafavonia",
+          "refine": null,
+          "sets": {}
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1v7GJ61ERC",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 197260,
+      "videoPublished": "2026-05-24T15:31:09+03:00",
+      "team": [
+        {
+          "name": "wriothesley",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "nicole",
+          "cons": 0,
+          "weapon": "skywardatlas",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "durin",
+          "cons": 0,
+          "weapon": "wolffang",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "xilonen",
+          "cons": 0,
+          "weapon": "favoniussword",
+          "refine": null,
+          "sets": {}
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1pMTe6HEnz",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 195800,
+      "videoPublished": "2026-07-01T07:15:24+03:00",
+      "team": [
+        {
+          "name": "tighnari",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "yaemiko",
+          "cons": 3,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "nahida",
+          "cons": 2,
+          "weapon": "wanderingevenstar",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "iansan",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        }
+      ]
+    },
+    {
+      "video": "https://youtu.be/exxivI9Taqg",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 194706,
+      "team": [
+        {
+          "name": "wriothesley",
+          "cons": 1,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "odette",
+          "cons": 0,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "fischl",
+          "cons": 6,
+          "weapon": "breezebornerefrain",
+          "refine": 5,
+          "sets": {}
+        },
+        {
+          "name": "sucrose",
+          "cons": 6,
+          "weapon": "thrillingtalesofdragonslayers",
+          "refine": 5,
+          "sets": {}
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV13Uag6AEdP",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 190090,
+      "videoPublished": "2026-09-25T03:38:22+03:00",
+      "team": [
+        {
+          "name": "neuvillette",
+          "cons": 0,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "furina",
+          "cons": 2,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "vodyanitsa",
+          "cons": 0,
+          "weapon": "sacrificialfragments",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "escoffier",
+          "cons": 0,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1WJW36aEuo",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 189280,
+      "videoPublished": "2026-11-10T16:07:05+03:00",
+      "team": [
+        {
+          "name": "nefer",
+          "cons": 2,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "columbina",
+          "cons": 0,
+          "weapon": "favoniuscodex",
+          "refine": 4,
+          "sets": {}
+        },
+        {
+          "name": "fischl",
+          "cons": 6,
+          "weapon": "favoniuswarbow",
+          "refine": 5,
+          "sets": {}
+        },
+        {
+          "name": "sucrose",
+          "cons": 6,
+          "weapon": "sacrificialfragments",
+          "refine": 4,
+          "sets": {}
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1MhnA6GEBy",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 189000,
+      "videoPublished": "2026-10-20T16:39:50+03:00",
+      "team": [
+        {
+          "name": "sandrone",
+          "cons": 0,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "odette",
+          "cons": 0,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "alyosha",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {
+            "heartofthefurnace": 4
+          }
+        },
+        {
+          "name": "vodyanitsa",
+          "cons": 0,
+          "weapon": "",
+          "refine": null,
+          "sets": {
+            "tenacityofthemillelith": 4
+          }
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1QDuw6EEH5",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 181490,
+      "videoPublished": "2026-08-04T17:22:07+03:00",
+      "team": [
+        {
+          "name": "tighnari",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "fischl",
+          "cons": 6,
+          "weapon": "favoniuswarbow",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "nicole",
+          "cons": 0,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "nahida",
+          "cons": 2,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1kPuH6pEc3",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 175428,
+      "videoPublished": "2026-08-06T19:54:40+03:00",
+      "team": [
+        {
+          "name": "tighnari",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "fischl",
+          "cons": 6,
+          "weapon": "favoniuswarbow",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "mona",
+          "cons": 2,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "nahida",
+          "cons": 2,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV13bph6PEMT",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 170000,
+      "videoPublished": "2026-10-09T18:23:30+03:00",
+      "team": [
+        {
+          "name": "ayaka",
+          "cons": 0,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "vodyanitsa",
+          "cons": 1,
+          "weapon": "thrillingtalesofdragonslayers",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "furina",
+          "cons": 2,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "escoffier",
+          "cons": 0,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1EVyZzREdt",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 166859,
+      "videoPublished": "2026-11-24T08:02:51+03:00",
+      "team": [
+        {
+          "name": "nahida",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "mitya",
+          "cons": 2,
+          "weapon": "favoniuscodex",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "mona",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "fischl",
+          "cons": 6,
+          "weapon": "elegyfortheend",
+          "refine": 1,
+          "sets": {}
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1ajxe6SE8L",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 161247,
+      "videoPublished": "2026-10-30T06:20:53+03:00",
+      "team": [
+        {
+          "name": "wanderer",
+          "cons": 2,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "faruzan",
+          "cons": 6,
+          "weapon": "favoniuswarbow",
+          "refine": null,
+          "sets": {
+            "tenacityofthemillelith": 4
+          }
+        },
+        {
+          "name": "durin",
+          "cons": 2,
+          "weapon": "",
+          "refine": null,
+          "sets": {
+            "noblesseoblige": 4
+          }
+        },
+        {
+          "name": "nicole",
+          "cons": 0,
+          "weapon": "",
+          "refine": null,
+          "sets": {
+            "celestialgift": 4
+          }
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1hUHZ63Edk",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 158050,
+      "videoPublished": "2026-10-06T06:25:22+03:00",
+      "team": [
+        {
+          "name": "vesna",
+          "cons": 0,
+          "weapon": "newbough",
+          "refine": 5,
+          "sets": {}
+        },
+        {
+          "name": "odette",
+          "cons": 0,
+          "weapon": "exaiphanesblade",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "diona",
+          "cons": 6,
+          "weapon": "breezebornerefrain",
+          "refine": 1,
+          "sets": {}
+        },
+        {
+          "name": "faruzan",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1YqTQ6sEku",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 146180,
+      "videoPublished": "2026-07-06T11:35:22+03:00",
+      "team": [
+        {
+          "name": "sandrone",
+          "cons": 1,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "yaemiko",
+          "cons": 0,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "qiqi",
+          "cons": 0,
+          "weapon": "favoniussword",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "xilonen",
+          "cons": 0,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1fqhb6bEjg",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 141820,
+      "videoPublished": "2026-09-23T17:49:31+03:00",
+      "team": [
+        {
+          "name": "mizuki",
+          "cons": 2,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "luminecryo",
+          "cons": 4,
+          "weapon": "exaiphanesblade",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "faruzan",
+          "cons": 6,
+          "weapon": "favoniuswarbow",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "diona",
+          "cons": 6,
+          "weapon": "favoniuswarbow",
+          "refine": null,
+          "sets": {}
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1mWhJ6jEzh",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 132800,
+      "videoPublished": "2026-09-22T14:00:54+03:00",
+      "team": [
+        {
+          "name": "mizuki",
+          "cons": 0,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "odette",
+          "cons": 0,
+          "weapon": "primordialjadecutter",
+          "refine": null,
+          "sets": {
+            "heartofthefurnace": 4
+          }
+        },
+        {
+          "name": "luminecryo",
+          "cons": 2,
+          "weapon": "exaiphanesblade",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "faruzan",
+          "cons": 6,
+          "weapon": "favoniuswarbow",
+          "refine": null,
+          "sets": {}
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1tMYq6MExr",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 120404,
+      "videoPublished": "2026-09-13T14:18:46+03:00",
+      "team": [
+        {
+          "name": "wriothesley",
+          "cons": 0,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "odette",
+          "cons": 0,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "yaemiko",
+          "cons": 0,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "sucrose",
+          "cons": 6,
+          "weapon": "wanderingevenstar",
+          "refine": 1,
+          "sets": {
+            "viridescentvenerer": 4
+          }
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1EJ8y6AENk",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 117000,
+      "videoPublished": "2026-08-22T04:52:13+03:00",
+      "team": [
+        {
+          "name": "yelan",
+          "cons": 0,
+          "weapon": "thestringless",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "furina",
+          "cons": 2,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "kazuha",
+          "cons": 0,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "xilonen",
+          "cons": 0,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1he8d6pEZX",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 115379,
+      "videoPublished": "2026-08-26T17:25:27+03:00",
+      "team": [
+        {
+          "name": "mizuki",
+          "cons": 0,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "odette",
+          "cons": 0,
+          "weapon": "aquilafavonia",
+          "refine": null,
+          "sets": {
+            "heartofthefurnace": 4
+          }
+        },
+        {
+          "name": "sucrose",
+          "cons": 6,
+          "weapon": "sacrificialfragments",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "qiqi",
+          "cons": 0,
+          "weapon": "favoniussword",
+          "refine": null,
+          "sets": {
+            "tenacityofthemillelith": 4
+          }
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV125Eq6AEXy",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 113348,
+      "videoPublished": "2026-06-11T14:00:33+03:00",
+      "team": [
+        {
+          "name": "yaoyao",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "citlali",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "xianyun",
+          "cons": 2,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "bennett",
+          "cons": 6,
+          "weapon": "aquilafavonia",
+          "refine": 2,
+          "sets": {}
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV15qJE6bEgK",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 109527,
+      "videoPublished": "2026-06-13T09:33:46+03:00",
+      "team": [
+        {
+          "name": "ifa",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "ororon",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "ineffa",
+          "cons": 1,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "columbina",
+          "cons": 0,
+          "weapon": "",
+          "refine": null,
+          "sets": {
+            "tenacityofthemillelith": 4
+          }
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1g1ja6SEWK",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 103507,
+      "videoPublished": "2026-06-18T17:35:29+03:00",
+      "team": [
+        {
+          "name": "keqing",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "fischl",
+          "cons": 6,
+          "weapon": "sacrificialbow",
+          "refine": null,
+          "sets": {
+            "goldentroupe": 4
+          }
+        },
+        {
+          "name": "durin",
+          "cons": 0,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "chevreuse",
+          "cons": 6,
+          "weapon": "favoniuslance",
+          "refine": null,
+          "sets": {
+            "noblesseoblige": 4
+          }
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1yQeD6uEyJ",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 95689,
+      "videoPublished": "2026-09-18T23:16:40+03:00",
+      "team": [
+        {
+          "name": "neuvillette",
+          "cons": 0,
+          "weapon": "",
+          "refine": null,
+          "sets": {
+            "marechausseehunter": 4
+          }
+        },
+        {
+          "name": "kachina",
+          "cons": 6,
+          "weapon": "favoniuslance",
+          "refine": 5,
+          "sets": {
+            "scrolloftheheroofcindercity": 4
+          }
+        },
+        {
+          "name": "prune",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {
+            "viridescentvenerer": 4
+          }
+        },
+        {
+          "name": "razor",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1EWYv6JEeK",
+      "origin": "dummy",
+      "assumed": true,
+      "dps": 79949,
+      "videoPublished": "2026-09-13T11:12:41+03:00",
+      "team": [
+        {
+          "name": "mizuki",
+          "cons": 1,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "qiqi",
+          "cons": 0,
+          "weapon": "favoniussword",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "sucrose",
+          "cons": 6,
+          "weapon": "thrillingtalesofdragonslayers",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "luminecryo",
+          "cons": 2,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        }
+      ]
+    },
+    {
+      "video": "https://www.bilibili.com/video/BV1jhVV6iESP/",
+      "origin": "clear",
+      "assumed": true,
+      "difficulty": 6,
+      "boss": "Hydro Tulpa: Turbulent Vortex",
+      "bossHp": 17259998,
+      "bossHpSource": "https://www.stygian.moe/",
+      "seconds": 117,
+      "videoPublished": "2026-05-30T16:18:17+03:00",
+      "team": [
+        {
+          "name": "hutao",
+          "cons": 1,
+          "weapon": "deathmatch",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "nicole",
+          "cons": 0,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "chevreuse",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "fischl",
+          "cons": 6,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        }
+      ]
+    },
+    {
+      "video": "https://www.youtube.com/watch?v=Lxlazjjs2Z0",
+      "origin": "clear",
+      "assumed": true,
+      "difficulty": 6,
+      "boss": "Secret Source Automaton: Configuration Device - Lysis Shears",
+      "bossHp": 23110000,
+      "bossHpSource": "https://meropide.com/en/stygian/Secret%20Source%20Automaton:%20Configuration%20Device%20-%20Lysis%20Shears/",
+      "seconds": 116,
+      "videoPublished": "2026-07-27",
+      "team": [
+        {
+          "name": "flins",
+          "cons": 3,
+          "weapon": "",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "iansan",
+          "cons": 6,
+          "weapon": "favoniuslance",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "aino",
+          "cons": 6,
+          "weapon": "favoniusgreatsword",
+          "refine": null,
+          "sets": {}
+        },
+        {
+          "name": "sucrose",
+          "cons": 6,
+          "weapon": "thrillingtalesofdragonslayers",
+          "refine": null,
+          "sets": {}
+        }
+      ]
+    }
+  ]
+}

@@ -32,6 +32,7 @@ export function acquisitionPlan(team, inventory, names, options = {}) {
   const characters = [], constellations = [], weapons = [];
   const required = {}, weaponComparison = {};
   for (const slot of team.build || []) {
+    if (team.source === "mhydps" && (!slot.weapon || (slot.fiveStar && !slot.freeWeapon && slot.refine == null))) return null;
     const key = slot.char;
     const have = inventory.characters?.[key];
     const five = (names[key]?.stars || 0) >= 3 && !traveler(key);
@@ -98,7 +99,8 @@ export function buildDifferences(baseline, team) {
     const before = previous.get(slot.char);
     if (!before) return [];
     const cons = before.cons !== slot.cons ? { from: before.cons, to: slot.cons } : null;
-    const weapon = before.weapon !== slot.weapon || before.refine !== slot.refine ? {
+    const differentRefine = before.refine != null && slot.refine != null && before.refine !== slot.refine;
+    const weapon = before.weapon !== slot.weapon || differentRefine ? {
       from: { key: before.weapon, refine: before.refine },
       to: { key: slot.weapon, refine: slot.refine },
     } : null;

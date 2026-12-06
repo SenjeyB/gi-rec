@@ -31,9 +31,10 @@ function renderLoadout(slot){
     img.alt = '';
     img.onerror = ()=>{ img.style.visibility = 'hidden'; };
     w.appendChild(img);
-    w.appendChild(createEl('span','loadout-refine', T('team.refine','R'+slot.refine,{n:slot.refine})));
+    const refine = slot.refine == null ? '' : T('team.refine','R'+slot.refine,{n:slot.refine});
+    if(refine) w.appendChild(createEl('span','loadout-refine', refine));
     const wname = weaponLabel(slot.weapon) || (WEAPON_NAMES && WEAPON_NAMES[slot.weapon]) || slot.weapon;
-    w.title = `${T('team.weapon','Weapon')}: ${wname} R${slot.refine}`;
+    w.title = `${T('team.weapon','Weapon')}: ${wname}${refine ? ' ' + refine : ''}`;
     wrap.appendChild(w);
   }
   const sets = slot.sets || [];
@@ -228,12 +229,13 @@ function renderBuildDifferences(changes,plan){
     tag.append(img,createEl('span',null,text));
     box.appendChild(tag);
   };
-  const weaponText = weapon=>weapon.key ? `${weaponLabel(weapon.key)} R${weapon.refine}` : T('acquisitions.none','None');
+  const weaponText = weapon=>weapon.key ? weaponLabel(weapon.key) + (weapon.refine == null ? '' : ` R${weapon.refine}`) : T('acquisitions.none','None');
   for(const change of changes){
     if(change.cons) badge(`${charLabel(change.char)} C${change.cons.from} → C${change.cons.to}`,`characters/${change.char}.png`,'is-constellation');
     if(change.weapon){
       const {from,to} = change.weapon;
-      const text = from.key === to.key ? `${weaponLabel(to.key)} R${from.refine} → R${to.refine}` : `${weaponText(from)} → ${weaponText(to)}`;
+      const text = from.key === to.key && from.refine != null && to.refine != null
+        ? `${weaponLabel(to.key)} R${from.refine} → R${to.refine}` : `${weaponText(from)} → ${weaponText(to)}`;
       badge(`${charLabel(change.char)}: ${text}`,`characters/${change.char}.png`,'is-weapon');
     }
   }
