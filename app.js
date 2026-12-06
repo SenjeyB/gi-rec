@@ -1008,7 +1008,7 @@ export async function start(ctx){
     const sortMode = select.value || 'best';
     const displayMode = displaySelect.value || 'not-owned';
     const pred = makeFilterPredicate('main');
-    const tierData = buildTierlist(names, parsedTeams, teamsByMember, owned, mode, sortMode, displayMode).filter(item=> pred(item.name));
+    const tierData = buildTierlist(names, teamsByMember, owned, mode, sortMode, displayMode).filter(item=> pred(item.name));
 
     const wrap = createEl('div');
     const area = createEl('div'); area.id = 'tierlist'; area.className = 'tier-grid';
@@ -1446,16 +1446,10 @@ function renderSuggestions(list, owned){
   paginate(container, list, SUGGESTION_PAGE, buildCard);
 }
 
-function buildTierlist(names, parsedTeams, teamsByMember, ownedDisplaySet, mode=1, sortMode='best', displayMode='not-owned'){
+function buildTierlist(names, teamsByMember, ownedDisplaySet, mode=1, sortMode='best', displayMode='not-owned'){
   const results = [];
   const unranked = [];
   const allKeys = Object.keys(names);
-
-  let globalDpsThreshold = 0;
-  if(sortMode === 'average'){
-    const allDps = parsedTeams.filter(team => !team.acquisition || team.acquisition.cost <= mode).map(t => t.dps).sort((a,b) => a - b);
-    globalDpsThreshold = allDps[Math.floor(allDps.length * 0.5)] || 0;
-  }
 
   for(const disp of allKeys){
     const isOwned = ownedDisplaySet && ownedDisplaySet.has(disp);
@@ -1474,8 +1468,7 @@ function buildTierlist(names, parsedTeams, teamsByMember, ownedDisplaySet, mode=
     let showteams = candidates;
     let score = candidates[0]?.dps || 0;
     if(sortMode === 'average'){
-      const viableTeams = candidates.filter(c => c.dps >= globalDpsThreshold);
-      showteams = flexibleTeams(viableTeams, disp);
+      showteams = flexibleTeams(candidates, disp);
       if(showteams.length < MIN_FLEX_TEAMS){
         unranked.push({name:disp, teams:candidates, isOwned});
         continue;
