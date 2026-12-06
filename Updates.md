@@ -1,6 +1,11 @@
 ## Upcoming features:
 - Saving your own teams
 
+## 3.0.1 (2026/12/05)
+- Build details expand directly below the selected variant.
+- The "More flexible" ranking requires three lineups with at least two character changes between each pair. The DPS cutoff was removed.
+- "Willing to obtain" is available in Recommendations. The arrows and manual input accept values from 0 to 4, and the tier list always uses a limit of 4.
+
 ## 3.0.0 (2026/11/10)
 - Fully redesigned UI
 - Added weapon and constellation recommendations
