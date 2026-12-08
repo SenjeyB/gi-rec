@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-06T21:52:59Z",
+ "generated": "2026-12-08T15:54:54Z",
  "weapons": {
   "absolution": {
    "gameId": 11515,
@@ -2127,41 +2127,45 @@
   }
  },
  "sets": {
-  "gildeddreams": {
-   "name": "Gilded Dreams",
-   "icon": "UI_RelicIcon_15026_4"
+  "adaycarvedfromrisingwinds": {
+   "name": "A Day Carved From Rising Winds",
+   "icon": "UI_RelicIcon_15044_4"
   },
-  "silkenmoonsserenade": {
-   "name": "Silken Moon's Serenade",
-   "icon": "UI_RelicIcon_15042_4"
+  "goldentroupe": {
+   "name": "Golden Troupe",
+   "icon": "UI_RelicIcon_15032_4"
   },
   "celestialgift": {
    "name": "Celestial Gift",
    "icon": "UI_RelicIcon_15045_4"
   },
-  "deepwoodmemories": {
-   "name": "Deepwood Memories",
-   "icon": "UI_RelicIcon_15025_4"
+  "noblesseoblige": {
+   "name": "Noblesse Oblige",
+   "icon": "UI_RelicIcon_15007_4"
   },
-  "nighttimewhispersintheechoingwoods": {
-   "name": "Nighttime Whispers in the Echoing Woods",
-   "icon": "UI_RelicIcon_15034_4"
+  "fragmentofharmonicwhimsy": {
+   "name": "Fragment of Harmonic Whimsy",
+   "icon": "UI_RelicIcon_15035_4"
   },
-  "aubadeofmorningstarandmoon": {
-   "name": "Aubade of Morningstar and Moon",
-   "icon": "UI_RelicIcon_15043_4"
+  "archaicpetra": {
+   "name": "Archaic Petra",
+   "icon": "UI_RelicIcon_15014_4"
   },
-  "tenacityofthemillelith": {
-   "name": "Tenacity of the Millelith",
-   "icon": "UI_RelicIcon_15017_4"
+  "scrolloftheheroofcindercity": {
+   "name": "Scroll of the Hero of Cinder City",
+   "icon": "UI_RelicIcon_15037_4"
   },
-  "obsidiancodex": {
-   "name": "Obsidian Codex",
-   "icon": "UI_RelicIcon_15038_4"
+  "instructor": {
+   "name": "Instructor",
+   "icon": "UI_RelicIcon_10007_4"
   },
-  "adaycarvedfromrisingwinds": {
-   "name": "A Day Carved From Rising Winds",
-   "icon": "UI_RelicIcon_15044_4"
+  "gildeddreams": {
+   "name": "Gilded Dreams",
+   "icon": "UI_RelicIcon_15026_4"
+  },
+  "disenchantmentindeepshadow": {
+   "name": "Disenchantment in Deep Shadow",
+   "icon": "UI_RelicIcon_15046_4"
   },
   "viridescentvenerer": {
    "name": "Viridescent Venerer",
@@ -2171,33 +2175,61 @@
    "name": "Heart of the Furnace",
    "icon": "UI_RelicIcon_15048_4"
   },
+  "tenacityofthemillelith": {
+   "name": "Tenacity of the Millelith",
+   "icon": "UI_RelicIcon_15017_4"
+  },
+  "shimenawasreminiscence": {
+   "name": "Shimenawa's Reminiscence",
+   "icon": "UI_RelicIcon_15019_4"
+  },
+  "emblemofseveredfate": {
+   "name": "Emblem of Severed Fate",
+   "icon": "UI_RelicIcon_15020_4"
+  },
   "nightoftheskysunveiling": {
    "name": "Night of the Sky's Unveiling",
    "icon": "UI_RelicIcon_15041_4"
   },
-  "instructor": {
-   "name": "Instructor",
-   "icon": "UI_RelicIcon_10007_4"
+  "aubadeofmorningstarandmoon": {
+   "name": "Aubade of Morningstar and Moon",
+   "icon": "UI_RelicIcon_15043_4"
   },
-  "goldentroupe": {
-   "name": "Golden Troupe",
-   "icon": "UI_RelicIcon_15032_4"
+  "silkenmoonsserenade": {
+   "name": "Silken Moon's Serenade",
+   "icon": "UI_RelicIcon_15042_4"
   },
-  "disenchantmentindeepshadow": {
-   "name": "Disenchantment in Deep Shadow",
-   "icon": "UI_RelicIcon_15046_4"
+  "huskofopulentdreams": {
+   "name": "Husk of Opulent Dreams",
+   "icon": "UI_RelicIcon_15021_4"
+  },
+  "gladiatorsfinale": {
+   "name": "Gladiator's Finale",
+   "icon": "UI_RelicIcon_15001_4"
+  },
+  "scarletproof": {
+   "name": "Scarlet Proof",
+   "icon": "UI_RelicIcon_15047_4"
+  },
+  "deepwoodmemories": {
+   "name": "Deepwood Memories",
+   "icon": "UI_RelicIcon_15025_4"
+  },
+  "nighttimewhispersintheechoingwoods": {
+   "name": "Nighttime Whispers in the Echoing Woods",
+   "icon": "UI_RelicIcon_15034_4"
+  },
+  "wandererstroupe": {
+   "name": "Wanderer's Troupe",
+   "icon": "UI_RelicIcon_15003_4"
+  },
+  "obsidiancodex": {
+   "name": "Obsidian Codex",
+   "icon": "UI_RelicIcon_15038_4"
   },
   "marechausseehunter": {
    "name": "Marechaussee Hunter",
    "icon": "UI_RelicIcon_15031_4"
-  },
-  "scrolloftheheroofcindercity": {
-   "name": "Scroll of the Hero of Cinder City",
-   "icon": "UI_RelicIcon_15037_4"
-  },
-  "noblesseoblige": {
-   "name": "Noblesse Oblige",
-   "icon": "UI_RelicIcon_15007_4"
   },
   "longnightsoath": {
    "name": "Long Night's Oath",
@@ -2215,29 +2247,9 @@
    "name": "Echoes of an Offering",
    "icon": "UI_RelicIcon_15024_4"
   },
-  "gladiatorsfinale": {
-   "name": "Gladiator's Finale",
-   "icon": "UI_RelicIcon_15001_4"
-  },
-  "fragmentofharmonicwhimsy": {
-   "name": "Fragment of Harmonic Whimsy",
-   "icon": "UI_RelicIcon_15035_4"
-  },
   "oceanhuedclam": {
    "name": "Ocean-Hued Clam",
    "icon": "UI_RelicIcon_15022_4"
-  },
-  "archaicpetra": {
-   "name": "Archaic Petra",
-   "icon": "UI_RelicIcon_15014_4"
-  },
-  "emblemofseveredfate": {
-   "name": "Emblem of Severed Fate",
-   "icon": "UI_RelicIcon_15020_4"
-  },
-  "shimenawasreminiscence": {
-   "name": "Shimenawa's Reminiscence",
-   "icon": "UI_RelicIcon_15019_4"
   },
   "thunderingfury": {
    "name": "Thundering Fury",
@@ -2250,10 +2262,6 @@
   "vourukashasglow": {
    "name": "Vourukasha's Glow",
    "icon": "UI_RelicIcon_15030_4"
-  },
-  "wandererstroupe": {
-   "name": "Wanderer's Troupe",
-   "icon": "UI_RelicIcon_15003_4"
   },
   "crimsonwitchofflames": {
    "name": "Crimson Witch of Flames",
@@ -2270,10 +2278,6 @@
   "desertpavilionchronicle": {
    "name": "Desert Pavilion Chronicle",
    "icon": "UI_RelicIcon_15027_4"
-  },
-  "huskofopulentdreams": {
-   "name": "Husk of Opulent Dreams",
-   "icon": "UI_RelicIcon_15021_4"
   },
   "paleflame": {
    "name": "Pale Flame",
@@ -2318,10 +2322,6 @@
   "maidenbeloved": {
    "name": "Maiden Beloved",
    "icon": "UI_RelicIcon_14004_4"
-  },
-  "scarletproof": {
-   "name": "Scarlet Proof",
-   "icon": "UI_RelicIcon_15047_4"
   }
  },
  "charAliases": {
