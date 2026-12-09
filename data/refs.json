@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-08T15:54:54Z",
+ "generated": "2026-12-09T18:24:11Z",
  "weapons": {
   "absolution": {
    "gameId": 11515,
@@ -2127,13 +2127,41 @@
   }
  },
  "sets": {
-  "adaycarvedfromrisingwinds": {
-   "name": "A Day Carved From Rising Winds",
-   "icon": "UI_RelicIcon_15044_4"
+  "viridescentvenerer": {
+   "name": "Viridescent Venerer",
+   "icon": "UI_RelicIcon_15002_4"
+  },
+  "heartofthefurnace": {
+   "name": "Heart of the Furnace",
+   "icon": "UI_RelicIcon_15048_4"
+  },
+  "disenchantmentindeepshadow": {
+   "name": "Disenchantment in Deep Shadow",
+   "icon": "UI_RelicIcon_15046_4"
+  },
+  "tenacityofthemillelith": {
+   "name": "Tenacity of the Millelith",
+   "icon": "UI_RelicIcon_15017_4"
+  },
+  "silkenmoonsserenade": {
+   "name": "Silken Moon's Serenade",
+   "icon": "UI_RelicIcon_15042_4"
+  },
+  "aubadeofmorningstarandmoon": {
+   "name": "Aubade of Morningstar and Moon",
+   "icon": "UI_RelicIcon_15043_4"
   },
   "goldentroupe": {
    "name": "Golden Troupe",
    "icon": "UI_RelicIcon_15032_4"
+  },
+  "scrolloftheheroofcindercity": {
+   "name": "Scroll of the Hero of Cinder City",
+   "icon": "UI_RelicIcon_15037_4"
+  },
+  "adaycarvedfromrisingwinds": {
+   "name": "A Day Carved From Rising Winds",
+   "icon": "UI_RelicIcon_15044_4"
   },
   "celestialgift": {
    "name": "Celestial Gift",
@@ -2151,10 +2179,6 @@
    "name": "Archaic Petra",
    "icon": "UI_RelicIcon_15014_4"
   },
-  "scrolloftheheroofcindercity": {
-   "name": "Scroll of the Hero of Cinder City",
-   "icon": "UI_RelicIcon_15037_4"
-  },
   "instructor": {
    "name": "Instructor",
    "icon": "UI_RelicIcon_10007_4"
@@ -2162,22 +2186,6 @@
   "gildeddreams": {
    "name": "Gilded Dreams",
    "icon": "UI_RelicIcon_15026_4"
-  },
-  "disenchantmentindeepshadow": {
-   "name": "Disenchantment in Deep Shadow",
-   "icon": "UI_RelicIcon_15046_4"
-  },
-  "viridescentvenerer": {
-   "name": "Viridescent Venerer",
-   "icon": "UI_RelicIcon_15002_4"
-  },
-  "heartofthefurnace": {
-   "name": "Heart of the Furnace",
-   "icon": "UI_RelicIcon_15048_4"
-  },
-  "tenacityofthemillelith": {
-   "name": "Tenacity of the Millelith",
-   "icon": "UI_RelicIcon_15017_4"
   },
   "shimenawasreminiscence": {
    "name": "Shimenawa's Reminiscence",
@@ -2190,14 +2198,6 @@
   "nightoftheskysunveiling": {
    "name": "Night of the Sky's Unveiling",
    "icon": "UI_RelicIcon_15041_4"
-  },
-  "aubadeofmorningstarandmoon": {
-   "name": "Aubade of Morningstar and Moon",
-   "icon": "UI_RelicIcon_15043_4"
-  },
-  "silkenmoonsserenade": {
-   "name": "Silken Moon's Serenade",
-   "icon": "UI_RelicIcon_15042_4"
   },
   "huskofopulentdreams": {
    "name": "Husk of Opulent Dreams",
