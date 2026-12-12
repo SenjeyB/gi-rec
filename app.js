@@ -1,7 +1,7 @@
 import { t, lang } from './js/i18n.js';
 import { charLabel, weaponLabel, setLabel, statLabel } from './js/labels.js';
 import { toggleDetail, sourceLink } from './js/teamdetail.js';
-import { copiesNeeded, subtractCopies, haveCopies, charactersInDb, loadTeamExamples, meta as dbMeta } from './js/db.js';
+import { copiesNeeded, subtractCopies, haveCopies, hasCompleteEquipment, charactersInDb, loadTeamExamples, meta as dbMeta } from './js/db.js';
 import * as draft from './js/draft.js';
 import { groupKeys } from './js/store.js';
 import { openCharacterWindow } from './js/charwindow.js';
@@ -332,7 +332,7 @@ export async function start(ctx){
     dps: t.dps != null ? t.dps : 0,
     build: t.build || null, src: t.src || null, origin: t.origin || null, sims: t.sims || 0,
     kqmCons: !!t.kqmCons, kqmArt: !!t.kqmArt,
-    assumed: !!t.assumed,
+    incomplete: !!t.incomplete,
     acquisition: t.acquisition,
     comparison: t.comparison,
     teamIndex: t.teamIndex, buildIndex: t.buildIndex,
@@ -350,7 +350,7 @@ export async function start(ctx){
       build: t.build || null,
       src: t.src || null,
       origin: t.origin || null,
-      assumed: !!t.assumed,
+      incomplete: !!t.incomplete,
       acquisition: t.acquisition,
       comparison: t.comparison,
       sims: t.sims || 0,
@@ -698,7 +698,9 @@ export async function start(ctx){
         const arr = Array.isArray(all[contentKey]) ? all[contentKey] : [];
         return Array(targetTeams).fill(null).map((_, i)=>{
           const s = arr[i];
-          return (s && Array.isArray(s.members) && s.members.length === 4) ? s : null;
+          if (!s || !Array.isArray(s.members) || s.members.length !== 4) return null;
+          if (!s.example && s.build) s.incomplete ??= !hasCompleteEquipment(s.build);
+          return s;
         });
       }catch{ return Array(targetTeams).fill(null); }
     }
@@ -714,7 +716,7 @@ export async function start(ctx){
     const pack = (team)=> ({
       members: team.members.slice(), dps: team.dps || 0, build: team.build || null,
       src: team.src || null, origin: team.origin || null, sims: team.sims || 0, kqmCons: !!team.kqmCons, kqmArt: !!team.kqmArt,
-      assumed: !!team.assumed,
+      incomplete: !!team.incomplete,
       teamIndex: team.teamIndex, buildIndex: team.buildIndex, gen,
     });
     const sameMembers = (a, b)=> a.length === b.length && a.every(m => b.includes(m));
@@ -1213,7 +1215,7 @@ export async function start(ctx){
         members: t.members,
         dps: t.dps,
         build: t.build, src: t.src, origin: t.origin, sims: t.sims,
-        assumed: !!t.assumed,
+        incomplete: !!t.incomplete,
         kqmCons: t.kqmCons, kqmArt: t.kqmArt,
         teamIndex: t.teamIndex, buildIndex: t.buildIndex,
         missingCount
@@ -1390,8 +1392,8 @@ function dpsCell(cls, team){
   if(team.origin === 'clear'){
     cell.appendChild(createEl('span','boss-run-badge',T('team.bossRun','Boss Run')));
   }
-  if(team.assumed){
-    cell.appendChild(createEl('span','assumed-badge','⚑ ' + T('team.assumed','Assumed')));
+  if(team.incomplete){
+    cell.appendChild(createEl('span','incomplete-badge','⚑ ' + T('team.incomplete','Incomplete')));
   }
   return cell;
 }
@@ -1517,7 +1519,7 @@ function buildTierlist(names, teamsByMember, ownedDisplaySet, mode=1, sortMode='
       const missingOthers = others.length - ownedCount;
       const totalMissing = s.acquisition ? s.acquisition.cost : (isOwned ? missingOthers : (1 + missingOthers));
       if(totalMissing <= mode){
-        candidates.push({members: s.members, dps: s.dps, build: s.build, src: s.src, origin: s.origin, assumed: !!s.assumed, sims: s.sims, kqmCons: s.kqmCons, kqmArt: s.kqmArt, teamIndex: s.teamIndex, buildIndex: s.buildIndex, ownedCount, acquisition: s.acquisition, comparison: s.comparison});
+        candidates.push({members: s.members, dps: s.dps, build: s.build, src: s.src, origin: s.origin, incomplete: !!s.incomplete, sims: s.sims, kqmCons: s.kqmCons, kqmArt: s.kqmArt, teamIndex: s.teamIndex, buildIndex: s.buildIndex, ownedCount, acquisition: s.acquisition, comparison: s.comparison});
       }
     }
     candidates.sort((a,b)=> b.dps - a.dps);

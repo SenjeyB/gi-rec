@@ -96,11 +96,11 @@ test("upgrades refer to the best available baseline of the same composition rega
   assert.equal(upgrade.comparison.baseline.dps, 180000);
 });
 
-test("comparisons do not use Boss Runs, different characters, or assumptions as verified baselines", () => {
+test("comparisons do not use Boss Runs, different characters, or incomplete equipment as complete baselines", () => {
   const cases = [
     { origin: "clear" },
     { origin: "dummy" },
-    { assumed: true },
+    { incomplete: true },
     { chars: ["furina"], build: withSets([slot("furina")]) },
   ];
   for (const extra of cases) {

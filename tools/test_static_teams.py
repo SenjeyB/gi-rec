@@ -24,16 +24,17 @@ class StaticTeamsTest(unittest.TestCase):
         data = Data.__new__(Data)
         data.chars = ["a", "b", "c", "d"]
         data.names = {key: {"stars": 4} for key in data.chars}
-        members = [{"cons": 0, "weapon": None} for _ in data.chars]
+        members = [{"cons": 0, "weapon": 0, "sets": [[0, 4]]} for _ in data.chars]
+        partial = [{**members[0], "weapon": None}, *members[1:]]
         data.db = {"teams": [{"chars": [0, 1, 2, 3], "builds": [
-            {"dps": 300000, "members": members, "assumed": True},
+            {"dps": 300000, "members": partial, "incomplete": True},
             {"dps": 200000, "members": members, "origin": "clear"},
-            {"dps": 100000, "members": members},
+            {"dps": 100000, "members": members, "reconstructed": True},
         ]}]}
         self.assertEqual(data.pick_teams()[0]["buildIndex"], 0)
-        self.assertEqual(data.pick_teams(exclude_runs=True, exclude_assumed=True)[0]["buildIndex"], 2)
+        self.assertEqual(data.pick_teams(exclude_runs=True, exclude_incomplete=True)[0]["buildIndex"], 2)
 
-    def test_best_pages_exclude_runs_and_assumptions_including_expanded_variants(self):
+    def test_best_pages_exclude_runs_and_incomplete_builds_including_expanded_variants(self):
         data = Data()
         expected = [(team["teamIndex"], team["buildIndex"])
                     for team in data.verified_teams[:TOP_OVERALL]]
@@ -45,10 +46,10 @@ class StaticTeamsTest(unittest.TestCase):
                           for card in html.cards]
                 self.assertEqual(actual, expected)
                 self.assertEqual(html.body["data-exclude-boss-runs"], "true")
-                self.assertEqual(html.body["data-exclude-assumed"], "true")
+                self.assertEqual(html.body["data-exclude-incomplete"], "true")
                 for ti, bi in actual:
                     build = data.db["teams"][ti]["builds"][bi]
-                    self.assertFalse(build.get("assumed"))
+                    self.assertFalse(build.get("incomplete"))
                     self.assertNotEqual(build.get("origin"), "clear")
 
 

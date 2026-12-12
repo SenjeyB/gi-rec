@@ -597,7 +597,7 @@ def load_mhydps(existing: List[dict]) -> List[dict]:
         seen.add(key)
         dps = row["bossHp"] / row["seconds"] if origin == "clear" else row["dps"]
         out.append({"id": row["video"], "source": "mhydps", "origin": origin, "dps": dps,
-                    "assumed": bool(row.get("assumed")), "chars": chars, "team": members})
+                    "chars": chars, "team": members})
     return out
 
 
@@ -684,6 +684,20 @@ def _compact(x: float):
     return int(x) if x == int(x) else x
 
 
+def build_completeness(members: list, details: dict) -> dict:
+    flags = {}
+    if len(members) != 4 or any(m.get("weapon") in (None, "") or not m.get("sets") for m in members):
+        flags["incomplete"] = True
+    stats = details.get("members") or []
+    if len(stats) == 4 and all(
+        len(m.get("main") or []) == 3 and all(k is not None for k in m["main"])
+        and any(roll > 0 for roll in m.get("subs") or [])
+        for m in stats
+    ):
+        flags["hasArtifactStats"] = True
+    return flags
+
+
 def build(sims: List[dict], char_idx: Dict[str, str], weapons: Dict[str, dict],
           names: Optional[Dict[str, dict]] = None):
     """Группируем по составу -> по уникальной сборке; DPS усредняем внутри сборки."""
@@ -756,8 +770,6 @@ def build(sims: List[dict], char_idx: Dict[str, str], weapons: Dict[str, dict],
             agg["source"] = s["source"]
         if s.get("reconstructed"):
             agg["reconstructed"] = True
-        if s.get("assumed"):
-            agg["assumed"] = True
         agg["dps"].append(s["dps"])
         agg["ids"].append(s["id"])
         if s.get("key"):
@@ -827,8 +839,6 @@ def build(sims: List[dict], char_idx: Dict[str, str], weapons: Dict[str, dict],
                           "src": short_link(best[1]), "origin": origin, "members": best[2]}
                 if agg.get("source"):
                     record["source"] = agg["source"]
-                if agg.get("assumed"):
-                    record["assumed"] = True
                 real.append(record)
                 continue
             out_builds.append({
@@ -846,8 +856,6 @@ def build(sims: List[dict], char_idx: Dict[str, str], weapons: Dict[str, dict],
                 out_builds[-1]["key"] = agg["keys"][0]
             if agg.get("reconstructed"):
                 out_builds[-1]["reconstructed"] = True
-            if agg.get("assumed"):
-                out_builds[-1]["assumed"] = True
             out_stats.append(pack_stats(agg["members"]))
             n_builds += 1
         # Сборку, у которой в том же источнике есть не менее сильная с не большими
@@ -877,6 +885,8 @@ def build(sims: List[dict], char_idx: Dict[str, str], weapons: Dict[str, dict],
                 out_stats.append({"members": []})
             out_builds.append(b)
             n_builds += 1
+        for record, details in zip(out_builds, out_stats, strict=True):
+            record.update(build_completeness(record["members"], details))
         order_idx = sorted(range(len(out_builds)), key=lambda i: -out_builds[i]["dps"])
         out_builds = [out_builds[i] for i in order_idx]
         out_stats = [out_stats[i] for i in order_idx]

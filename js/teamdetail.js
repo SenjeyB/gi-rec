@@ -1,6 +1,6 @@
 import { t } from "./i18n.js";
 import { charLabel, weaponLabel, setLabel, statLabel } from "./labels.js";
-import { hasCompleteEquipment, loadDetails, teamBuilds } from "./db.js";
+import { loadDetails, matchesBuildFilters, teamBuilds } from "./db.js";
 import { siteURL } from "./paths.js";
 
 const ROLL_VALUE = {
@@ -192,9 +192,7 @@ function memberBlock(slot, stats, real) {
 const fmtDps = (n) => Math.round(n || 0).toLocaleString("en-US").replace(/,/g, " ");
 
 function variantsBlock(team, onPick, options) {
-  const builds = teamBuilds(team.teamIndex).filter((b) => (!options.excludeBossRuns || b.origin !== "clear")
-    && (!options.excludeAssumed || !b.assumed)
-    && (!options.completeBuilds || hasCompleteEquipment(b.build)));
+  const builds = teamBuilds(team.teamIndex).filter((b) => matchesBuildFilters(b, options));
   if (builds.length < 2) return null;
   const box = el("div", "td-variants");
   box.appendChild(el("div", "td-stats-title", t("team.variants", { n: builds.length })));
@@ -218,7 +216,7 @@ function variantsBlock(team, onPick, options) {
     });
     row.appendChild(who);
     if (v.origin === "clear") row.appendChild(el("span", "boss-run-badge", t("team.bossRun")));
-    if (v.assumed) row.appendChild(el("span", "assumed-badge", "⚑ " + t("team.assumed")));
+    if (v.incomplete) row.appendChild(el("span", "incomplete-badge", "⚑ " + t("team.incomplete")));
     if (v.aboveStandard) row.appendChild(el("span", "td-variant-tag", t("team.aboveStd")));
     if (current) row.appendChild(el("span", "td-variant-tag is-current", t("team.shown")));
     row.appendChild(el("span", "td-variant-dps", (v.origin === "clear" ? "~" : "") + fmtDps(v.dps)));
@@ -240,15 +238,13 @@ async function fillPanel(panel, team, options = {}, focusVariant = false) {
   head.appendChild(kqmBadge(team.kqmCons, team.kqmArt));
 
   const meta = el("div", "td-meta");
-  const original = teamBuilds(team.teamIndex).find((v) => v.buildIndex === team.buildIndex);
-  const assumed = team.assumed || original?.assumed || team.reconstructed || original?.reconstructed;
-  if (assumed) {
-    meta.appendChild(el("span", "td-meta-item assumed-badge", "⚑ " + t("team.assumed")));
+  if (team.incomplete) {
+    meta.appendChild(el("span", "td-meta-item incomplete-badge", "⚑ " + t("team.incomplete")));
     const trigger = el("button", "info-tip-trigger", "ⓘ");
     trigger.type = "button";
-    trigger.setAttribute("aria-label", t("team.assumed"));
-    const tip = el("span", "info-tip-text", t(team.origin ? "team.assumedRunInfo" : "team.assumedInfo"));
-    tip.id = "td-assumed-info-" + (++infoId);
+    trigger.setAttribute("aria-label", t("team.incomplete"));
+    const tip = el("span", "info-tip-text", t("team.incompleteInfo"));
+    tip.id = "td-incomplete-info-" + (++infoId);
     tip.setAttribute("role", "tooltip");
     trigger.setAttribute("aria-describedby", tip.id);
     meta.append(trigger, tip);
@@ -288,8 +284,7 @@ async function fillPanel(panel, team, options = {}, focusVariant = false) {
 }
 
 export async function buildPanel(team, options = {}) {
-  if (options.excludeBossRuns && team.origin === "clear") throw new Error("Boss runs are excluded from this view");
-  if (options.excludeAssumed && team.assumed) throw new Error("Assumed builds are excluded from this view");
+  if (!matchesBuildFilters(team, options)) throw new Error("Build excluded from this view");
   const panel = el("div", "team-detail");
   panel.addEventListener("click", (e) => e.stopPropagation());
   await fillPanel(panel, team, options);

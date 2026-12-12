@@ -1,7 +1,8 @@
 ## Upcoming features:
 - Saving your own teams
 
-## 3.0.3 (2026/12/12)
+## 3.1.0 (2026/12/12)
+- Changes to how filters work
 - Localization fixes
 - UI improvements
 

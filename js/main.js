@@ -19,8 +19,14 @@ let aliases = {};
 let refs = null;
 let app = null;
 
-const DEFAULTS = { fiveStar: "none", kqmFull: false, kqmArt: true, consMode: "mine", showAssumed: true, showBossRuns: false,
-  completeBuilds: true, suggestCharacters: true, suggestConstellations: false, suggestWeapons: false };
+const DEFAULTS = { fiveStar: "none", kqmFull: false, kqmArt: true, consMode: "mine", showBossRuns: false,
+  completeBuilds: true, completeStats: false, suggestCharacters: true, suggestConstellations: false, suggestWeapons: false };
+const CHECKBOXES = [
+  ["kqm-full", "kqmFull"], ["kqm-art", "kqmArt"], ["show-boss-runs", "showBossRuns"],
+  ["complete-builds", "completeBuilds"], ["complete-stats", "completeStats"],
+  ["suggest-characters", "suggestCharacters"], ["suggest-constellations", "suggestConstellations"],
+  ["suggest-weapons", "suggestWeapons"],
+];
 const settings = { ...DEFAULTS };
 const FIVE_MODES = ["none", "r1", "any", "mine"];
 
@@ -52,7 +58,7 @@ function loadSettings() {
     settings.kqmFull = !!(raw.kqmFull ?? raw.kqmCons);
     settings.kqmArt = raw.kqmArt ?? DEFAULTS.kqmArt;
     settings.consMode = ["standard", "mine", "any"].includes(raw.consMode) ? raw.consMode : "mine";
-    settings.showAssumed = raw.showAssumed !== false;
+    settings.completeStats = raw.completeStats === true;
     settings.showBossRuns = raw.showBossRuns ?? (raw.source === "real" || DEFAULTS.showBossRuns);
     settings.completeBuilds = raw.completeBuilds ?? DEFAULTS.completeBuilds;
     settings.suggestCharacters = raw.suggestCharacters !== false;
@@ -74,13 +80,20 @@ function ownedCons() {
 const bossRunsAllowed = () => !settings.kqmFull && !settings.kqmArt;
 const showBossRuns = () => settings.showBossRuns && bossRunsAllowed();
 
+function buildFilters() {
+  return {
+    completeBuilds: settings.completeBuilds,
+    completeStats: settings.completeStats,
+    showBossRuns: showBossRuns(),
+  };
+}
+
 function currentTeams() {
   const pool = db.query({
     allBuilds: true, consMode: "any", fiveStar: "any",
     kqmFull: settings.kqmFull,
     kqmArt: settings.kqmArt,
-    completeBuilds: settings.completeBuilds,
-    showAssumed: settings.showAssumed, showBossRuns: showBossRuns(),
+    ...buildFilters(),
   });
   return affordableTeams(pool, {
     characters: Object.fromEntries(Object.entries(ownedCons()).map(([key, cons]) => [key, { cons }])),
@@ -100,8 +113,7 @@ function strictTeams(weapons) {
     fiveStar: "mine",
     kqmFull: settings.kqmFull,
     kqmArt: settings.kqmArt,
-    completeBuilds: settings.completeBuilds,
-    showAssumed: settings.showAssumed, showBossRuns: showBossRuns(),
+    ...buildFilters(),
   });
 }
 
@@ -112,8 +124,7 @@ function baseTeams() {
     fiveStar: settings.fiveStar,
     kqmFull: settings.kqmFull,
     kqmArt: settings.kqmArt,
-    completeBuilds: settings.completeBuilds,
-    showAssumed: settings.showAssumed, showBossRuns: showBossRuns(),
+    ...buildFilters(),
   });
 }
 
@@ -180,9 +191,7 @@ function wireSettings() {
       refresh();
     });
   }
-  for (const [id, key] of [["kqm-full", "kqmFull"], ["kqm-art", "kqmArt"], ["show-assumed", "showAssumed"], ["show-boss-runs", "showBossRuns"],
-    ["complete-builds", "completeBuilds"], ["suggest-characters", "suggestCharacters"],
-    ["suggest-constellations", "suggestConstellations"], ["suggest-weapons", "suggestWeapons"]]) {
+  for (const [id, key] of CHECKBOXES) {
     const box = document.getElementById(id);
     if (!box) continue;
     box.checked = settings[key];
@@ -211,7 +220,7 @@ function wireSettings() {
   const reset = document.getElementById("reset-filters");
   if (reset) {
     reset.addEventListener("click", () => {
-      const keys = ["kqmFull", "kqmArt", "showAssumed", "showBossRuns", "completeBuilds"];
+      const keys = ["kqmFull", "kqmArt", "showBossRuns", "completeBuilds", "completeStats"];
       if (location.hash === "#best-teams") keys.push("consMode", "fiveStar");
       if (["#recommendations", "#tierlist"].includes(location.hash)) keys.push("suggestCharacters", "suggestConstellations", "suggestWeapons");
       for (const key of keys) settings[key] = DEFAULTS[key];
@@ -220,9 +229,7 @@ function wireSettings() {
       if (cm) cm.value = settings.consMode;
       const fm = document.getElementById("five-mode");
       if (fm) fm.value = settings.fiveStar;
-      for (const [id, key] of [["kqm-full", "kqmFull"], ["kqm-art", "kqmArt"], ["show-assumed", "showAssumed"], ["show-boss-runs", "showBossRuns"],
-        ["complete-builds", "completeBuilds"], ["suggest-characters", "suggestCharacters"],
-        ["suggest-constellations", "suggestConstellations"], ["suggest-weapons", "suggestWeapons"]]) {
+      for (const [id, key] of CHECKBOXES) {
         const box = document.getElementById(id);
         if (box) box.checked = settings[key];
       }
@@ -427,9 +434,7 @@ async function boot() {
     names, refs, content,
     teams: currentTeams(), strictTeams: strictTeams(), baseTeams: baseTeams(),
     strictWith: (weapons) => strictTeams(weapons),
-    detailOptions: () => ({
-      excludeAssumed: !settings.showAssumed, excludeBossRuns: !showBossRuns(), completeBuilds: settings.completeBuilds,
-    }),
+    detailOptions: buildFilters,
     recommendationOptions,
     weaponCopies: () => store.weaponCopies(),
   });

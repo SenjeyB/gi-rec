@@ -55,6 +55,12 @@ export function hasCompleteEquipment(members) {
     member.weapon != null && member.weapon !== "" && member.sets?.length > 0);
 }
 
+export function matchesBuildFilters(build, opts) {
+  return (!opts.completeBuilds || !build.incomplete)
+    && (!opts.completeStats || !!build.hasArtifactStats)
+    && (opts.showBossRuns !== false || build.origin !== "clear");
+}
+
 function isFiveStar(weaponIdx) {
   if (weaponIdx == null) return false;
   const m = db.weaponMeta[weaponIdx];
@@ -106,9 +112,7 @@ export function query(opts = {}) {
 
     for (let bi = 0; bi < team.builds.length; bi++) {
       const build = team.builds[bi];
-      if (opts.completeBuilds && !hasCompleteEquipment(build.members)) continue;
-      if (opts.showAssumed === false && build.assumed) continue;
-      if (opts.showBossRuns === false && build.origin === "clear") continue;
+      if (!matchesBuildFilters(build, opts)) continue;
       if (source === "kqm" && build.origin) continue;
       if (source === "real" && !build.origin) continue;
       if (needFull && !(build.kqmCons && build.kqmArt)) continue;
@@ -140,8 +144,8 @@ export function query(opts = {}) {
       sims: best.sims,
       src: best.src,
       key: best.key || "",
-      reconstructed: !!best.reconstructed,
-      assumed: !!best.assumed,
+      incomplete: !!best.incomplete,
+      hasArtifactStats: !!best.hasArtifactStats,
       origin: best.origin || null,
       source: best.source || null,
       kqmCons: !!best.kqmCons,
@@ -246,8 +250,8 @@ export function teamBuilds(teamIndex) {
     sims: b.sims,
     src: b.src,
     key: b.key || "",
-    reconstructed: !!b.reconstructed,
-    assumed: !!b.assumed,
+    incomplete: !!b.incomplete,
+    hasArtifactStats: !!b.hasArtifactStats,
     origin: b.origin || null,
     kqmCons: !!b.kqmCons,
     kqmArt: !!b.kqmArt,

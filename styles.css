@@ -244,7 +244,7 @@ button,.nav-link,.filter-chip,.char,.tier-member,.team-row.clickable,.squad.clic
 }
 
 .side-check{display:flex;align-items:center;gap:8px;margin:8px 0 0;font-size:13px;cursor:pointer}
-.side-check input{width:15px;height:15px;accent-color:var(--accent);cursor:pointer}
+.side-check input{flex:none;width:15px;height:15px;accent-color:var(--accent);cursor:pointer}
 .side-check input:disabled{cursor:default}
 .side-check input:disabled + span{opacity:.45}
 

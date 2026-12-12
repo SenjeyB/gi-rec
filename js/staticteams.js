@@ -46,8 +46,8 @@ for (const card of cards) {
         : variants.find((v) => card.dataset.buildKey ? v.key === card.dataset.buildKey : v.src === card.dataset.src);
       if (!team) throw new Error("Build no longer exists in the database");
       const panel = await buildPanel(team, {
-        excludeBossRuns: document.body.dataset.excludeBossRuns === "true",
-        excludeAssumed: document.body.dataset.excludeAssumed === "true",
+        showBossRuns: document.body.dataset.excludeBossRuns !== "true",
+        completeBuilds: document.body.dataset.excludeIncomplete === "true",
       });
       host.replaceChildren(panel);
       card.dataset.loaded = "true";
