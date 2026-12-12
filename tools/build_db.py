@@ -543,6 +543,13 @@ def load_localized() -> Dict[str, Dict[str, Dict[str, str]]]:
     return out
 
 
+def single_target(row: dict, *, allow_unknown: bool = False) -> bool:
+    counts = (row.get("targets"), row.get("target_count"), row.get("target_details"),
+              (row.get("statistics") or {}).get("target_dps"))
+    known = [len(v) if isinstance(v, (list, dict)) else v for v in counts if v is not None]
+    return all(v in (1, "1") for v in known) if known else allow_unknown
+
+
 def load_stygian() -> List[dict]:
     """Реальные прохождения Мрачного натиска и прогоны на манекене со stygian.moe
     (разовая выгрузка с разрешения авторов) в том же виде, что и симы. Без
@@ -555,6 +562,8 @@ def load_stygian() -> List[dict]:
     out = []
     for origin, rows in (("clear", snap.get("clears") or []), ("dummy", snap.get("dummy") or [])):
         for r in rows:
+            if not single_target(r, allow_unknown=True):
+                continue
             out.append({
                 "id": r["u"],
                 "origin": origin,
@@ -587,6 +596,8 @@ def load_mhydps(existing: List[dict]) -> List[dict]:
     seen = {(run["origin"], short_link(run["id"])) for run in existing}
     out = []
     for row in snapshot["runs"]:
+        if not single_target(row, allow_unknown=True):
+            continue
         origin = row["origin"]
         members = row["team"]
         chars = [m["name"] for m in members]
@@ -714,7 +725,8 @@ def build(sims: List[dict], char_idx: Dict[str, str], weapons: Dict[str, dict],
     def is_five(weapon_key: str) -> bool:
         return (weapons.get(weapon_key) or {}).get("rarity") == 5
 
-    full = [s for s in sims if len(s["chars"]) == 4 and len(s["team"]) == 4]
+    full = [s for s in sims if len(s["chars"]) == 4 and len(s["team"]) == 4
+            and single_target(s, allow_unknown=True)]
 
     # состав -> подпись сборки -> агрегат
     comps: Dict[Tuple[str, ...], dict] = {}
@@ -943,7 +955,12 @@ def merge_yshelper(db, stats_by_team):
 
     teams = db["teams"]
     by_comp = {tuple(sorted(t["chars"])): i for i, t in enumerate(teams)}
+    count = 0
     for src in extra["teams"]:
+        eligible = [(i, build) for i, build in enumerate(src["builds"])
+                    if single_target(build, allow_unknown=True)]
+        if not eligible:
+            continue
         chars = [maps["chars"][i] for i in src["chars"]]
         comp = tuple(sorted(chars))
         if len(set(chars)) != 4:
@@ -957,7 +974,7 @@ def merge_yshelper(db, stats_by_team):
         order = [chars.index(i) for i in team["chars"]]
         if order != [0, 1, 2, 3]:
             team["ysOrder"] = order
-        for bi, build in enumerate(src["builds"]):
+        for bi, build in eligible:
             members = []
             for i in order:
                 m = build["members"][i]
@@ -965,9 +982,9 @@ def merge_yshelper(db, stats_by_team):
                                 "sets": [[maps["sets"][s], n] for s, n in m["sets"]]})
             team["builds"].append({**build, "members": members, "ys": src["offset"] + bi})
             details.append(None)
+            count += 1
         pairs = sorted(zip(team["builds"], details, strict=True), key=lambda x: -x[0]["dps"])
         team["builds"], stats_by_team[ti] = map(list, zip(*pairs))
-    count = sum(len(t["builds"]) for t in extra["teams"])
     db["stats"]["sims"] += count
     db["stats"]["teams"] = len(teams)
     db["stats"]["builds"] += count

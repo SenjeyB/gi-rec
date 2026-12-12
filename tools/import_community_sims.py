@@ -19,7 +19,7 @@ from xml.etree import ElementTree as ET
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from build_db import (MAIN_VALUE, STAT_RE, SUB_KEYS, _rolls, _stat_values, audit_community_sim,
-                      build_char_index, kqm_artifacts, load_names)
+                      build_char_index, kqm_artifacts, load_names, single_target)
 
 NS = {"s": "http://schemas.openxmlformats.org/spreadsheetml/2006/main"}
 RID = "{http://schemas.openxmlformats.org/officeDocument/2006/relationships}id"
@@ -94,7 +94,7 @@ def first_sheet_links(path):
     return workbook_links(path, first_only=True)
 
 
-def workbook_variants(path, simulations, names, sheet_names=None):
+def workbook_variants(path, simulations, names, sheet_names=None, excluded=()):
     def label_key(value):
         return re.sub(r"[^\w]", "", value.casefold().replace("ё", "е"))
 
@@ -116,8 +116,11 @@ def workbook_variants(path, simulations, names, sheet_names=None):
                 rows[int(match[1])].append((ref, cell))
         for row_index in sorted(rows):
             row = rows[row_index]
-            parents = {url for _, cell in row for candidate in cell_links(cell)
-                       if (url := share_url(candidate)) in simulations}
+            urls = {url for _, cell in row for candidate in cell_links(cell)
+                    if (url := share_url(candidate))}
+            if urls and urls.issubset(excluded):
+                continue
+            parents = urls.intersection(simulations)
             for ref, cell in row:
                 for note in re.split(r"[;\n]", cell.get("value", "")):
                     match = pattern.fullmatch(note.strip())
@@ -187,7 +190,7 @@ def normalize_result(result, names):
     members = result.get("character_details") or []
     targets = result.get("target_details") or []
     statistics = result.get("statistics") or {}
-    if len(members) != 4 or len(targets) != 1:
+    if len(members) != 4 or len(targets) != 1 or not single_target(result):
         raise ValueError("Import requires four characters and one target")
     dps = (statistics.get("dps") or {}).get("mean")
     if not isinstance(dps, (int, float)) or not math.isfinite(dps) or dps <= 0:
@@ -321,13 +324,18 @@ def main():
             raise
     with ThreadPoolExecutor(max_workers=4) as pool:
         results = list(pool.map(download, links))
+    excluded = {url for url, result in zip(links, results) if result and not single_target(result, allow_unknown=True)}
+    if excluded:
+        print(f"Skipped simulations with invalid target counts: {len(excluded)}")
     by_url = {url: normalize_result(result, names) for url, result in zip(links, results)
-              if result and len(result.get("character_details") or []) == 4}
+              if url not in excluded and result and len(result.get("character_details") or []) == 4}
     sims = list(by_url.values())
-    variants = [sim for path in args.workbook for sim in workbook_variants(path, by_url, names, args.sheet)]
+    variants = [sim for path in args.workbook for sim in workbook_variants(path, by_url, names, args.sheet, excluded)]
     sims.extend(variants)
     for path in args.supplement:
         for extra in json.loads(path.read_text(encoding="utf-8")):
+            if not single_target(extra, allow_unknown=True):
+                continue
             if (not extra.get("reconstructed") or len(extra.get("chars") or []) != 4
                     or {m.get("name") for m in extra.get("team") or []} != set(extra["chars"])
                     or not math.isfinite(extra.get("dps", 0)) or extra["dps"] <= 0):

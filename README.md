@@ -3,6 +3,7 @@
 Genshin Impact Recommendations service.
 
 - Teams come from the KQM sim database: https://db.kqm.gg/database
+- The database builder drops known multi-target results before averaging DPS or choosing a variant. KQM requests specify one target. Workbook imports skip multi-target calculations and their constellation variants. Some sources, including the YSHelper rankings, omit the number of targets. DPS alone cannot establish that count.
 - Additional simulation builds are archived in `tools/community_sims.json`. They retain equipment, constellations, artifact stats and separate simulation bonuses, without temporary share links. Daily database rebuilds retain this snapshot.
 - To import workbooks: `python tools/import_community_sims.py teams.xlsx more-teams.xlsx`. Unique simulation links are read from all worksheets; `--sheet NAME` selects specific worksheets. Imports merge into the existing snapshot and ignore teams with fewer than four characters. Source workbooks and raw downloads stay outside the repository.
 - Notes such as `Валерий C2 190.1к` create constellation variants with the stated DPS and the base simulation's equipment and artifact stats. `--reviewed` records an equipment review in the source snapshot. Artifact compliance is checked separately.

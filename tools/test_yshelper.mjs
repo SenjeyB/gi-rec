@@ -22,7 +22,11 @@ test("YSHelper merges into ordinary results with unique compositions and aligned
   const index = await read("tools/yshelper_snapshot.json");
   assert.equal(teams.length, main.teams);
   assert.equal(all.length, main.builds);
-  assert.equal(imported.length, index.stats.builds);
+  const expected = index.teams.flatMap(t => t.builds).filter(b =>
+    [b.targets, b.target_count, b.target_details?.length,
+      b.statistics?.target_dps && Object.keys(b.statistics.target_dps).length]
+      .every(n => n == null || Number(Array.isArray(n) ? n.length : n) === 1));
+  assert.deepEqual(new Set(imported.map(t => t.src)), new Set(expected.map(b => b.src)));
   assert.equal(new Set(teams.map(t => [...t.chars].sort().join())).size, teams.length);
   assert.equal(new Set(imported.map(t => t.src)).size, imported.length);
   assert.ok(teams.some(t => t.origin === "yshelper"));

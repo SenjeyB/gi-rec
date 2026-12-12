@@ -67,6 +67,11 @@ class CommunityVariantsTest(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "one available base simulation"):
                 workbook_variants(path, {}, self.names)
 
+    def test_skip_variants_of_excluded_multi_target_simulation(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = self.workbook(folder, ["Валерий C2 190к"])
+            self.assertEqual(workbook_variants(path, {}, self.names, excluded={self.url}), [])
+
     def test_unrelated_notes_do_not_create_variants(self):
         with tempfile.TemporaryDirectory() as folder:
             path = self.workbook(folder, ["Смена оружия не требуется"])
