@@ -1071,6 +1071,7 @@ def main():
     ap = argparse.ArgumentParser(description="Сборка базы отрядов gi-rec из db.kqm.gg")
     ap.add_argument("--cache", help="читать симы из локального .jsonl вместо API")
     ap.add_argument("--save-cache", help="сохранить скачанные симы в .jsonl")
+    ap.add_argument("--include-yshelper", action="store_true", help="добавить архив расчётов YSHelper для локальной проверки")
     ap.add_argument("--icons", action="store_true", help="скачать иконки оружия и сетов")
     # С 2.0 сайт читает только data/db.json. teams.json остался как совместимость
     # для внешних потребителей и по умолчанию больше не пишется: он на 600 КБ и
@@ -1106,7 +1107,8 @@ def main():
         print("Кэш сохранён в", args.save_cache)
 
     db, stats_by_team, full, unknown_chars, unknown_weapons = build(sims + community + real + mhydps, char_idx, weapons, names)
-    print("YSHelper:", merge_yshelper(db, stats_by_team))
+    if args.include_yshelper:
+        print("YSHelper:", merge_yshelper(db, stats_by_team))
     print(f"Отрядов: {db['stats']['teams']}, сборок: {db['stats']['builds']} (из {len(full)} полных симов)")
 
     os.makedirs(DATA, exist_ok=True)

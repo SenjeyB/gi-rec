@@ -26,7 +26,7 @@ export async function init(namesJson) {
 }
 
 export function ready() { return !!db; }
-export function meta() { return db ? { ...db.stats, generated: db.generated } : null; }
+export function meta() { return db ? { ...db.stats, generated: db.generated, hasYSHelper: !!db.yshelper } : null; }
 export function references() { return refs; }
 
 let examplesRequest;

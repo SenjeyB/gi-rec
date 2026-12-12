@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-12T21:28:25Z",
+ "generated": "2026-12-12T23:22:54Z",
  "weapons": {
   "absolution": {
    "gameId": 11515,
@@ -259,13 +259,6 @@
    "rarity": 4,
    "type": "bow",
    "icon": "UI_EquipIcon_Bow_Ultimatum"
-  },
-  "compoundbow": {
-   "gameId": 15407,
-   "name": "Compound Bow",
-   "rarity": 4,
-   "type": "bow",
-   "icon": "UI_EquipIcon_Bow_Exotic"
   },
   "coolsteel": {
    "gameId": 11301,
@@ -618,13 +611,6 @@
    "type": "catalyst",
    "icon": "UI_EquipIcon_Catalyst_Bakufu"
   },
-  "halberd": {
-   "gameId": 13302,
-   "name": "Halberd",
-   "rarity": 3,
-   "type": "polearm",
-   "icon": "UI_EquipIcon_Pole_Halberd"
-  },
   "hamayumi": {
    "gameId": 15414,
    "name": "Hamayumi",
@@ -666,13 +652,6 @@
    "rarity": 5,
    "type": "catalyst",
    "icon": "UI_EquipIcon_Catalyst_Bludnye"
-  },
-  "ibispiercer": {
-   "gameId": 15419,
-   "name": "Ibis Piercer",
-   "rarity": 4,
-   "type": "bow",
-   "icon": "UI_EquipIcon_Bow_Ibis"
   },
   "ironsting": {
    "gameId": 11407,
@@ -814,26 +793,12 @@
    "type": "catalyst",
    "icon": "UI_EquipIcon_Catalyst_Exotic"
   },
-  "masterkey": {
-   "gameId": 12433,
-   "name": "Master Key",
-   "rarity": 4,
-   "type": "claymore",
-   "icon": "UI_EquipIcon_Claymore_Ilmarinen"
-  },
   "memoryofdust": {
    "gameId": 14504,
    "name": "Memory of Dust",
    "rarity": 5,
    "type": "catalyst",
    "icon": "UI_EquipIcon_Catalyst_Kunwu"
-  },
-  "messenger": {
-   "gameId": 15305,
-   "name": "Messenger",
-   "rarity": 3,
-   "type": "bow",
-   "icon": "UI_EquipIcon_Bow_Msg"
   },
   "missivewindspear": {
    "gameId": 13419,
@@ -849,13 +814,6 @@
    "type": "sword",
    "icon": "UI_EquipIcon_Sword_Narukami"
   },
-  "mitternachtswaltz": {
-   "gameId": 15412,
-   "name": "Mitternachts Waltz",
-   "rarity": 4,
-   "type": "bow",
-   "icon": "UI_EquipIcon_Bow_Nachtblind"
-  },
   "moonpiercer": {
    "gameId": 13417,
    "name": "Moonpiercer",
@@ -869,13 +827,6 @@
    "rarity": 4,
    "type": "sword",
    "icon": "UI_EquipIcon_Sword_Miekka"
-  },
-  "mountainbracingbolt": {
-   "gameId": 13430,
-   "name": "Mountain-Bracing Bolt",
-   "rarity": 4,
-   "type": "polearm",
-   "icon": "UI_EquipIcon_Pole_Umpakati"
   },
   "mouunsmoon": {
    "gameId": 15416,
@@ -933,13 +884,6 @@
    "type": "bow",
    "icon": "UI_EquipIcon_Bow_Worldbane"
   },
-  "portablepowersaw": {
-   "gameId": 12427,
-   "name": "Portable Power Saw",
-   "rarity": 4,
-   "type": "claymore",
-   "icon": "UI_EquipIcon_Claymore_Mechanic"
-  },
   "primordialjadecutter": {
    "gameId": 11505,
    "name": "Primordial Jade Cutter",
@@ -975,13 +919,6 @@
    "type": "catalyst",
    "icon": "UI_EquipIcon_Catalyst_Proto"
   },
-  "prototypearchaic": {
-   "gameId": 12406,
-   "name": "Prototype Archaic",
-   "rarity": 4,
-   "type": "claymore",
-   "icon": "UI_EquipIcon_Claymore_Proto"
-  },
   "prototypecrescent": {
    "gameId": 15406,
    "name": "Prototype Crescent",
@@ -1016,20 +953,6 @@
    "rarity": 4,
    "type": "claymore",
    "icon": "UI_EquipIcon_Claymore_Perdue"
-  },
-  "rangegauge": {
-   "gameId": 15427,
-   "name": "Range Gauge",
-   "rarity": 4,
-   "type": "bow",
-   "icon": "UI_EquipIcon_Bow_Mechanic"
-  },
-  "ravenbow": {
-   "gameId": 15301,
-   "name": "Raven Bow",
-   "rarity": 3,
-   "type": "bow",
-   "icon": "UI_EquipIcon_Bow_Crowfeather"
   },
   "recurvebow": {
    "gameId": 15303,
@@ -1072,13 +995,6 @@
    "rarity": 4,
    "type": "sword",
    "icon": "UI_EquipIcon_Sword_Theocrat"
-  },
-  "royalspear": {
-   "gameId": 13408,
-   "name": "Royal Spear",
-   "rarity": 4,
-   "type": "polearm",
-   "icon": "UI_EquipIcon_Pole_Theocrat"
   },
   "rust": {
    "gameId": 15405,
@@ -1184,13 +1100,6 @@
    "rarity": 5,
    "type": "bow",
    "icon": "UI_EquipIcon_Bow_Arcdange"
-  },
-  "skyridersword": {
-   "gameId": 11306,
-   "name": "Skyrider Sword",
-   "rarity": 3,
-   "type": "sword",
-   "icon": "UI_EquipIcon_Sword_Mitsurugi"
   },
   "skywardatlas": {
    "gameId": 14501,
@@ -1304,13 +1213,6 @@
    "type": "catalyst",
    "icon": "UI_EquipIcon_Catalyst_Figurines"
   },
-  "starsealededict": {
-   "gameId": 14525,
-   "name": "Starsealed Edict",
-   "rarity": 5,
-   "type": "catalyst",
-   "icon": "UI_EquipIcon_Catalyst_Chernaya"
-  },
   "summitshaper": {
    "gameId": 11504,
    "name": "Summit Shaper",
@@ -1331,13 +1233,6 @@
    "rarity": 5,
    "type": "catalyst",
    "icon": "UI_EquipIcon_Catalyst_MechaPufferfish"
-  },
-  "swordofdescension": {
-   "gameId": 11412,
-   "name": "Sword of Descension",
-   "rarity": 4,
-   "type": "sword",
-   "icon": "UI_EquipIcon_Sword_Psalmus"
   },
   "swordofnarzissenkreuz": {
    "gameId": 11428,
@@ -1416,13 +1311,6 @@
    "type": "bow",
    "icon": "UI_EquipIcon_Bow_Pledge"
   },
-  "theflute": {
-   "gameId": 11402,
-   "name": "The Flute",
-   "rarity": 4,
-   "type": "sword",
-   "icon": "UI_EquipIcon_Sword_Troupe"
-  },
   "thestringless": {
    "gameId": 15402,
    "name": "The Stringless",
@@ -1499,13 +1387,6 @@
    "rarity": 5,
    "type": "catalyst",
    "icon": "UI_EquipIcon_Catalyst_Alaya"
-  },
-  "twinnephrite": {
-   "gameId": 14305,
-   "name": "Twin Nephrite",
-   "rarity": 3,
-   "type": "catalyst",
-   "icon": "UI_EquipIcon_Catalyst_Phoney"
   },
   "ultimateoverlordsmegamagicsword": {
    "gameId": 12426,
@@ -2114,7 +1995,7 @@
    "rarity": 5,
    "type": "catalyst",
    "icon": "UI_EquipIcon_Catalyst_Chernaya",
-   "inDb": true
+   "inDb": false
   },
   "summitshaper": {
    "gameId": 11504,
@@ -2441,26 +2322,6 @@
   "maidenbeloved": {
    "name": "Maiden Beloved",
    "icon": "UI_RelicIcon_14004_4"
-  },
-  "scholar": {
-   "name": "Scholar",
-   "icon": "UI_RelicIcon_10012_4"
-  },
-  "travelingdoctor": {
-   "name": "Traveling Doctor",
-   "icon": "UI_RelicIcon_10013_4"
-  },
-  "gambler": {
-   "name": "Gambler",
-   "icon": "UI_RelicIcon_10008_4"
-  },
-  "defenderswill": {
-   "name": "Defender's Will",
-   "icon": "UI_RelicIcon_10003_4"
-  },
-  "resolutionofsojourner": {
-   "name": "Resolution of Sojourner",
-   "icon": "UI_RelicIcon_10001_4"
   }
  },
  "charAliases": {

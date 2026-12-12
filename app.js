@@ -706,6 +706,7 @@ export async function start(ctx){
         return Array(targetTeams).fill(null).map((_, i)=>{
           const s = arr[i];
           if (!s || !Array.isArray(s.members) || s.members.length !== 4) return null;
+          if (s.origin === 'yshelper' && !dbMeta()?.hasYSHelper) return {members: s.members, example: true};
           if (!s.example && s.build) s.incomplete ??= !hasCompleteEquipment(s.build);
           return s;
         });

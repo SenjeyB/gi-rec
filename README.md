@@ -24,7 +24,7 @@ Hosted by Github Pages
 
 ## Data updates
 
-The [YSHelper calculator](https://www.yshelper.com/#/pages/team_rank/team_rank) snapshot in `tools/yshelper_snapshot.json` is merged by composition into the main database at each rebuild. Detailed stats load on demand from `data/yshelper/details/`. Builds retain their public calculation IDs, constellations, equipment and refinements. The detail files contain levels, talents, stats and individual artifacts. The snapshot does not contain player identifiers. The import checked equipment, stat ranges and unusually high DPS for the team cost. These checks cannot verify player rotations. The same equipment, inventory and KQMS rules apply to these builds. Upgrade comparisons require a baseline from the same calculator.
+The [YSHelper calculator](https://www.yshelper.com/#/pages/team_rank/team_rank) archive is kept in `tools/yshelper_snapshot.json` and `data/yshelper/details/` for verification. The published database excludes these calculations because the ranking does not specify the target count. For a local comparison, `python tools/build_db.py --include-yshelper` includes the archived builds.
 
 The team builder also uses composition examples from the [Spiral Abyss](https://www.yshelper.com/#/pages/rank/rank) and [Stygian Onslaught](https://www.yshelper.com/#/pages/rank2/rank2) rankings. Examples carry no DPS. Ranked uses refer to the current half or battlefield while the season matches the snapshot. Difficulty VI counts are already included in V–VI. The daily KQM update leaves both YSHelper snapshots intact.
 
