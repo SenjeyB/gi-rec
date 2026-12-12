@@ -58,6 +58,11 @@ STYGIAN = os.path.join(ROOT, "stygian_snapshot.json")
 COMMUNITY = os.path.join(ROOT, "community_sims.json")
 MHYDPS = os.path.join(ROOT, "mhydps_snapshot.json")
 FREE_WEAPONS = {"exaiphanesblade"}
+SET_ALIASES = {"disenchantmentinthedeepshadow": "disenchantmentindeepshadow"}
+RU_SET_FALLBACKS = {
+    "heartofthefurnace": "Сердце горна",
+    "scarletproof": "Багряное доказательство",
+}
 IN_CI = os.environ.get("GITHUB_ACTIONS") == "true"
 
 
@@ -526,8 +531,11 @@ def load_localized() -> Dict[str, Dict[str, Dict[str, str]]]:
             en_items, item_labels = game_catalog(path)
             loc_items = item_labels[lang]
             for wid, v in en_items.items():
-                loc = loc_items.get(wid)
-                bucket[kind][slug(v["name"])] = (loc or {}).get("name") or v["name"]
+                key = slug(v["name"])
+                label = (loc_items.get(wid) or {}).get("name") or v["name"]
+                if kind == "sets" and lang == "ru" and not re.search("[А-Яа-яЁё]", label):
+                    label = RU_SET_FALLBACKS.get(key, label)
+                bucket[kind][key] = label
         out[lang] = bucket
         print(f"  {lang}: персонажей {len(bucket['chars'])}, "
               f"оружия {len(bucket['weapons'])}, сетов {len(bucket['sets'])}")
@@ -706,7 +714,7 @@ def build(sims: List[dict], char_idx: Dict[str, str], weapons: Dict[str, dict],
                 "cons": m["cons"],
                 "weapon": w,
                 "refine": m["refine"],
-                "sets": sorted(m["sets"].items()),
+                "sets": sorted((SET_ALIASES.get(k, k), n) for k, n in m["sets"].items()),
                 "main": list(m.get("main") or []),
                 "subs": dict(m.get("subs") or {}),
                 "total": dict(m.get("total") or {}),
@@ -1080,6 +1088,10 @@ def main():
                         if k in refs["weapons"] or k in refs["fiveStars"]},
             "sets": {k: plain(v) for k, v in sorted(bucket["sets"].items()) if k in refs["sets"]},
         }
+        if lang == "ru":
+            missing = [k for k in db["dict"]["sets"] if not re.search("[А-Яа-яЁё]", trimmed["sets"].get(k, ""))]
+            if missing:
+                ci_warning(f"Нет русского названия набора артефактов: {', '.join(missing)}")
         path = os.path.join(DATA, f"names.{lang}.json")
         write_json(path, trimmed, indent=1)
         print(f"  names.{lang}.json: персонажей {len(trimmed['chars'])}, "
