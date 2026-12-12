@@ -359,13 +359,15 @@ def team_html(data: Data, lang: str, t: dict, up: str, rank: int) -> str:
     src = b.get("src") or ""
     if b.get("origin") == "yshelper":
         href = "https://www.yshelper.com/#/pages/team_result/team_result?from=view&team_id=" + urllib.parse.quote(src, safe="")
+        label = data.i18n[lang]["team"]["calculation"]
     elif b.get("origin"):
         href = ("https://www.youtube.com/watch?v=" + urllib.parse.quote(src[3:], safe="") if src.startswith("yt:")
                 else "https://www.bilibili.com/video/" + urllib.parse.quote(src[3:], safe="") if src.startswith("bb:")
                 else src if re.match(r"^https?://", src) else "")
+        label = data.i18n[lang]["team"]["video"]
     else:
         href = "https://db.kqm.gg/db/" + urllib.parse.quote(src, safe="") if src else ""
-    label = "YSHelper" if b.get("origin") == "yshelper" else data.i18n[lang]["team"]["video" if b.get("origin") else "source"]
+        label = data.i18n[lang]["team"]["source"]
     source = (f'<a class="pg-source" href="{esc(href)}" target="_blank" rel="noopener noreferrer">{esc(label)}</a>'
               if href else "")
     return (f'<li><details class="pg-team-card" data-team-index="{t["teamIndex"]}" '

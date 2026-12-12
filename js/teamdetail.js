@@ -39,7 +39,7 @@ export function sourceLink(team, cls = "td-src") {
   const href = ys ? (/^\d+$/.test(team.src) ? "https://www.yshelper.com/#/pages/team_result/team_result?from=view&team_id=" + team.src : null)
     : team.origin ? videoUrl(team.src) : team.src ? SIM_URL + team.src : null;
   if (!href) return null;
-  const link = el("a", cls, ys ? (cls === "td-src" ? "YSHelper ↗" : t("team.calculation")) : t(team.origin ? "team.video" : "team.source"));
+  const link = el("a", cls, t(ys ? "team.calculation" : team.origin ? "team.video" : "team.source"));
   link.href = href;
   link.target = "_blank";
   link.rel = "noopener noreferrer";
@@ -251,7 +251,6 @@ function variantsBlock(team, onPick, options) {
       who.appendChild(cell);
     });
     row.appendChild(who);
-    if (v.origin === "yshelper") row.appendChild(el("span", "td-variant-tag is-current", "YSHelper"));
     if (v.origin === "clear") row.appendChild(el("span", "boss-run-badge", t("team.bossRun")));
     if (v.incomplete) row.appendChild(el("span", "incomplete-badge", "⚑ " + t("team.incomplete")));
     if (v.aboveStandard) row.appendChild(el("span", "td-variant-tag", t("team.aboveStd")));

@@ -98,11 +98,10 @@ function buildTeamRow(team, owned, extraCls, options = {}){
   });
   row.appendChild(members);
   if(team.example){
-    if(team.ysExample){
-      const badge = createEl('span','ys-badge', 'YSHelper');
-      if(team.uses) badge.textContent += ' ×' + fmtDps(team.uses);
-      badge.title = team.uses ? T('builder.exampleUses','Uses in this slot') : 'YSHelper';
-      row.appendChild(badge);
+    if(team.uses){
+      const count = createEl('span','small example-uses', '×' + fmtDps(team.uses));
+      count.title = T('builder.exampleUses','Uses in this slot');
+      row.appendChild(count);
     }
     return row;
   }
@@ -967,7 +966,7 @@ export async function start(ctx){
             row.appendChild(dpsCell('team-dps', team));
           }
           const choose = ()=>{
-            state.selections[idx] = team.example ? { members: team.members, example: true, ysExample: team.ysExample } : pack(team);
+            state.selections[idx] = team.example ? { members: team.members, example: true } : pack(team);
             saveSelections();
             renderSlots();
             closeTeamPicker();
@@ -1393,9 +1392,7 @@ export async function start(ctx){
 
 function dpsCell(cls, team){
   const cell = createEl('div', cls, (team.origin === 'clear' ? '~' : '') + fmtDps(team.dps));
-  if(team.origin === 'yshelper'){
-    cell.appendChild(createEl('span','ys-badge','YSHelper'));
-  } else if(team.origin){
+  if(team.origin === 'clear' || team.origin === 'dummy'){
     cell.classList.add('is-real');
   }
   if(team.origin === 'clear'){

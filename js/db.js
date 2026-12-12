@@ -55,7 +55,7 @@ export async function builderExamples(mode, slot, season) {
     if (!counts && !(abyss && past)) continue;
     const uses = current && counts ? counts[slot] : 0;
     const total = counts ? counts.reduce((a, b) => a + b, 0) : 0;
-    rows.push({members, example: true, ysExample: true, uses, total, past});
+    rows.push({members, example: true, uses, total, past});
   }
   rows.sort((a,b) => b.uses - a.uses || b.total - a.total || b.past - a.past);
   return [...rows.filter(r => r.uses), ...ordinary, ...rows.filter(r => !r.uses)];
