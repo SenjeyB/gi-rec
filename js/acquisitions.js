@@ -66,7 +66,7 @@ export function acquisitionPlan(team, inventory, names, options = {}) {
 }
 
 function comparisonKey(team) {
-  if ((team.origin && team.origin !== "dummy") || !team.build?.length || !(team.dps > 0) || !Number.isFinite(team.dps)) return null;
+  if ((team.origin && team.origin !== "dummy" && team.origin !== "yshelper") || !team.build?.length || !(team.dps > 0) || !Number.isFinite(team.dps)) return null;
   return JSON.stringify([team.origin || "sim", !!team.incomplete, team.build.map(slot => slot.char).sort()]);
 }
 

@@ -35,9 +35,11 @@ function videoUrl(src) {
 }
 
 export function sourceLink(team, cls = "td-src") {
-  const href = team.origin ? videoUrl(team.src) : team.src ? SIM_URL + team.src : null;
+  const ys = team.origin === "yshelper";
+  const href = ys ? (/^\d+$/.test(team.src) ? "https://www.yshelper.com/#/pages/team_result/team_result?from=view&team_id=" + team.src : null)
+    : team.origin ? videoUrl(team.src) : team.src ? SIM_URL + team.src : null;
   if (!href) return null;
-  const link = el("a", cls, t(team.origin ? "team.video" : "team.source"));
+  const link = el("a", cls, ys ? (cls === "td-src" ? "YSHelper ↗" : t("team.calculation")) : t(team.origin ? "team.video" : "team.source"));
   link.href = href;
   link.target = "_blank";
   link.rel = "noopener noreferrer";
@@ -94,6 +96,29 @@ function modifierBlock(title, modifiers, weapon, unverified = false) {
   return box;
 }
 
+function ysDetails(stats) {
+  const box = el("details", "td-stats ys-details");
+  box.appendChild(el("summary", "", t("team.ysDetails")));
+  const addStats = (rows) => {
+    const grid = el("div", "td-subs");
+    for (const [stat, value] of rows) {
+      const row = el("div", "td-sub");
+      row.append(el("span", "td-sub-name", statLabel(stat)), el("span", "td-sub-rolls", statValue(stat, value)));
+      grid.appendChild(row);
+    }
+    box.appendChild(grid);
+  };
+  addStats(["hp","atk","def","em","cr","cd","er"].map((key,i) => [key, stats.panel[i]]));
+  for (const piece of stats.pieces) {
+    const type = t("team.ysPieces." + piece.slot);
+    const level = piece.level == null ? "" : " +" + piece.level;
+    box.appendChild(el("div", "ys-piece", type + level));
+    box.appendChild(el("span", "td-main", statLabel(piece.stat) + " " + statValue(piece.stat, piece.value)));
+    addStats(piece.subs);
+  }
+  return box;
+}
+
 function memberBlock(slot, stats, real) {
   const card = el("div", "td-member");
 
@@ -104,6 +129,10 @@ function memberBlock(slot, stats, real) {
   head.appendChild(portrait);
   head.appendChild(el("div", "td-member-name", charLabel(slot.char)));
   card.appendChild(head);
+  if (stats?.profile) {
+    const [level, , ...talents] = stats.profile;
+    card.appendChild(el("div", "td-row-sub", t("team.ysProfile", {level, talents: talents.join(" / ")})));
+  }
 
   if (slot.weapon) {
     const row = el("div", "td-row");
@@ -112,7 +141,10 @@ function memberBlock(slot, stats, real) {
     row.appendChild(w);
     const txt = el("div", "td-row-text");
     txt.appendChild(el("div", "td-row-title", weaponLabel(slot.weapon)));
-    if (slot.refine != null) txt.appendChild(el("div", "td-row-sub", `R${slot.refine}`));
+    if (slot.refine != null) {
+      const level = stats?.profile ? t("team.ysWeapon", {level: stats.profile[1]}) + " · " : "";
+      txt.appendChild(el("div", "td-row-sub", level + `R${slot.refine}`));
+    }
     row.appendChild(txt);
     card.appendChild(row);
   }
@@ -164,12 +196,15 @@ function memberBlock(slot, stats, real) {
     const box = el("div", "td-stats");
     box.appendChild(el("div", "td-stats-title", t("team.mainStats")));
     const line = el("div", "td-mains");
-    for (const st of stats.main) line.appendChild(el("span", "td-main", statLabel(st)));
+    stats.main.forEach((st, i) => {
+      const value = stats.mainValues?.[i];
+      line.appendChild(el("span", "td-main", statLabel(st) + (value == null ? "" : " " + statValue(st, value))));
+    });
     box.appendChild(line);
     card.appendChild(box);
   }
 
-  const subs = ((stats && stats.subs) || []).filter((s) => s.rolls > 0);
+  const subs = ((stats && stats.subs) || []).filter((s) => s.rolls > 0 || s.value > 0);
   if (subs.length) {
     const box = el("div", "td-stats");
     box.appendChild(el("div", "td-stats-title", t("team.substats")));
@@ -178,7 +213,7 @@ function memberBlock(slot, stats, real) {
       const row = el("div", "td-sub" + (s.rolls > 2 ? " is-rolled" : ""));
       row.appendChild(el("span", "td-sub-name", statLabel(s.stat)));
       const val = el("span", "td-sub-rolls", s.value == null ? subValue(s.stat, s.rolls) : statValue(s.stat, s.value));
-      val.appendChild(el("span", "td-sub-count", ` (${fmtRolls(s.count ?? s.rolls)})`));
+      if (s.count != null || s.rolls > 0) val.appendChild(el("span", "td-sub-count", ` (${fmtRolls(s.count ?? s.rolls)})`));
       row.appendChild(val);
       grid.appendChild(row);
     }
@@ -186,6 +221,7 @@ function memberBlock(slot, stats, real) {
     card.appendChild(box);
   }
 
+  if (stats?.panel) card.appendChild(ysDetails(stats));
   return card;
 }
 
@@ -196,7 +232,7 @@ function variantsBlock(team, onPick, options) {
   if (builds.length < 2) return null;
   const box = el("div", "td-variants");
   box.appendChild(el("div", "td-stats-title", t("team.variants", { n: builds.length })));
-  for (const v of builds) {
+  function variantRow(v) {
     const current = v.buildIndex === team.buildIndex;
     const row = el("button", `td-variant${current ? " is-current" : ""}`);
     row.type = "button";
@@ -215,14 +251,42 @@ function variantsBlock(team, onPick, options) {
       who.appendChild(cell);
     });
     row.appendChild(who);
+    if (v.origin === "yshelper") row.appendChild(el("span", "td-variant-tag is-current", "YSHelper"));
     if (v.origin === "clear") row.appendChild(el("span", "boss-run-badge", t("team.bossRun")));
     if (v.incomplete) row.appendChild(el("span", "incomplete-badge", "⚑ " + t("team.incomplete")));
     if (v.aboveStandard) row.appendChild(el("span", "td-variant-tag", t("team.aboveStd")));
     if (current) row.appendChild(el("span", "td-variant-tag is-current", t("team.shown")));
     row.appendChild(el("span", "td-variant-dps", (v.origin === "clear" ? "~" : "") + fmtDps(v.dps)));
     if (!current) row.addEventListener("click", (e) => { e.stopPropagation(); onPick(v); });
-    box.appendChild(row);
+    return row;
   }
+  const step = 15;
+  const start = Math.max(0, builds.findIndex(b => b.buildIndex === team.buildIndex));
+  let first = Math.floor(start / step) * step;
+  let last = Math.min(first + step, builds.length);
+  const prev = el("button", "macro-btn");
+  const next = el("button", "macro-btn");
+  prev.type = next.type = "button";
+  function updateButtons() {
+    prev.hidden = first === 0;
+    next.hidden = last === builds.length;
+    prev.textContent = "↑ " + t("views.showMore", {n: first});
+    next.textContent = t("views.showMore", {n: builds.length - last}) + " ↓";
+  }
+  prev.onclick = () => {
+    const from = Math.max(first - step, 0);
+    prev.after(...builds.slice(from, first).map(variantRow));
+    first = from;
+    updateButtons();
+  };
+  next.onclick = () => {
+    const end = Math.min(last + step, builds.length);
+    next.before(...builds.slice(last, end).map(variantRow));
+    last = end;
+    updateButtons();
+  };
+  box.append(prev, ...builds.slice(first, last).map(variantRow), next);
+  updateButtons();
   return box;
 }
 

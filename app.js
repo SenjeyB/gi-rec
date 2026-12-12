@@ -1,7 +1,7 @@
 import { t, lang } from './js/i18n.js';
 import { charLabel, weaponLabel, setLabel, statLabel } from './js/labels.js';
 import { toggleDetail, sourceLink } from './js/teamdetail.js';
-import { copiesNeeded, subtractCopies, haveCopies, hasCompleteEquipment, charactersInDb, loadTeamExamples, meta as dbMeta } from './js/db.js';
+import { copiesNeeded, subtractCopies, haveCopies, hasCompleteEquipment, charactersInDb, builderExamples, meta as dbMeta } from './js/db.js';
 import * as draft from './js/draft.js';
 import { groupKeys } from './js/store.js';
 import { openCharacterWindow } from './js/charwindow.js';
@@ -97,7 +97,15 @@ function buildTeamRow(team, owned, extraCls, options = {}){
     appendMemberCell(members, m, shown, mi, (owned && !owned.has(m)) ? 'missing' : 'owned');
   });
   row.appendChild(members);
-  if(team.example) return row;
+  if(team.example){
+    if(team.ysExample){
+      const badge = createEl('span','ys-badge', 'YSHelper');
+      if(team.uses) badge.textContent += ' ×' + fmtDps(team.uses);
+      badge.title = team.uses ? T('builder.exampleUses','Uses in this slot') : 'YSHelper';
+      row.appendChild(badge);
+    }
+    return row;
+  }
   row.appendChild(dpsCell('team-dps', team));
   const source = sourceLink(team, 'team-source');
   if(source) row.appendChild(source);
@@ -959,7 +967,7 @@ export async function start(ctx){
             row.appendChild(dpsCell('team-dps', team));
           }
           const choose = ()=>{
-            state.selections[idx] = team.example ? { members: team.members, example: true } : pack(team);
+            state.selections[idx] = team.example ? { members: team.members, example: true, ysExample: team.ysExample } : pack(team);
             saveSelections();
             renderSlots();
             closeTeamPicker();
@@ -979,9 +987,8 @@ export async function start(ctx){
       refreshPicker();
       modal.hidden = false;
       modal.querySelector('.close-btn')?.focus();
-      loadTeamExamples().then((rows)=>{
-        examples = rows.filter(members => members.every(m => availOwned.has(m)))
-          .map(members => ({ members, example: true }));
+      builderExamples(contentKey, idx, info?.start).then((rows)=>{
+        examples = rows.filter(team => team.members.every(m => availOwned.has(m)));
       }).catch(()=>{ examplesFailed = true; }).finally(()=>{
         if(showExamples && !modal.hidden && pickerRefresh === refreshRoster) refreshPicker();
       });
@@ -1386,7 +1393,9 @@ export async function start(ctx){
 
 function dpsCell(cls, team){
   const cell = createEl('div', cls, (team.origin === 'clear' ? '~' : '') + fmtDps(team.dps));
-  if(team.origin){
+  if(team.origin === 'yshelper'){
+    cell.appendChild(createEl('span','ys-badge','YSHelper'));
+  } else if(team.origin){
     cell.classList.add('is-real');
   }
   if(team.origin === 'clear'){

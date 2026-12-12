@@ -82,6 +82,8 @@ const showBossRuns = () => settings.showBossRuns && bossRunsAllowed();
 
 function buildFilters() {
   return {
+    kqmArt: settings.kqmArt,
+    kqmFull: settings.kqmFull,
     completeBuilds: settings.completeBuilds,
     completeStats: settings.completeStats,
     showBossRuns: showBossRuns(),
@@ -91,8 +93,6 @@ function buildFilters() {
 function currentTeams() {
   const pool = db.query({
     allBuilds: true, consMode: "any", fiveStar: "any",
-    kqmFull: settings.kqmFull,
-    kqmArt: settings.kqmArt,
     ...buildFilters(),
   });
   return affordableTeams(pool, {
@@ -111,8 +111,6 @@ function strictTeams(weapons) {
     weapons: weapons || store.weaponCopies(),
     consMode: "mine",
     fiveStar: "mine",
-    kqmFull: settings.kqmFull,
-    kqmArt: settings.kqmArt,
     ...buildFilters(),
   });
 }
@@ -122,8 +120,6 @@ function baseTeams() {
     weapons: settings.fiveStar === "mine" ? store.weaponCopies() : {},
     consMode: settings.consMode === "any" ? "any" : "standard",
     fiveStar: settings.fiveStar,
-    kqmFull: settings.kqmFull,
-    kqmArt: settings.kqmArt,
     ...buildFilters(),
   });
 }

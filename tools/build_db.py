@@ -57,6 +57,7 @@ DATA = os.path.join(SITE, "data")
 STYGIAN = os.path.join(ROOT, "stygian_snapshot.json")
 COMMUNITY = os.path.join(ROOT, "community_sims.json")
 MHYDPS = os.path.join(ROOT, "mhydps_snapshot.json")
+YSHELPER = os.path.join(ROOT, "yshelper_snapshot.json")
 FREE_WEAPONS = {"exaiphanesblade"}
 SET_ALIASES = {"disenchantmentinthedeepshadow": "disenchantmentindeepshadow"}
 RU_SET_FALLBACKS = {
@@ -919,6 +920,60 @@ def build(sims: List[dict], char_idx: Dict[str, str], weapons: Dict[str, dict],
     return db, stats_by_team, full, unknown_chars, unknown_weapons
 
 
+def merge_yshelper(db, stats_by_team):
+    with open(YSHELPER, encoding="utf-8") as f:
+        extra = json.load(f)
+    if "yshelper" in db or db["dict"]["subOrder"] != extra["dict"]["subOrder"]:
+        raise ValueError("Unexpected database state for YSHelper import")
+    db["yshelper"] = {"generated": extra["generated"], "shardSize": extra["shardSize"],
+                      "stats": extra["dict"]["stats"]}
+    db["source"]["yshelper"] = extra["source"]
+    maps = {}
+    for field in ("chars", "weapons", "sets"):
+        dest = db["dict"][field]
+        ids = {key: i for i, key in enumerate(dest)}
+        maps[field] = []
+        for i, key in enumerate(extra["dict"][field]):
+            if key not in ids:
+                ids[key] = len(dest)
+                dest.append(key)
+                if field == "weapons":
+                    db["weaponMeta"].append(extra["weaponMeta"][i])
+            maps[field].append(ids[key])
+
+    teams = db["teams"]
+    by_comp = {tuple(sorted(t["chars"])): i for i, t in enumerate(teams)}
+    for src in extra["teams"]:
+        chars = [maps["chars"][i] for i in src["chars"]]
+        comp = tuple(sorted(chars))
+        if len(set(chars)) != 4:
+            raise ValueError("Invalid YSHelper composition")
+        if comp not in by_comp:
+            by_comp[comp] = len(teams)
+            teams.append({"chars": chars, "builds": []})
+            stats_by_team.append([])
+        ti = by_comp[comp]
+        team, details = teams[ti], stats_by_team[ti]
+        order = [chars.index(i) for i in team["chars"]]
+        if order != [0, 1, 2, 3]:
+            team["ysOrder"] = order
+        for bi, build in enumerate(src["builds"]):
+            members = []
+            for i in order:
+                m = build["members"][i]
+                members.append({**m, "weapon": maps["weapons"][m["weapon"]],
+                                "sets": [[maps["sets"][s], n] for s, n in m["sets"]]})
+            team["builds"].append({**build, "members": members, "ys": src["offset"] + bi})
+            details.append(None)
+        pairs = sorted(zip(team["builds"], details, strict=True), key=lambda x: -x[0]["dps"])
+        team["builds"], stats_by_team[ti] = map(list, zip(*pairs))
+    count = sum(len(t["builds"]) for t in extra["teams"])
+    db["stats"]["sims"] += count
+    db["stats"]["teams"] = len(teams)
+    db["stats"]["builds"] += count
+    return count
+
+
 def legacy_teams(db: dict, cap: Dict[str, int]) -> List[dict]:
     """teams.json в старом формате: базовый вид (потолок созвездий + без 5* оружия),
     один отряд = одна запись, DPS — лучшая подходящая сборка."""
@@ -1034,6 +1089,7 @@ def main():
         print("Кэш сохранён в", args.save_cache)
 
     db, stats_by_team, full, unknown_chars, unknown_weapons = build(sims + community + real + mhydps, char_idx, weapons, names)
+    print("YSHelper:", merge_yshelper(db, stats_by_team))
     print(f"Отрядов: {db['stats']['teams']}, сборок: {db['stats']['builds']} (из {len(full)} полных симов)")
 
     os.makedirs(DATA, exist_ok=True)

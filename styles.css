@@ -818,6 +818,11 @@ body.sheet-open{overflow:hidden}
 .team-row .member-name{overflow:hidden;text-overflow:ellipsis;min-width:0}
 .team-row>.team-source{order:2}
 .team-row>.team-dps{order:3;width:auto;flex:none;min-width:80px;text-align:right;margin-left:auto;font-size:16px}
+.ys-badge{display:block;width:max-content;margin:3px 0 0 auto;padding:2px 6px;border:1px solid #34706e;border-radius:6px;color:#99e7db;background:#113332;font-size:10px;font-weight:600;line-height:1.25;white-space:nowrap}
+.team-row>.ys-badge{order:2;align-self:center;margin-top:0}
+.ys-details summary{cursor:pointer;color:#9acbff;font-size:12px}
+.ys-details .td-subs{margin-top:7px;grid-template-columns:1fr}
+.ys-piece{margin:9px 0 5px;padding-top:6px;border-top:1px solid var(--line);font-size:12px;font-weight:600}
 .row-expand-indicator{order:4;align-self:center;font-size:20px;color:var(--muted);transition:transform .15s;flex:none}
 .team-row.expandable{display:grid;grid-template-columns:minmax(0,1fr) 6.25rem 6.25rem 1rem}
 .team-row.expandable>.members{grid-column:1;grid-row:1}

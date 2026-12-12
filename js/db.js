@@ -38,6 +38,29 @@ export function loadTeamExamples() {
   return examplesRequest;
 }
 
+let extraExamples;
+export async function builderExamples(mode, slot, season) {
+  extraExamples ??= loadJSON("data/yshelper/examples.json").catch(() => {
+    extraExamples = null;
+    return null;
+  });
+  const [base, extra] = await Promise.all([loadTeamExamples(), extraExamples]);
+  const ordinary = base.map(members => ({members, example: true}));
+  if (!extra) return ordinary;
+  const abyss = mode === "abyss";
+  const current = season && season === extra.start[mode];
+  const rows = [];
+  for (const [members, halves, bosses, past] of extra.teams) {
+    const counts = abyss ? halves : bosses;
+    if (!counts && !(abyss && past)) continue;
+    const uses = current && counts ? counts[slot] : 0;
+    const total = counts ? counts.reduce((a, b) => a + b, 0) : 0;
+    rows.push({members, example: true, ysExample: true, uses, total, past});
+  }
+  rows.sort((a,b) => b.uses - a.uses || b.total - a.total || b.past - a.past);
+  return [...rows.filter(r => r.uses), ...ordinary, ...rows.filter(r => !r.uses)];
+}
+
 export function charactersInDb() {
   const out = new Set();
   if (!db) return out;
@@ -56,7 +79,9 @@ export function hasCompleteEquipment(members) {
 }
 
 export function matchesBuildFilters(build, opts) {
-  return (!opts.completeBuilds || !build.incomplete)
+  return (!opts.kqmArt || !!build.kqmArt)
+    && (!opts.kqmFull || (build.kqmCons && build.kqmArt))
+    && (!opts.completeBuilds || !build.incomplete)
     && (!opts.completeStats || !!build.hasArtifactStats)
     && (opts.showBossRuns !== false || build.origin !== "clear");
 }
@@ -87,8 +112,6 @@ export function query(opts = {}) {
   const allowFive = fiveMode !== "none";
   const onlyMine = fiveMode === "mine";
   const refineCap = fiveMode === "r1" ? 1 : 5;
-  const needFull = !!opts.kqmFull;
-  const needArt = !!opts.kqmArt;
   const strict = !!opts.strictCons;
   const consMode = opts.consMode || "mine";
   const source = opts.source || "all";
@@ -113,10 +136,9 @@ export function query(opts = {}) {
     for (let bi = 0; bi < team.builds.length; bi++) {
       const build = team.builds[bi];
       if (!matchesBuildFilters(build, opts)) continue;
-      if (source === "kqm" && build.origin) continue;
-      if (source === "real" && !build.origin) continue;
-      if (needFull && !(build.kqmCons && build.kqmArt)) continue;
-      if (needArt && !build.kqmArt) continue;
+      const real = build.origin === "clear" || build.origin === "dummy";
+      if (source === "kqm" && real) continue;
+      if (source === "real" && !real) continue;
       let ok = true;
       const needed = onlyMine ? {} : null;
       for (let i = 0; i < build.members.length; i++) {
@@ -203,38 +225,52 @@ export function subtractCopies(owned, needed) {
 const shardCache = new Map();
 const shardPending = new Map();
 
-async function loadShard(n) {
-  if (shardCache.has(n)) return shardCache.get(n);
-  if (shardPending.has(n)) return shardPending.get(n);
-  const v = encodeURIComponent(db.generated || "");
-  const task = fetch(siteURL(`data/details/${n}.json?v=${v}`), { cache: "force-cache" })
+async function loadShard(n, isYS) {
+  const v = encodeURIComponent((isYS ? db.yshelper : db).generated || "");
+  const path = siteURL(`data/${isYS ? "yshelper/" : ""}details/${n}.json?v=${v}`);
+  if (shardCache.has(path)) return shardCache.get(path);
+  if (shardPending.has(path)) return shardPending.get(path);
+  const task = fetch(path, { cache: "force-cache" })
     .then((r) => (r.ok ? r.json() : {}))
     .catch(() => ({}))
-    .then((data) => { shardCache.set(n, data); shardPending.delete(n); return data; });
-  shardPending.set(n, task);
+    .then((data) => { shardCache.set(path, data); shardPending.delete(path); return data; });
+  shardPending.set(path, task);
   return task;
 }
 
 export async function loadDetails(teamIndex, buildIndex) {
   if (!db || teamIndex == null || buildIndex == null || buildIndex < 0) return null;
-  const size = db.shardSize || 250;
-  const shard = await loadShard(Math.floor(teamIndex / size));
-  const builds = shard[String(teamIndex)];
-  const entry = builds && builds[buildIndex];
+  const team = db.teams[teamIndex];
+  const build = team?.builds[buildIndex];
+  if (!build) return null;
+  const isYS = build.ys != null;
+  const size = isYS ? db.yshelper.shardSize : db.shardSize || 250;
+  const index = isYS ? build.ys : teamIndex;
+  const shard = await loadShard(Math.floor(index / size), isYS);
+  const entry = isYS ? shard[index % size] : shard[teamIndex]?.[buildIndex];
   if (!entry) return null;
   const order = db.dict.subOrder || [];
-  return entry.members.map((m) => ({
-    main: (m.main || []).map((si) => db.dict.stats[si]),
+  const keys = isYS ? db.yshelper.stats : db.dict.stats;
+  const members = isYS && team.ysOrder ? team.ysOrder.map(i => entry.members[i]) : entry.members;
+  return members.map((m) => ({
+    profile: m.profile,
+    mainValues: m.mainValues,
+    panel: m.panel,
+    pieces: m.pieces?.map(([slot, level, stat, value, ...subs]) => ({
+      slot, level, stat, value,
+      subs: Array.from({length: subs.length / 2}, (_, i) => [order[subs[i*2]], subs[i*2+1]]),
+    })),
+    main: (m.main || []).map((si) => keys[si]),
     subs: order.map((stat, k) => ({ stat, rolls: (m.subs || [])[k] || 0,
-      count: (m.counts || []).find(([si]) => db.dict.stats[si] === stat)?.[1],
-      value: (m.values || []).find(([si]) => db.dict.stats[si] === stat)?.[1] })),
-    total: m.tot ? m.tot.map(([si, value]) => ({ stat: db.dict.stats[si], value })) : null,
-    modifiers: (m.mods || []).map(([si, value]) => ({ stat: db.dict.stats[si], value })),
+      count: (m.counts || []).find(([si]) => keys[si] === stat)?.[1],
+      value: (m.values || []).find(([si]) => keys[si] === stat)?.[1] })),
+    total: m.tot ? m.tot.map(([si, value]) => ({ stat: keys[si], value })) : null,
+    modifiers: (m.mods || []).map(([si, value]) => ({ stat: keys[si], value })),
     modifierSources: (m.modSources || []).map((source) => ({
       weapon: source.weapon,
-      stats: source.stats.map(([si, value]) => ({ stat: db.dict.stats[si], value })),
+      stats: source.stats.map(([si, value]) => ({ stat: keys[si], value })),
     })),
-    unverifiedModifiers: (m.unverified || []).map(([si, value]) => ({ stat: db.dict.stats[si], value })),
+    unverifiedModifiers: (m.unverified || []).map(([si, value]) => ({ stat: keys[si], value })),
   }));
 }
 
