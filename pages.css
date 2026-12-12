@@ -66,10 +66,10 @@ h3{font-size:16px;margin:18px 0 8px;color:#cbd5e1}
 .pg-char.is-small .pg-char-pic>img:first-child{width:48px;height:48px}
 .pg-char.r5 .pg-char-pic{background:linear-gradient(160deg,#8a5a2b,#c8873f)}
 .pg-char.r4 .pg-char-pic{background:linear-gradient(160deg,#4b3a78,#8a63c4)}
-.pg-char-el,.pg-char-wt{position:absolute;width:20px;height:20px;padding:2px;border-radius:50%;background:#0b1220;border:1px solid var(--line)}
-.pg-char-el{top:-6px;left:-6px}
-.pg-char-wt{top:-6px;right:-6px}
-.pg-char.is-small .pg-char-el,.pg-char.is-small .pg-char-wt{width:18px;height:18px}
+.pg-char-el,.pg-char-wt{position:absolute;top:-8px;width:30px;height:30px;padding:3px;border-radius:50%;background:#0b1220;border:1px solid var(--line)}
+.pg-char-el{left:var(--badge-inset,-12px)}
+.pg-char-wt{right:var(--badge-inset,-12px)}
+.pg-char.is-small .pg-char-el,.pg-char.is-small .pg-char-wt{--badge-inset:-6px;top:-6px;width:18px;height:18px;padding:2px}
 .pg-char-name{font-weight:600;overflow-wrap:anywhere}
 .pg-stars{font-size:10px;letter-spacing:1px}
 .pg-char.r5 .pg-stars{color:#f5b84b}
