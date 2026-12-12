@@ -1,6 +1,10 @@
 ## Upcoming features:
 - Saving your own teams
 
+## 3.0.3 (2026/12/12)
+- Localization fixes
+- UI improvements
+
 ## 3.0.2 (2026/12/06)
 - Added 190 mhydps runs and 271 lineup examples for the team builder.
 - Complete equipment and KQMS artifacts are on by default. Boss runs are off.
