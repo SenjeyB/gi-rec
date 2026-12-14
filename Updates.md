@@ -1,6 +1,10 @@
 ## Upcoming features:
 - Saving your own teams
 
+## 3.2.0 (2026/12/14)
+- In the Tier List, the main filters and the "Willing to obtain" limit now apply only to "Recommendations". "Owned only" ranks characters using only teams you can build.
+- Added the "With free 5★ C1s" constellation filter to "Best Teams".
+
 ## 3.1.0 (2026/12/12)
 - Changes to how filters work
 - Localization fixes
