@@ -34,6 +34,17 @@ class TravelerKQMSTest(unittest.TestCase):
     def test_traveler_exception_does_not_depend_on_rarity_category(self):
         self.assertTrue(self.result(self.simulation(cons=4), traveler_stars=4)["kqmCons"])
 
+    def test_free_blade_on_odette_without_catalog_flag(self):
+        sims = [self.simulation("odette", cons=cons, refine=5) for cons in (0, 1)]
+        names = {key: {"stars": 4 if key == "odette" else 2} for key in sims[0]["chars"]}
+        weapons = {"exaiphanesblade": {"rarity": 5}, "favonius": {"rarity": 4}}
+        db, *_ = build(sims, {key: key for key in names}, weapons, names)
+        builds = db["teams"][0]["builds"]
+        self.assertEqual({b["members"][0]["cons"]: b["kqmCons"] for b in builds},
+                         {0: True, 1: False})
+        blade = db["dict"]["weapons"].index("exaiphanesblade")
+        self.assertTrue(db["weaponMeta"][blade]["free"])
+
     def test_non_free_five_star_weapon_still_fails(self):
         sim = self.simulation()
         sim["team"][0]["weapon"] = "paidlegendary"

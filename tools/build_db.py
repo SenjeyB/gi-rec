@@ -735,6 +735,9 @@ def build(sims: List[dict], char_idx: Dict[str, str], weapons: Dict[str, dict],
     def is_five(weapon_key: str) -> bool:
         return (weapons.get(weapon_key) or {}).get("rarity") == 5
 
+    def is_free(weapon_key: str) -> bool:
+        return weapon_key in FREE_WEAPONS or bool((weapons.get(weapon_key) or {}).get("free"))
+
     full = [s for s in sims if len(s["chars"]) == 4 and len(s["team"]) == 4
             and single_target(s, allow_unknown=True)]
 
@@ -817,7 +820,7 @@ def build(sims: List[dict], char_idx: Dict[str, str], weapons: Dict[str, dict],
     def kqm_weapon_ok(weapon_key: str) -> bool:
         """Оружие до 4* и бесплатный Клинок озарения."""
         rarity = (weapons.get(weapon_key) or {}).get("rarity")
-        return not rarity or rarity <= 4 or bool((weapons.get(weapon_key) or {}).get("free"))
+        return not rarity or rarity <= 4 or is_free(weapon_key)
 
     def pack_members(members: List[dict]) -> List[dict]:
         return [{"cons": m["cons"], "weapon": w_i(m["weapon"]) if m["weapon"] else None,
@@ -932,7 +935,7 @@ def build(sims: List[dict], char_idx: Dict[str, str], weapons: Dict[str, dict],
     for wkey in w_i.items:
         info = weapons.get(wkey) or {}
         wmeta.append({"rarity": info.get("rarity"), "type": info.get("type"),
-                      **({"free": True} if info.get("free") else {})})
+                      **({"free": True} if is_free(wkey) else {})})
 
     db = {
         "version": 2,
