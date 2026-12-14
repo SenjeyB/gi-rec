@@ -209,7 +209,7 @@
     "refine": "R{n}",
     "source": "View Sim",
     "loadError": "Could not load team details. Close and reopen the team to retry.",
-    "zibaiDpsWarning": "This simulator may overestimate team DPS with Zibai by 5–6%.",
+    "dpsWarning": "DPS may be overestimated for this team",
     "sims": "{n} sims averaged",
     "builds": "{n} builds",
     "showBuilds": "Show builds",

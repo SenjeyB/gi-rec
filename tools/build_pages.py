@@ -351,8 +351,8 @@ def member_html(data: Data, lang: str, key: str, m: dict, up: str, link: bool = 
 def team_html(data: Data, lang: str, t: dict, up: str, rank: int) -> str:
     b = t["build"]
     caution = ""
-    if b.get("zibaiDpsWarning"):
-        hint = esc(data.i18n[lang]["team"]["zibaiDpsWarning"])
+    if b.get("dpsWarning"):
+        hint = esc(data.i18n[lang]["team"]["dpsWarning"])
         caution = f'<sup class="dps-caution" title="{hint}" aria-label="{hint}">*</sup>'
     members = "".join(member_html(data, lang, k, m, up) for k, m in zip(t["chars"], b["members"]))
     kqms = f'<span class="pg-badge">{UI[lang]["kqms"]}</span>' if b.get("kqmCons") and b.get("kqmArt") else ""

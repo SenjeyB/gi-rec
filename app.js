@@ -338,7 +338,7 @@ export async function start(ctx){
     members: t.chars ? t.chars.slice() : [],
     dps: t.dps != null ? t.dps : 0,
     build: t.build || null, src: t.src || null, origin: t.origin || null, sims: t.sims || 0,
-    zibaiDpsWarning: !!t.zibaiDpsWarning,
+    dpsWarning: !!t.dpsWarning,
     kqmCons: !!t.kqmCons, kqmArt: !!t.kqmArt,
     incomplete: !!t.incomplete,
     acquisition: t.acquisition,
@@ -358,7 +358,7 @@ export async function start(ctx){
       build: t.build || null,
       src: t.src || null,
       origin: t.origin || null,
-      zibaiDpsWarning: !!t.zibaiDpsWarning,
+      dpsWarning: !!t.dpsWarning,
       incomplete: !!t.incomplete,
       acquisition: t.acquisition,
       comparison: t.comparison,
@@ -709,6 +709,10 @@ export async function start(ctx){
           const s = arr[i];
           if (!s || !Array.isArray(s.members) || s.members.length !== 4) return null;
           if (s.origin === 'yshelper' && !dbMeta()?.hasYSHelper) return {members: s.members, example: true};
+          if (s.zibaiDpsWarning) {
+            s.dpsWarning = true;
+            delete s.zibaiDpsWarning;
+          }
           if (!s.example && s.build) s.incomplete ??= !hasCompleteEquipment(s.build);
           return s;
         });
@@ -727,7 +731,7 @@ export async function start(ctx){
       members: team.members.slice(), dps: team.dps || 0, build: team.build || null,
       src: team.src || null, origin: team.origin || null, sims: team.sims || 0, kqmCons: !!team.kqmCons, kqmArt: !!team.kqmArt,
       incomplete: !!team.incomplete,
-      zibaiDpsWarning: !!team.zibaiDpsWarning,
+      dpsWarning: !!team.dpsWarning,
       teamIndex: team.teamIndex, buildIndex: team.buildIndex, gen,
     });
     const sameMembers = (a, b)=> a.length === b.length && a.every(m => b.includes(m));

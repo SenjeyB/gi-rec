@@ -261,10 +261,10 @@ test("build differences match character keys, preserve refinement decreases, and
 
 test("Zibai upgrades compare simulations with the same DPS caveat", () => {
   const base = { build: [slot("zibai")], dps: 189080 };
-  const target = { build: [slot("zibai", 1)], dps: 221000, zibaiDpsWarning: true,
+  const target = { build: [slot("zibai", 1)], dps: 221000, dpsWarning: true,
     acquisition: { constellations: [{ char: "zibai", from: 0, to: 1 }] } };
-  const comparable = { ...base, dps: 200414, zibaiDpsWarning: true };
+  const comparable = { ...base, dps: 200414, dpsWarning: true };
   assert.equal(comparisonBaseline(target, [base], { otherWeapons: true }), null);
   assert.equal(comparisonBaseline(target, [base, comparable]), comparable);
-  assert.equal(comparisonBaseline({ ...target, zibaiDpsWarning: false }, [base]), base);
+  assert.equal(comparisonBaseline({ ...target, dpsWarning: false }, [base]), base);
 });

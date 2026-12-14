@@ -17,18 +17,20 @@ class CommunityImportTest(unittest.TestCase):
         self.assertIsNone(share_url("https://sim.kqm.gg/db/abc"))
         self.assertIsNone(share_url("https://soldanto.com/db/no/key"))
 
-    def test_only_wfpsim_zibai_builds_are_flagged_and_averaged_together(self):
+    def test_automatic_and_explicit_warnings_preserve_separate_averages(self):
         def simulation(name, engine, dps):
             chars = [name, "columbina", "linnea", "illuga"]
             return {"id": None, "engine": engine, "targets": 1, "chars": chars, "dps": dps,
                     "team": [{"name": c, "cons": 0, "weapon": "", "refine": 1, "sets": {}} for c in chars]}
         rows = [simulation("zibai","wfpsim",200000), simulation("zibai","wfpsim",198000),
                 simulation("zibai","kqmsim",189080), simulation("zibai","soldanto",185000),
-                simulation("navia","wfpsim",170000)]
+                simulation("navia","wfpsim",170000),
+                {**simulation("navia","wfpsim",175000), "dpsWarning": True}]
         db, *_ = build(rows, {c: c for s in rows for c in s["chars"]}, {})
         builds = [b for team in db["teams"] for b in team["builds"]]
-        self.assertEqual([(b["dps"], b["sims"], b.get("zibaiDpsWarning", False)) for b in builds],
-                         [(199000, 2, True), (189080, 1, False), (185000, 1, False), (170000, 1, False)])
+        self.assertEqual([(b["dps"], b["sims"], b.get("dpsWarning", False)) for b in builds],
+                         [(199000, 2, True), (189080, 1, False), (185000, 1, False),
+                          (175000, 1, True), (170000, 1, False)])
 
     def test_odette_weapon_compensation_is_not_an_artifact_roll(self):
         names = {name: {} for name in ("odette", "mitya", "bennett", "xingqiu")}

@@ -228,8 +228,8 @@ function memberBlock(slot, stats, real) {
 const fmtDps = (n) => Math.round(n || 0).toLocaleString("en-US").replace(/,/g, " ");
 
 export function markDpsWarning(node, team) {
-  if (team.zibaiDpsWarning) {
-    const hint = t("team.zibaiDpsWarning");
+  if (team.dpsWarning) {
+    const hint = t("team.dpsWarning");
     const mark = el("sup", "dps-caution", "*");
     mark.title = hint;
     mark.setAttribute("aria-label", hint);
@@ -338,8 +338,8 @@ async function fillPanel(panel, team, options = {}, focusVariant = false) {
 
   const details = el("div", "td-current-detail");
   details.appendChild(head);
-  if (team.zibaiDpsWarning) {
-    details.appendChild(el("div", "td-dps-caution", "* " + t("team.zibaiDpsWarning")));
+  if (team.dpsWarning) {
+    details.appendChild(el("div", "td-dps-caution", "* " + t("team.dpsWarning")));
   }
   const grid = el("div", "td-members");
   details.appendChild(grid);

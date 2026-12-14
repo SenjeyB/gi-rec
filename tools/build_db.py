@@ -788,13 +788,14 @@ def build(sims: List[dict], char_idx: Dict[str, str], weapons: Dict[str, dict],
                                    tuple(sorted(m["total"].items())), tuple(sorted(m["mods"].items())),
                                    tuple(sorted(m["subValues"].items())),
                                    tuple(sorted(m["weaponProxy"].items()))) for m in members)
-        agg = slot["builds"].setdefault(sig, {"members": members, "dps": [], "ids": [], "keys": [], "origin": origin, "runs": []})
+        warning = bool(s.get("dpsWarning")) or (not origin and s.get("engine") == "wfpsim" and "zibai" in comp)
+        agg = slot["builds"].setdefault((sig, warning), {"members": members, "dps": [], "ids": [], "keys": [], "origin": origin, "runs": []})
         if s.get("source"):
             agg["source"] = s["source"]
         if s.get("reconstructed"):
             agg["reconstructed"] = True
-        if not origin and s.get("engine") == "wfpsim" and "zibai" in comp:
-            agg["zibaiDpsWarning"] = True
+        if warning:
+            agg["dpsWarning"] = True
         agg["dps"].append(s["dps"])
         agg["ids"].append(s["id"])
         if s.get("key"):
@@ -864,6 +865,8 @@ def build(sims: List[dict], char_idx: Dict[str, str], weapons: Dict[str, dict],
                           "src": short_link(best[1]), "origin": origin, "members": best[2]}
                 if agg.get("source"):
                     record["source"] = agg["source"]
+                if agg.get("dpsWarning"):
+                    record["dpsWarning"] = True
                 real.append(record)
                 continue
             out_builds.append({
@@ -881,8 +884,8 @@ def build(sims: List[dict], char_idx: Dict[str, str], weapons: Dict[str, dict],
                 out_builds[-1]["key"] = agg["keys"][0]
             if agg.get("reconstructed"):
                 out_builds[-1]["reconstructed"] = True
-            if agg.get("zibaiDpsWarning"):
-                out_builds[-1]["zibaiDpsWarning"] = True
+            if agg.get("dpsWarning"):
+                out_builds[-1]["dpsWarning"] = True
             out_stats.append(pack_stats(agg["members"]))
             n_builds += 1
         # Сборку, у которой в том же источнике есть не менее сильная с не большими
