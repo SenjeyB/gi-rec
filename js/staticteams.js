@@ -23,7 +23,7 @@ function loadRuntime() {
 }
 
 for (const card of cards) {
-  card.addEventListener("toggle", async () => {
+  const expand = async () => {
     if (!card.open) return;
     for (const other of cards) if (other !== card) other.open = false;
     if (card.dataset.loaded || card._loading) return;
@@ -61,5 +61,7 @@ for (const card of cards) {
       card._loading = false;
       host.removeAttribute("aria-busy");
     }
-  });
+  };
+  card.addEventListener("toggle", expand);
+  if (card.open) expand();
 }

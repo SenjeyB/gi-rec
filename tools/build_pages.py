@@ -350,6 +350,10 @@ def member_html(data: Data, lang: str, key: str, m: dict, up: str, link: bool = 
 
 def team_html(data: Data, lang: str, t: dict, up: str, rank: int) -> str:
     b = t["build"]
+    caution = ""
+    if b.get("zibaiDpsWarning"):
+        hint = esc(data.i18n[lang]["team"]["zibaiDpsWarning"])
+        caution = f'<sup class="dps-caution" title="{hint}" aria-label="{hint}">*</sup>'
     members = "".join(member_html(data, lang, k, m, up) for k, m in zip(t["chars"], b["members"]))
     kqms = f'<span class="pg-badge">{UI[lang]["kqms"]}</span>' if b.get("kqmCons") and b.get("kqmArt") else ""
     if b.get("origin") == "clear":
@@ -376,7 +380,7 @@ def team_html(data: Data, lang: str, t: dict, up: str, rank: int) -> str:
             f'data-chars="{esc(",".join(t["chars"]))}" data-src="{esc(src)}">'
             f'<summary class="pg-team"><span class="pg-rank">{rank}</span>'
             f'<span class="pg-members">{members}</span>'
-            f'<span class="pg-dps">{dps_text(b)}<small>{UI[lang]["dps"]}</small>{kqms}{source}</span></summary>'
+            f'<span class="pg-dps">{dps_text(b)}{caution}<small>{UI[lang]["dps"]}</small>{kqms}{source}</span></summary>'
             f'<div class="pg-team-expanded"><div class="pg-team-fallback">{source}</div></div></details></li>')
 
 

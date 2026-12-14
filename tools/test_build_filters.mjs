@@ -32,3 +32,19 @@ test("equipment and artifact stats filter individual variants before DPS selecti
   }
   assert.deepEqual(query({ kqmArt: true, completeStats: true }), []);
 });
+
+test("Zibai warnings follow the selected build in search and details", async (t) => {
+  const members = Array.from({ length: 4 }, () => ({ cons: 0, weapon: null, sets: [] }));
+  const db = {
+    dict: { chars: ["zibai", "linnea", "illuga", "columbina"], weapons: [], sets: [] },
+    weaponMeta: [], stats: { builds: 2 },
+    teams: [{ chars: [0, 1, 2, 3], builds: [
+      { dps: 200414, members, zibaiDpsWarning: true }, { dps: 189080, members, kqmArt: true },
+    ] }],
+  };
+  t.mock.method(globalThis, "fetch", async url => ({ ok: true, json: async () => url.endsWith("db.json") ? db : {} }));
+  await init({});
+  assert.equal(query()[0].zibaiDpsWarning, true);
+  assert.equal(query({ kqmArt: true })[0].zibaiDpsWarning, false);
+  assert.deepEqual(teamBuilds(0).map(b => b.zibaiDpsWarning), [true, false]);
+});

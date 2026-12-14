@@ -1,6 +1,6 @@
 import { t, lang } from './js/i18n.js';
 import { charLabel, weaponLabel, setLabel, statLabel } from './js/labels.js';
-import { toggleDetail, sourceLink } from './js/teamdetail.js';
+import { toggleDetail, sourceLink, markDpsWarning } from './js/teamdetail.js';
 import { copiesNeeded, subtractCopies, haveCopies, hasCompleteEquipment, charactersInDb, builderExamples, meta as dbMeta } from './js/db.js';
 import * as draft from './js/draft.js';
 import { groupKeys } from './js/store.js';
@@ -338,6 +338,7 @@ export async function start(ctx){
     members: t.chars ? t.chars.slice() : [],
     dps: t.dps != null ? t.dps : 0,
     build: t.build || null, src: t.src || null, origin: t.origin || null, sims: t.sims || 0,
+    zibaiDpsWarning: !!t.zibaiDpsWarning,
     kqmCons: !!t.kqmCons, kqmArt: !!t.kqmArt,
     incomplete: !!t.incomplete,
     acquisition: t.acquisition,
@@ -357,6 +358,7 @@ export async function start(ctx){
       build: t.build || null,
       src: t.src || null,
       origin: t.origin || null,
+      zibaiDpsWarning: !!t.zibaiDpsWarning,
       incomplete: !!t.incomplete,
       acquisition: t.acquisition,
       comparison: t.comparison,
@@ -725,6 +727,7 @@ export async function start(ctx){
       members: team.members.slice(), dps: team.dps || 0, build: team.build || null,
       src: team.src || null, origin: team.origin || null, sims: team.sims || 0, kqmCons: !!team.kqmCons, kqmArt: !!team.kqmArt,
       incomplete: !!team.incomplete,
+      zibaiDpsWarning: !!team.zibaiDpsWarning,
       teamIndex: team.teamIndex, buildIndex: team.buildIndex, gen,
     });
     const sameMembers = (a, b)=> a.length === b.length && a.every(m => b.includes(m));
@@ -1218,15 +1221,7 @@ export async function start(ctx){
     const source = showMode === 'available' ? strictTeams : baseTeams;
     let allTeams = source.map(t => {
       const missingCount = t.members.filter(m => !owned.has(m)).length;
-      return {
-        members: t.members,
-        dps: t.dps,
-        build: t.build, src: t.src, origin: t.origin, sims: t.sims,
-        incomplete: !!t.incomplete,
-        kqmCons: t.kqmCons, kqmArt: t.kqmArt,
-        teamIndex: t.teamIndex, buildIndex: t.buildIndex,
-        missingCount
-      };
+      return { ...t, missingCount };
     });
 
     if(showMode === 'available'){
@@ -1393,6 +1388,7 @@ export async function start(ctx){
 
 function dpsCell(cls, team){
   const cell = createEl('div', cls, (team.origin === 'clear' ? '~' : '') + fmtDps(team.dps));
+  markDpsWarning(cell, team);
   if(team.origin === 'clear' || team.origin === 'dummy'){
     cell.classList.add('is-real');
   }
@@ -1526,7 +1522,7 @@ function buildTierlist(names, teamsByMember, ownedDisplaySet, mode=1, sortMode='
       const missingOthers = others.length - ownedCount;
       const totalMissing = s.acquisition ? s.acquisition.cost : (isOwned ? missingOthers : (1 + missingOthers));
       if(totalMissing <= mode){
-        candidates.push({members: s.members, dps: s.dps, build: s.build, src: s.src, origin: s.origin, incomplete: !!s.incomplete, sims: s.sims, kqmCons: s.kqmCons, kqmArt: s.kqmArt, teamIndex: s.teamIndex, buildIndex: s.buildIndex, ownedCount, acquisition: s.acquisition, comparison: s.comparison});
+        candidates.push({ ...s, ownedCount });
       }
     }
     candidates.sort((a,b)=> b.dps - a.dps);

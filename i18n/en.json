@@ -209,6 +209,7 @@
     "refine": "R{n}",
     "source": "View Sim",
     "loadError": "Could not load team details. Close and reopen the team to retry.",
+    "zibaiDpsWarning": "This simulator may overestimate team DPS with Zibai by 5–6%.",
     "sims": "{n} sims averaged",
     "builds": "{n} builds",
     "showBuilds": "Show builds",
@@ -360,6 +361,7 @@
     "electroPct": "Electro DMG",
     "cryoPct": "Cryo DMG",
     "anemoPct": "Anemo DMG",
+    "stellar-swirlPct": "Stellar Glimmer reaction DMG",
     "geoPct": "Geo DMG",
     "dendroPct": "Dendro DMG"
   },

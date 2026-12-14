@@ -227,6 +227,17 @@ function memberBlock(slot, stats, real) {
 
 const fmtDps = (n) => Math.round(n || 0).toLocaleString("en-US").replace(/,/g, " ");
 
+export function markDpsWarning(node, team) {
+  if (team.zibaiDpsWarning) {
+    const hint = t("team.zibaiDpsWarning");
+    const mark = el("sup", "dps-caution", "*");
+    mark.title = hint;
+    mark.setAttribute("aria-label", hint);
+    node.appendChild(mark);
+  }
+  return node;
+}
+
 function variantsBlock(team, onPick, options) {
   const builds = teamBuilds(team.teamIndex).filter((b) => matchesBuildFilters(b, options));
   if (builds.length < 2) return null;
@@ -255,7 +266,8 @@ function variantsBlock(team, onPick, options) {
     if (v.incomplete) row.appendChild(el("span", "incomplete-badge", "⚑ " + t("team.incomplete")));
     if (v.aboveStandard) row.appendChild(el("span", "td-variant-tag", t("team.aboveStd")));
     if (current) row.appendChild(el("span", "td-variant-tag is-current", t("team.shown")));
-    row.appendChild(el("span", "td-variant-dps", (v.origin === "clear" ? "~" : "") + fmtDps(v.dps)));
+    const dps = el("span", "td-variant-dps", (v.origin === "clear" ? "~" : "") + fmtDps(v.dps));
+    row.appendChild(markDpsWarning(dps, v));
     if (!current) row.addEventListener("click", (e) => { e.stopPropagation(); onPick(v); });
     return row;
   }
@@ -326,6 +338,9 @@ async function fillPanel(panel, team, options = {}, focusVariant = false) {
 
   const details = el("div", "td-current-detail");
   details.appendChild(head);
+  if (team.zibaiDpsWarning) {
+    details.appendChild(el("div", "td-dps-caution", "* " + t("team.zibaiDpsWarning")));
+  }
   const grid = el("div", "td-members");
   details.appendChild(grid);
   const variants = variantsBlock(team, (v) => fillPanel(panel, v, options, true), options);

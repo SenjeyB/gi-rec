@@ -1,5 +1,6 @@
 import { t } from "./i18n.js";
 import { charLabel } from "./labels.js";
+import { markDpsWarning } from "./teamdetail.js";
 import * as draft from "./draft.js";
 import { openSheet } from "./sheet.js";
 
@@ -63,7 +64,8 @@ function infoCard(key, names, teams) {
 
   const withChar = teams.filter((tm) => tm.members.includes(key));
   if (withChar.length) {
-    info.appendChild(el("div", "cw-best", t("char.bestDps", { value: fmt(withChar[0].dps) })));
+    const best = el("div", "cw-best", t("char.bestDps", { value: fmt(withChar[0].dps) }));
+    info.appendChild(markDpsWarning(best, withChar[0]));
   }
   card.appendChild(info);
   return card;

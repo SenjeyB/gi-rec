@@ -124,7 +124,7 @@ ELEMENTAL_GOBLETS = ("pyro", "hydro", "electro", "cryo", "anemo", "geo", "dendro
 for _el in ELEMENTAL_GOBLETS:
     MAIN_VALUE.setdefault(_el + "%", 0.583 if _el == "phys" else 0.466)
 # стат=значение, возможно с множителями: cr=0.0331*8, def=19.68*2*0.84, atk%=.099
-STAT_RE = re.compile(r"([a-z]+%?)\s*=\s*(-?[0-9]*\.?[0-9]+(?:\s*\*\s*-?[0-9]*\.?[0-9]+)*)", re.I)
+STAT_RE = re.compile(r"([a-z]+(?:-[a-z]+)*%?)\s*=\s*(-?[0-9]*\.?[0-9]+(?:\s*\*\s*-?[0-9]*\.?[0-9]+)*)", re.I)
 
 
 # ---------------------------------------------------------------- утилиты
@@ -294,7 +294,8 @@ def audit_community_sim(sim: dict) -> dict:
         "06e2259a345b36837ce9f4cf1142e5216c503791",
         "fccc18bf19f80b8d3650f945a1c92f9a30d5c9fe",
     }
-    supported = legacy or sim.get("simVersion") in {"0d2fce5ef2d2aa7a254ad023c85c6250544ec9ff", "498f60f0071dfb7c2efea9771a2c440cbcc797b1"}
+    kqm_47a6 = sim.get("simVersion") == "47a6bc7d609dcbc7c790b810638c8907ff9bc558"
+    supported = legacy or kqm_47a6 or sim.get("simVersion") in {"0d2fce5ef2d2aa7a254ad023c85c6250544ec9ff", "498f60f0071dfb7c2efea9771a2c440cbcc797b1"}
     config = sim.get("config") or ""
     members = sim.get("team") or []
     remaining, sources = {}, {}
@@ -321,7 +322,7 @@ def audit_community_sim(sim: dict) -> dict:
         remaining[member["name"]] = dict(member.get("mods") or {})
         sources[member["name"]] = []
         proxy = original(member)
-        if (legacy and member["name"] in ("vesna", "odette") and proxy["weapon"] == "ironsting"
+        if ((legacy or kqm_47a6) and member["name"] in ("vesna", "odette") and proxy["weapon"] == "ironsting"
                 and proxy["refine"] == 5 and close(member.get("mods", {}).get("atk%", 0), 0.32)
                 and member.get("mods", {}).get("em", 0) >= 135
                 and re.search(rf"{member['name']}\s+add\s+stats[^\n]*крафт\s*[рr]\s*5", config, re.I)):
@@ -332,12 +333,18 @@ def audit_community_sim(sim: dict) -> dict:
                 and close(member.get("mods", {}).get("atk%", 0), 0.32)):
             replace_weapon(member, "bladeofatonement", 5)
             allocate(member, "bladeofatonement", {"em": 128, "atk%": 0.32})
-        if (legacy and member["name"] == "linnea" and proxy["weapon"] == "slingshot"
+        if ((legacy or kqm_47a6) and member["name"] == "linnea" and proxy["weapon"] == "slingshot"
                 and proxy["refine"] == 5 and close(member.get("mods", {}).get("em", 0), 128)
                 and close(member.get("mods", {}).get("cr", 0), -0.036)
                 and re.search(r'linnea\s+add\s+weapon[^\n]*#\s*new bp bow', config, re.I)):
             replace_weapon(member, "jadevista", 1)
             allocate(member, "jadevista", {"em": 128, "cr": -0.036})
+        if (kqm_47a6 and member["name"] == "odette" and proxy == {"weapon": "lionsroar", "refine": 1}
+                and re.search(r"odette\s+add\s+stats[^\n]*новая ветвь\s*[рr]\s*1", config, re.I)):
+            bonus = {"atk%": -0.233, "stellar-swirl%": 0.24, "cd": 0.551}
+            if all(close(member["mods"].get(stat, 0), value) for stat, value in bonus.items()):
+                replace_weapon(member, "newbough", 1)
+                allocate(member, "newbough", bonus)
         if (supported and member["name"] == "odette" and proxy["weapon"] == "lionsroar"
                 and re.search(r"odette\s+add\s+stats[^\n]*ивент\s*[рr]\s*5", config, re.I)):
             em = member.get("mods", {}).get("em", 0)
@@ -360,6 +367,9 @@ def audit_community_sim(sim: dict) -> dict:
 
     for member in members:
         unknown = {stat: value for stat, value in remaining[member["name"]].items() if abs(value) > 0.001}
+        if (kqm_47a6 and member["name"] == "albedo" and close(unknown.get("geo%", 0), 0.125)
+                and re.search(r"albedo\s+add\s+stats\s+geo%=0\.125;\s*#albedo A1\b", config)):
+            unknown.pop("geo%")
         for key, value in (("modifierSources", sources[member["name"]]), ("unverifiedModifiers", unknown)):
             if value:
                 member[key] = value
@@ -773,7 +783,7 @@ def build(sims: List[dict], char_idx: Dict[str, str], weapons: Dict[str, dict],
                 (m["char"], m["cons"]) + ((m["weapon"], m["refine"]) if is_five(m["weapon"]) else ("", 0))
                 for m in members)
         else:
-            sig = ("sim", s.get("simVersion", ""), bool(s.get("reconstructed")), bool(s.get("assumed"))) + tuple((m["char"], m["cons"], m["weapon"], m["refine"], tuple(m["sets"]),
+            sig = ("sim", s.get("engine"), s.get("simVersion", ""), bool(s.get("reconstructed")), bool(s.get("assumed"))) + tuple((m["char"], m["cons"], m["weapon"], m["refine"], tuple(m["sets"]),
                                    tuple(m["main"]), tuple(sorted(m["subs"].items())),
                                    tuple(sorted(m["total"].items())), tuple(sorted(m["mods"].items())),
                                    tuple(sorted(m["subValues"].items())),
@@ -783,6 +793,8 @@ def build(sims: List[dict], char_idx: Dict[str, str], weapons: Dict[str, dict],
             agg["source"] = s["source"]
         if s.get("reconstructed"):
             agg["reconstructed"] = True
+        if not origin and s.get("engine") == "wfpsim" and "zibai" in comp:
+            agg["zibaiDpsWarning"] = True
         agg["dps"].append(s["dps"])
         agg["ids"].append(s["id"])
         if s.get("key"):
@@ -869,6 +881,8 @@ def build(sims: List[dict], char_idx: Dict[str, str], weapons: Dict[str, dict],
                 out_builds[-1]["key"] = agg["keys"][0]
             if agg.get("reconstructed"):
                 out_builds[-1]["reconstructed"] = True
+            if agg.get("zibaiDpsWarning"):
+                out_builds[-1]["zibaiDpsWarning"] = True
             out_stats.append(pack_stats(agg["members"]))
             n_builds += 1
         # Сборку, у которой в том же источнике есть не менее сильная с не большими
