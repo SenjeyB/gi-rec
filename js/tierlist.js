@@ -2,10 +2,11 @@ import { acquisitionTargets } from "./acquisitions.js";
 
 export const MIN_FLEX_TEAMS = 3;
 
-export function indexTierTeams(pools, displayMode, budget) {
+export function indexTierTeams(pools, displayMode, budget, owned) {
   const recommend = displayMode === "not-owned";
   const byMember = new Map();
   for (const team of recommend ? pools.recommendations : pools.standard) {
+    if (displayMode === "owned" && !team.members.every(key => owned.has(key))) continue;
     if (recommend && (!team.acquisition.cost || team.acquisition.cost > budget)) continue;
     const keys = recommend ? acquisitionTargets(team.acquisition) : team.members;
     for (const key of keys) {

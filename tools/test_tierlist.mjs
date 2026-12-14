@@ -4,10 +4,11 @@ import { MIN_FLEX_TEAMS, flexibleTeams, indexTierTeams } from "../js/tierlist.js
 import { teamPools } from "../js/acquisitions.js";
 
 const team = (dps, ...mates) => ({ members: ["focal", ...mates], dps });
+const owned = new Set(["carry", "support", "healer", "flex"]);
 
 function pools(options) {
   const names = { carry: { stars: 4 }, support: { stars: 4 } };
-  const inventory = { characters: { carry: { cons: 0 }, support: { cons: 0 }, healer: { cons: 0 }, flex: { cons: 0 } } };
+  const inventory = { characters: Object.fromEntries([...owned].map(key => [key, { cons: 0 }])) };
   const build = (dps, last, cons = 0, weapon = null) => ({
     members: ["carry", "support", "healer", last], dps,
     build: [{ char: "carry", cons }, { char: "support", cons: 0, weapon, fiveStar: !!weapon, refine: 1 },
@@ -22,14 +23,29 @@ function pools(options) {
 test("regular tiers ignore the pull budget and all suggestion switches", () => {
   const normal = pools({ characters: true });
   for (const display of ["all", "owned"]) {
-    const expected = indexTierTeams(normal, display, 4);
-    assert.deepEqual(expected.get("carry").map(t => t.dps), [105, 100]);
+    const expected = indexTierTeams(normal, display, 4, owned);
+    assert.deepEqual(expected.get("carry").map(t => t.dps), display === "owned" ? [100] : [105, 100]);
     assert.ok(expected.get("carry").every(t => !t.acquisition && !t.comparison));
     for (const characters of [true, false]) {
       const changed = pools({ characters, constellations: true, weapons: true });
-      assert.deepEqual(indexTierTeams(changed, display, 0), expected);
+      assert.deepEqual(indexTierTeams(changed, display, 0, owned), expected);
     }
   }
+});
+
+test("owned tiers exclude unavailable teammates before scoring DPS and flexibility", () => {
+  const standard = [team(120, "a", "b", "missing"), team(110, "a", "d", "e"), team(90, "b", "d", "f")];
+  const roster = new Set(["focal", "a", "b", "d", "e", "f"]);
+  const ranked = () => indexTierTeams({ standard }, "owned", 4, roster);
+  const without = ranked();
+  assert.equal(without.has("missing"), false);
+  assert.equal(without.get("focal")[0].dps, 110);
+  assert.equal(flexibleTeams(without.get("focal"), "focal").length, 2);
+  roster.add("missing");
+  assert.equal(ranked().get("focal")[0].dps, 120);
+  assert.equal(flexibleTeams(ranked().get("focal"), "focal").length, 3);
+  roster.delete("focal");
+  assert.equal(ranked().size, 0);
 });
 
 test("recommendation tiers rank only acquisition targets within the shared budget", () => {

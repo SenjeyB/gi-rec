@@ -1048,7 +1048,7 @@ export async function start(ctx){
     const sortMode = select.value || 'best';
     const displayMode = displaySelect.value || 'not-owned';
     const pred = makeFilterPredicate('main');
-    const teamsByMember = indexTierTeams(pools, displayMode, budgetValue());
+    const teamsByMember = indexTierTeams(pools, displayMode, budgetValue(), owned);
     const tierData = buildTierlist(names, teamsByMember, owned, sortMode, displayMode).filter(item=> pred(item.name));
 
     const wrap = createEl('div');
@@ -1483,7 +1483,7 @@ function buildTierlist(names, teamsByMember, ownedDisplaySet, sortMode, displayM
   const allKeys = Object.keys(names);
 
   for(const disp of allKeys){
-    const isOwned = ownedDisplaySet && ownedDisplaySet.has(disp);
+    if(displayMode === 'owned' && !ownedDisplaySet.has(disp)) continue;
     const candidates = teamsByMember.get(disp) || [];
     if(displayMode === 'not-owned' && !candidates.length) continue;
 
@@ -1492,13 +1492,13 @@ function buildTierlist(names, teamsByMember, ownedDisplaySet, sortMode, displayM
     if(sortMode === 'average'){
       showteams = flexibleTeams(candidates, disp);
       if(showteams.length < MIN_FLEX_TEAMS){
-        unranked.push({name:disp, teams:candidates, isOwned});
+        unranked.push({name:disp, teams:candidates});
         continue;
       }
       score = showteams[0].dps * (1 + 0.05 * (showteams.length - 1));
     }
     if(!showteams.length) continue;
-    results.push({name:disp, score: score, teams: showteams, isOwned});
+    results.push({name:disp, score, teams:showteams});
   }
   results.sort((a,b)=>b.score - a.score);
   const N = results.length;
@@ -1528,13 +1528,11 @@ function buildTierlist(names, teamsByMember, ownedDisplaySet, sortMode, displayM
     const cnt = counts[t];
     for(let j=0;j<cnt && pos<N;j++,pos++){
       const r = results[pos];
-      tiered.push({name: r.name, score: r.score, teams: r.teams, tier: tiers[t], isOwned: r.isOwned});
+      tiered.push({...r, tier: tiers[t]});
     }
   }
-  for(; pos<N; pos++){ const r = results[pos]; tiered.push({name: r.name, score: r.score, teams: r.teams, tier: tiers[k-1], isOwned: r.isOwned}); }
-  const visible = tiered.concat(unranked);
-  if(displayMode === 'owned') return visible.filter(item=> item.isOwned);
-  return visible;
+  for(; pos<N; pos++) tiered.push({...results[pos], tier: tiers[k-1]});
+  return tiered.concat(unranked);
 }
 
 function tierMemberChip(member, ownedSet){

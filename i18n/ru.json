@@ -50,6 +50,7 @@
     "fiveMine": "Только моё",
     "consMode": "Созвездия:",
     "consStandard": "5★ C0, 4★ C6",
+    "consFreeC1": "С бесплатными 5★ C1",
     "consMine": "С учётом моих",
     "consAny": "Любые"
   },
@@ -74,7 +75,6 @@
   },
   "about": {
     "realFrom": "Реальные прохождения взяты с",
-    "ysFrom": "Примеры отрядов из",
     "developedBy": "Сделал",
     "teamsFrom": "Симы отрядов взяты из",
     "communitySims": "и от сообщества",

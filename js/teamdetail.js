@@ -239,7 +239,8 @@ export function markDpsWarning(node, team) {
 }
 
 function variantsBlock(team, onPick, options) {
-  const builds = teamBuilds(team.teamIndex).filter((b) => matchesBuildFilters(b, options));
+  const variants = teamBuilds(team.teamIndex, options);
+  const builds = options.allowVariant ? variants.filter(options.allowVariant) : variants;
   if (builds.length < 2) return null;
   const box = el("div", "td-variants");
   box.appendChild(el("div", "td-stats-title", t("team.variants", { n: builds.length })));

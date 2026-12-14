@@ -5,6 +5,14 @@ let refs = null;
 let names = {};
 let baseCap = {};
 
+const FREE_C1 = new Set([
+  "albedo", "ayaka", "ayato", "baizhu", "chiori", "clorinde", "cyno", "dehya",
+  "diluc", "emilie", "eula", "ganyu", "hutao", "itto", "jean", "keqing", "klee",
+  "kokomi", "lyney", "mizuki", "mona", "navia", "nilou", "qiqi", "shenhe",
+  "sigewinne", "tartaglia", "tighnari", "wanderer", "wriothesley", "xianyun",
+  "xiao", "yaemiko", "yoimiya",
+]);
+
 async function loadJSON(path) {
   const resp = await fetch(siteURL(path), { cache: "no-cache" });
   if (!resp.ok) throw new Error(`${path}: ${resp.status}`);
@@ -104,8 +112,9 @@ function expandBuild(team, build) {
   }));
 }
 
-export function query(opts = {}) {
+export function query(opts = {}, onlyTeam = null) {
   if (!db) return [];
+  if (onlyTeam !== null && !db.teams[onlyTeam]) return [];
   const invCons = opts.cons || {};
   const invWeapons = opts.weapons || {};
   const fiveMode = opts.onlyMyWeapons ? "mine" : (opts.fiveStar || (opts.allowFiveStar ? "r1" : "none"));
@@ -120,6 +129,7 @@ export function query(opts = {}) {
     const base = baseCap[charKey] === undefined ? 6 : baseCap[charKey];
     if (consMode === "any" && !strict) return 6;
     if (consMode === "standard" && !strict) return base;
+    if (consMode === "free-c1" && !strict) return FREE_C1.has(charKey) ? 1 : base;
     const own = invCons[charKey];
     if (own === undefined) return base;
     const fiveStar = base < 6;
@@ -128,7 +138,8 @@ export function query(opts = {}) {
   };
 
   const out = [];
-  for (let teamIndex = 0; teamIndex < db.teams.length; teamIndex++) {
+  const end = onlyTeam === null ? db.teams.length : onlyTeam + 1;
+  for (let teamIndex = onlyTeam ?? 0; teamIndex < end; teamIndex++) {
     const team = db.teams[teamIndex];
     const charKeys = team.chars.map((i) => db.dict.chars[i]);
     const matches = [];
@@ -177,7 +188,7 @@ export function query(opts = {}) {
       buildCount: team.builds.length,
     });
   }
-  out.sort((a, b) => b.dps - a.dps);
+  if (onlyTeam === null) out.sort((a, b) => b.dps - a.dps);
   return out;
 }
 
@@ -275,25 +286,11 @@ export async function loadDetails(teamIndex, buildIndex) {
   }));
 }
 
-export function teamBuilds(teamIndex) {
-  if (!db || !db.teams[teamIndex]) return [];
-  const team = db.teams[teamIndex];
-  const charKeys = team.chars.map((i) => db.dict.chars[i]);
-  return team.builds.map((b, bi) => ({
-    teamIndex,
-    buildIndex: bi,
-    chars: charKeys,
-    dps: b.dps,
-    sims: b.sims,
-    dpsWarning: !!b.dpsWarning,
-    src: b.src,
-    key: b.key || "",
-    incomplete: !!b.incomplete,
-    hasArtifactStats: !!b.hasArtifactStats,
-    origin: b.origin || null,
-    kqmCons: !!b.kqmCons,
-    kqmArt: !!b.kqmArt,
-    build: expandBuild(team, b),
-    aboveStandard: b.members.some((m, i) => m.cons > (baseCap[charKeys[i]] ?? 6)),
+export function teamBuilds(teamIndex, options = {}) {
+  if (!Number.isInteger(teamIndex)) return [];
+  const variants = query({ consMode: "any", fiveStar: "any", ...options, allBuilds: true }, teamIndex);
+  return variants.map(team => ({
+    ...team,
+    aboveStandard: team.build.some(slot => slot.cons > (baseCap[slot.char] ?? 6)),
   }));
 }

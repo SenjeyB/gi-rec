@@ -742,9 +742,8 @@ body.sheet-open{overflow:hidden}
 .filter-group{margin:0;padding:0;border:0;min-width:0;flex-basis:100%}
 .filter-group-label{display:block;padding:0 0 6px;font-size:11px;color:var(--muted)}
 .filter-group-options{display:flex;flex-wrap:wrap;gap:6px}
-#settings-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:8px;align-items:start}
-#settings-card>.side-title{grid-column:1 / -1}
-.acquisition-limit{grid-column:1 / -1;grid-row:2;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:center}
+#settings-card{display:grid;grid-template-columns:minmax(0,1fr)}
+.acquisition-limit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:center}
 .acquisition-limit .side-label{margin:0}
 .acquisition-stepper{display:flex;align-items:stretch;min-width:0;border:1px solid var(--line);border-radius:8px;background:#0b1320;font-variant-numeric:tabular-nums}
 .acquisition-stepper:focus-within{border-color:var(--accent)}
@@ -757,13 +756,9 @@ body.sheet-open{overflow:hidden}
 .acquisition-step:hover:enabled{background:rgba(96,165,250,.12)}
 .acquisition-step:disabled{opacity:.42;cursor:default}
 @media (pointer:coarse){.acquisition-step{flex-basis:40px;min-height:44px}}
-#settings-card>[for="cons-mode"]{grid-column:1;grid-row:3}
-#settings-card>#cons-mode{grid-column:1;grid-row:4}
-#settings-card>[for="five-mode"]{grid-column:2;grid-row:3}
-#settings-card>#five-mode{grid-column:2;grid-row:4}
-#settings-card>.adv-filters{grid-column:1 / -1;grid-row:5;min-width:0}
+#settings-card>.adv-filters{min-width:0}
 #settings-card:has(#recommendation-options[hidden]):has(#cons-mode[hidden])>.adv-filters{border:0;margin-top:0;padding-top:0}
-.recommendation-options{grid-column:1 / -1;grid-row:3;border:0;padding:0;margin:12px 0 0;min-width:0}
+.recommendation-options{border:0;padding:0;margin:12px 0 0;min-width:0}
 .recommendation-options>legend{padding:0;color:var(--muted);font-size:12px}
 .recommendation-options .side-check{margin-top:6px}
 .acquisition-list{display:flex;flex-wrap:wrap;gap:6px;align-items:center;min-width:0}

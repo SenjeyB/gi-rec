@@ -8,7 +8,7 @@ import { parseGood, looksLikeGood } from "./good.js";
 import * as mobile from "./mobile.js";
 import * as tour from "./tour.js";
 import { openSheet } from "./sheet.js";
-import { teamPools } from "./acquisitions.js";
+import { acquisitionPlan, teamPools } from "./acquisitions.js";
 import { start as startApp } from "../app.js";
 
 const GITHUB_ISSUES = "https://github.com/SenjeyB/gi-rec/issues/new/choose";
@@ -57,7 +57,7 @@ function loadSettings() {
     settings.fiveStar = five;
     settings.kqmFull = !!(raw.kqmFull ?? raw.kqmCons);
     settings.kqmArt = raw.kqmArt ?? DEFAULTS.kqmArt;
-    settings.consMode = ["standard", "mine", "any"].includes(raw.consMode) ? raw.consMode : "mine";
+    settings.consMode = ["standard", "free-c1", "mine", "any"].includes(raw.consMode) ? raw.consMode : "mine";
     settings.completeStats = raw.completeStats === true;
     settings.showBossRuns = raw.showBossRuns ?? (raw.source === "real" || DEFAULTS.showBossRuns);
     settings.completeBuilds = raw.completeBuilds ?? DEFAULTS.completeBuilds;
@@ -90,15 +90,31 @@ function buildFilters() {
   };
 }
 
+function currentInventory() {
+  return {
+    characters: Object.fromEntries(Object.entries(ownedCons()).map(([key, cons]) => [key, { cons }])),
+    weapons: store.weaponCopies(),
+  };
+}
+
+function detailFilters() {
+  const filters = buildFilters();
+  if (location.hash === "#tierlist" && document.getElementById("tier-display-mode")?.value === "owned") {
+    const inventory = currentInventory();
+    filters.allowVariant = team => acquisitionPlan(team, inventory, names, { characters: false })?.cost === 0;
+  } else if (location.hash === "#best-teams" && settings.consMode === "free-c1"
+             && document.getElementById("best-teams-mode")?.value === "all") {
+    return bestTeamFilters();
+  }
+  return filters;
+}
+
 function currentTeams() {
   const pool = db.query({
     allBuilds: true, consMode: "any", fiveStar: "any",
     ...buildFilters(),
   });
-  return teamPools(pool, {
-    characters: Object.fromEntries(Object.entries(ownedCons()).map(([key, cons]) => [key, { cons }])),
-    weapons: store.weaponCopies(),
-  }, names, {
+  return teamPools(pool, currentInventory(), names, {
     characters: settings.suggestCharacters,
     constellations: settings.suggestConstellations,
     weapons: settings.suggestWeapons,
@@ -121,13 +137,17 @@ function strictTeams(weapons) {
   });
 }
 
-function baseTeams() {
-  return db.query({
+function bestTeamFilters() {
+  return {
     weapons: settings.fiveStar === "mine" ? store.weaponCopies() : {},
-    consMode: settings.consMode === "any" ? "any" : "standard",
+    consMode: settings.consMode === "mine" ? "standard" : settings.consMode,
     fiveStar: settings.fiveStar,
     ...buildFilters(),
-  });
+  };
+}
+
+function baseTeams() {
+  return db.query(bestTeamFilters());
 }
 
 function refresh() {
@@ -430,7 +450,7 @@ async function boot() {
     names, refs, content,
     teams: currentTeams(), strictTeams: strictTeams(), baseTeams: baseTeams(),
     strictWith: (weapons) => strictTeams(weapons),
-    detailOptions: buildFilters,
+    detailOptions: detailFilters,
     weaponCopies: () => store.weaponCopies(),
   });
 
