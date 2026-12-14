@@ -8,7 +8,7 @@ import { parseGood, looksLikeGood } from "./good.js";
 import * as mobile from "./mobile.js";
 import * as tour from "./tour.js";
 import { openSheet } from "./sheet.js";
-import { affordableTeams } from "./acquisitions.js";
+import { teamPools } from "./acquisitions.js";
 import { start as startApp } from "../app.js";
 
 const GITHUB_ISSUES = "https://github.com/SenjeyB/gi-rec/issues/new/choose";
@@ -95,14 +95,20 @@ function currentTeams() {
     allBuilds: true, consMode: "any", fiveStar: "any",
     ...buildFilters(),
   });
-  return affordableTeams(pool, {
+  return teamPools(pool, {
     characters: Object.fromEntries(Object.entries(ownedCons()).map(([key, cons]) => [key, { cons }])),
     weapons: store.weaponCopies(),
-  }, names, recommendationOptions(), Infinity);
+  }, names, {
+    characters: settings.suggestCharacters,
+    constellations: settings.suggestConstellations,
+    weapons: settings.suggestWeapons,
+  });
 }
 
-function recommendationOptions() {
-  return { characters: settings.suggestCharacters, constellations: settings.suggestConstellations, weapons: settings.suggestWeapons };
+function usesRecommendationFilters() {
+  const view = location.hash || "#recommendations";
+  return view === "#recommendations" ||
+    (view === "#tierlist" && document.getElementById("tier-display-mode")?.value === "not-owned");
 }
 
 function strictTeams(weapons) {
@@ -135,7 +141,7 @@ function updateFilterHint() {
   const inventory = view === "#inventory";
   const best = view === "#best-teams";
   const available = best && document.getElementById("best-teams-mode")?.value === "available";
-  const recommendations = view === "#recommendations" || view === "#tierlist";
+  const recommendations = usesRecommendationFilters();
   const showField = (id, show) => {
     const input = document.getElementById(id);
     const label = document.querySelector(`label[for="${id}"]`);
@@ -143,7 +149,7 @@ function updateFilterHint() {
     if (label) label.hidden = !show;
   };
   const acquisitionLimit = document.getElementById("acquisition-limit");
-  if (acquisitionLimit) acquisitionLimit.hidden = view !== "#recommendations";
+  if (acquisitionLimit) acquisitionLimit.hidden = !recommendations;
   showField("cons-mode", best && !available);
   showField("five-mode", best && !available);
   const proposals = document.getElementById("recommendation-options");
@@ -194,12 +200,6 @@ function wireSettings() {
     box.addEventListener("change", () => {
       if (box.disabled) return;
       settings[key] = box.checked;
-      if (location.hash === "#tierlist" && ((["suggestConstellations", "suggestWeapons"].includes(key) && box.checked)
-          || (key === "suggestCharacters" && !box.checked))) {
-        try {
-          if (!localStorage.getItem("tierDisplayMode") || localStorage.getItem("tierDisplayMode") === "not-owned") localStorage.setItem("tierDisplayMode", "all");
-        } catch {}
-      }
       saveSettings();
       refresh();
     });
@@ -218,7 +218,7 @@ function wireSettings() {
     reset.addEventListener("click", () => {
       const keys = ["kqmFull", "kqmArt", "showBossRuns", "completeBuilds", "completeStats"];
       if (location.hash === "#best-teams") keys.push("consMode", "fiveStar");
-      if (["#recommendations", "#tierlist"].includes(location.hash)) keys.push("suggestCharacters", "suggestConstellations", "suggestWeapons");
+      if (usesRecommendationFilters()) keys.push("suggestCharacters", "suggestConstellations", "suggestWeapons");
       for (const key of keys) settings[key] = DEFAULTS[key];
       app?.resetFilters?.();
       const cm = document.getElementById("cons-mode");
@@ -431,7 +431,6 @@ async function boot() {
     teams: currentTeams(), strictTeams: strictTeams(), baseTeams: baseTeams(),
     strictWith: (weapons) => strictTeams(weapons),
     detailOptions: buildFilters,
-    recommendationOptions,
     weaponCopies: () => store.weaponCopies(),
   });
 

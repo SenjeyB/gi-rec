@@ -329,7 +329,6 @@
   },
   "tier": {
     "show": "Show: ",
-    "notOwned": "Not owned",
     "allCharacters": "All characters",
     "ownedOnly": "Owned only",
     "sorting": "Sorting: ",

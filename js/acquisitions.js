@@ -1,5 +1,12 @@
 const traveler = key => /^(lumine|aether|traveler)/.test(key);
 
+export const MAX_ACQUISITIONS = 4;
+
+export function acquisitionTargets(plan) {
+  const changes = [...plan.characters, ...plan.constellations, ...plan.weapons];
+  return [...new Set(changes.map(item => item.char))];
+}
+
 export function weaponAcquisitions(required, owned) {
   const need = required.slice().sort((a, b) => b.refine - a.refine);
   const have = (owned || []).slice().sort((a, b) => b - a).slice(0, need.length);
@@ -140,4 +147,16 @@ export function affordableTeams(teams, inventory, names, options, budget) {
     if (!previous || team.dps > previous.dps) unique.set(key, candidate);
   }
   return [...unique.values()].sort((a, b) => b.dps - a.dps);
+}
+
+export function teamPools(teams, inventory, names, options) {
+  const planned = affordableTeams(teams, inventory, names, { ...options, characters: true }, MAX_ACQUISITIONS);
+  const standard = [];
+  const recommendations = [];
+  for (const team of planned) {
+    const { acquisition, ...build } = team;
+    if (!acquisition.constellations.length && !acquisition.weapons.length) standard.push(build);
+    if (options.characters || !acquisition.characters.length) recommendations.push(team);
+  }
+  return { standard, recommendations };
 }

@@ -120,7 +120,9 @@ button:hover{opacity:0.95}
 .best-team-row{border:1px solid var(--line);background:rgba(255,255,255,0.02);margin-bottom:8px}
 .best-team-row:hover{background:rgba(255,255,255,0.04)}
 
-#char-search{margin-bottom:8px}
+.roster-search{margin-bottom:8px;border-radius:6px;contain:paint}
+#char-search{display:block;appearance:none;color-scheme:dark}
+#char-search::placeholder{color:var(--muted)}
 
 .avatar-wrap{position:relative;display:inline-flex;flex-shrink:0}
 .cons-badge{position:absolute;right:-3px;bottom:-3px;background:#0b1220;border:1px solid rgba(255,209,102,0.5);color:#ffd166;font-size:9px;font-weight:700;padding:0 3px;border-radius:4px;line-height:1.4;pointer-events:none}
@@ -325,6 +327,8 @@ button,.nav-link,.filter-chip,.char,.tier-member,.team-row.clickable,.squad.clic
 
   .modal-dialog{margin:2vh auto 0;width:96vw;padding:12px}
   .two-col{grid-template-columns:1fr}
+  .filters-sheet .best-teams-toggle{display:grid;grid-template-columns:minmax(0,1fr)}
+  .filters-sheet .toggle-label{display:grid;grid-template-columns:6rem minmax(0,1fr)}
   .toggle-select{min-width:0;width:100%}
 }
 
@@ -758,6 +762,7 @@ body.sheet-open{overflow:hidden}
 #settings-card>[for="five-mode"]{grid-column:2;grid-row:3}
 #settings-card>#five-mode{grid-column:2;grid-row:4}
 #settings-card>.adv-filters{grid-column:1 / -1;grid-row:5;min-width:0}
+#settings-card:has(#recommendation-options[hidden]):has(#cons-mode[hidden])>.adv-filters{border:0;margin-top:0;padding-top:0}
 .recommendation-options{grid-column:1 / -1;grid-row:3;border:0;padding:0;margin:12px 0 0;min-width:0}
 .recommendation-options>legend{padding:0;color:var(--muted);font-size:12px}
 .recommendation-options .side-check{margin-top:6px}

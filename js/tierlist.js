@@ -1,4 +1,20 @@
+import { acquisitionTargets } from "./acquisitions.js";
+
 export const MIN_FLEX_TEAMS = 3;
+
+export function indexTierTeams(pools, displayMode, budget) {
+  const recommend = displayMode === "not-owned";
+  const byMember = new Map();
+  for (const team of recommend ? pools.recommendations : pools.standard) {
+    if (recommend && (!team.acquisition.cost || team.acquisition.cost > budget)) continue;
+    const keys = recommend ? acquisitionTargets(team.acquisition) : team.members;
+    for (const key of keys) {
+      if (!byMember.has(key)) byMember.set(key, []);
+      byMember.get(key).push(team);
+    }
+  }
+  return byMember;
+}
 
 function compatible(left, right) {
   return left.pairs.every(pair => !right.pairs.includes(pair));

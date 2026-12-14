@@ -6,10 +6,8 @@ import * as draft from './js/draft.js';
 import { groupKeys } from './js/store.js';
 import { openCharacterWindow } from './js/charwindow.js';
 import { openSheet } from './js/sheet.js';
-import { comparisonBaseline, buildDifferences } from './js/acquisitions.js';
-import { MIN_FLEX_TEAMS, flexibleTeams } from './js/tierlist.js';
-
-const MAX_ACQUISITIONS = 4;
+import { MAX_ACQUISITIONS, acquisitionTargets, comparisonBaseline, buildDifferences } from './js/acquisitions.js';
+import { MIN_FLEX_TEAMS, flexibleTeams, indexTierTeams } from './js/tierlist.js';
 
 let WEAPON_NAMES = {};
 let SET_NAMES = {};
@@ -175,10 +173,6 @@ function renderEmptyState(container, message){
   container.appendChild(box);
 }
 
-function acquisitionTargets(plan){
-  return [...new Set([...(plan?.characters || []), ...(plan?.constellations || []), ...(plan?.weapons || [])].map(item => item.char))];
-}
-
 function renderAcquisitions(plan){
   if(!plan || !plan.cost) return null;
   const box = createEl('div','acquisition-list');
@@ -315,7 +309,7 @@ function renderDpsComparison(team,owned){
 export async function start(ctx){
   detailOptions = ctx?.detailOptions || (() => ({}));
   const names = ctx && ctx.names;
-  let teams = (ctx && ctx.teams) || [];
+  let pools;
   let strictTeams = [];
   let baseTeams = [];
   if(!names){
@@ -331,9 +325,6 @@ export async function start(ctx){
     for(const [k,v] of Object.entries(ctx.refs.sets||{})) SET_NAMES[k] = v.name;
   }
 
-  let parsedTeams = [];
-  let teamsByMember = new Map();
-
   const toTeam = (t) => ({
     members: t.chars ? t.chars.slice() : [],
     dps: t.dps != null ? t.dps : 0,
@@ -346,38 +337,15 @@ export async function start(ctx){
     teamIndex: t.teamIndex, buildIndex: t.buildIndex,
   });
 
-  function rebuildTeams(list, strictList, baseList){
-    teams = list || [];
-    strictTeams = (strictList || list || []).map(toTeam);
-    baseTeams = (baseList || list || []).map(toTeam);
-    parsedTeams = teams.map(t => ({
-      members: t.chars
-        ? t.chars.slice()
-        : (t.display || []).map((d)=> d || d),
-      dps: t.dps != null ? t.dps : (t.DPS || 0),
-      build: t.build || null,
-      src: t.src || null,
-      origin: t.origin || null,
-      dpsWarning: !!t.dpsWarning,
-      incomplete: !!t.incomplete,
-      acquisition: t.acquisition,
-      comparison: t.comparison,
-      sims: t.sims || 0,
-      kqmCons: !!t.kqmCons,
-      kqmArt: !!t.kqmArt,
-      teamIndex: t.teamIndex,
-      buildIndex: t.buildIndex,
-    }));
-    teamsByMember = new Map();
-    for(const pt of parsedTeams){
-      for(const m of pt.members){
-        if(!m) continue;
-        if(!teamsByMember.has(m)) teamsByMember.set(m, []);
-        teamsByMember.get(m).push(pt);
-      }
-    }
+  function rebuildTeams(lists, strictList, baseList){
+    pools = {
+      standard: lists.standard.map(toTeam),
+      recommendations: lists.recommendations.map(toTeam),
+    };
+    strictTeams = strictList.map(toTeam);
+    baseTeams = baseList.map(toTeam);
   }
-  rebuildTeams(teams, (ctx && ctx.strictTeams), (ctx && ctx.baseTeams));
+  rebuildTeams(ctx.teams, ctx.strictTeams, ctx.baseTeams);
 
   const charactersDiv = document.getElementById('characters');
   const ownedFiltersHost = document.getElementById('owned-filters');
@@ -641,7 +609,7 @@ export async function start(ctx){
     const mode = budgetValue();
     const pred = makeFilterPredicate('main');
     const active = filterActive('main');
-    const base = computeSuggestions(parsedTeams, owned, mode);
+    const base = computeSuggestions(pools.recommendations, owned, mode);
     const suggestions = active
       ? base.map(item => {
           const missingAllMatch = (item.acquisition ? acquisitionTargets(item.acquisition) : item.missing).every(pred);
@@ -1021,25 +989,21 @@ export async function start(ctx){
     displayLabel.textContent = T('tier.show','Show: ');
     const displaySelect = createEl('select','side-input toggle-select');
     displaySelect.id = 'tier-display-mode';
-    displaySelect.dataset.default = 'not-owned';
-    const optNotOwned = createEl('option');
-    optNotOwned.value = 'not-owned';
-    optNotOwned.textContent = T('tier.notOwned','Not owned');
+    const optRecommendations = createEl('option');
+    optRecommendations.value = 'not-owned';
+    optRecommendations.textContent = T('nav.recommendations','Recommendations');
     const optAll = createEl('option');
     optAll.value = 'all';
     optAll.textContent = T('tier.allCharacters','All characters');
     const optOwned = createEl('option');
     optOwned.value = 'owned';
     optOwned.textContent = T('tier.ownedOnly','Owned only');
-    displaySelect.appendChild(optNotOwned);
+    displaySelect.appendChild(optRecommendations);
     displaySelect.appendChild(optAll);
     displaySelect.appendChild(optOwned);
-    const proposalOptions = ctx?.recommendationOptions?.();
-    const ownedSuggestions = proposalOptions?.constellations || proposalOptions?.weapons;
-    if(ownedSuggestions){ displaySelect.value = 'all'; displaySelect.dataset.default = 'all'; }
     try{
       const savedDisplayMode = localStorage.getItem('tierDisplayMode');
-      if(savedDisplayMode) displaySelect.value = savedDisplayMode;
+      if(['all','owned','not-owned'].includes(savedDisplayMode)) displaySelect.value = savedDisplayMode;
     }catch{}
 
     displaySelect.addEventListener('change', ()=>{
@@ -1084,13 +1048,15 @@ export async function start(ctx){
     const sortMode = select.value || 'best';
     const displayMode = displaySelect.value || 'not-owned';
     const pred = makeFilterPredicate('main');
-    const tierData = buildTierlist(names, teamsByMember, owned, MAX_ACQUISITIONS, sortMode, displayMode).filter(item=> pred(item.name));
+    const teamsByMember = indexTierTeams(pools, displayMode, budgetValue());
+    const tierData = buildTierlist(names, teamsByMember, owned, sortMode, displayMode).filter(item=> pred(item.name));
 
     const wrap = createEl('div');
     const area = createEl('div'); area.id = 'tierlist'; area.className = 'tier-grid';
     wrap.appendChild(area);
     content.appendChild(wrap);
     renderTierlist(tierData, owned);
+    document.dispatchEvent(new window.Event('girec:view-filters'));
   }
 
   function renderBestTeams(){
@@ -1306,7 +1272,7 @@ export async function start(ctx){
     if(deep && names[deep]){
       openCharacterWindow({
         chars: [deep],
-        teams: teamsByMember.get(deep) || [],
+        teams: pools.standard.filter(team => team.members.includes(deep)),
         names: NAMES,
         teamRow: (team)=> buildTeamRow(team, getOwned()),
       });
@@ -1370,7 +1336,6 @@ export async function start(ctx){
           bestTeamsChars.length = 0;
           localStorage.setItem('bestTeamsMode','all');
         }
-        if(view === '#tierlist') localStorage.setItem('tierDisplayMode','not-owned');
       }catch{}
     },
     refreshTeams(list, strictList, baseList){
@@ -1512,24 +1477,15 @@ function renderSuggestions(list, owned){
   paginate(container, list, SUGGESTION_PAGE, buildCard);
 }
 
-function buildTierlist(names, teamsByMember, ownedDisplaySet, mode=1, sortMode='best', displayMode='not-owned'){
+function buildTierlist(names, teamsByMember, ownedDisplaySet, sortMode, displayMode){
   const results = [];
   const unranked = [];
   const allKeys = Object.keys(names);
 
   for(const disp of allKeys){
     const isOwned = ownedDisplaySet && ownedDisplaySet.has(disp);
-    const candidates = [];
-    for(const s of (teamsByMember.get(disp) || [])){
-      const others = s.members.filter(m=>m!==disp);
-      let ownedCount = 0; for(const o of others) if(ownedDisplaySet.has(o)) ownedCount++;
-      const missingOthers = others.length - ownedCount;
-      const totalMissing = s.acquisition ? s.acquisition.cost : (isOwned ? missingOthers : (1 + missingOthers));
-      if(totalMissing <= mode){
-        candidates.push({ ...s, ownedCount });
-      }
-    }
-    candidates.sort((a,b)=> b.dps - a.dps);
+    const candidates = teamsByMember.get(disp) || [];
+    if(displayMode === 'not-owned' && !candidates.length) continue;
 
     let showteams = candidates;
     let score = candidates[0]?.dps || 0;
@@ -1577,7 +1533,6 @@ function buildTierlist(names, teamsByMember, ownedDisplaySet, mode=1, sortMode='
   }
   for(; pos<N; pos++){ const r = results[pos]; tiered.push({name: r.name, score: r.score, teams: r.teams, tier: tiers[k-1], isOwned: r.isOwned}); }
   const visible = tiered.concat(unranked);
-  if(displayMode === 'not-owned') return visible.filter(item=> !item.isOwned);
   if(displayMode === 'owned') return visible.filter(item=> item.isOwned);
   return visible;
 }
