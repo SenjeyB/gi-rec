@@ -1,5 +1,5 @@
 import { t, lang } from './js/i18n.js';
-import { charLabel, weaponLabel, setLabel, statLabel } from './js/labels.js';
+import { charLabel, matchesCharacter, weaponLabel, setLabel, statLabel } from './js/labels.js';
 import { toggleDetail, sourceLink, markDpsWarning } from './js/teamdetail.js';
 import { copiesNeeded, subtractCopies, haveCopies, hasCompleteEquipment, charactersInDb, builderExamples, meta as dbMeta } from './js/db.js';
 import * as draft from './js/draft.js';
@@ -484,8 +484,7 @@ export async function start(ctx){
     const inDb = charactersInDb();
     for(const key of sortedCharKeys()){
       const label = charLabel(key);
-      const english = (names[key] && names[key].name) || key;
-      if(q && !label.toLowerCase().includes(q) && !english.toLowerCase().includes(q)) continue;
+      if(!matchesCharacter(key, q)) continue;
       if(!pred(key)) continue;
       const on = draft.has(key);
       const chip = createEl('div','char' + (on ? ' selected' : ''));
@@ -1147,9 +1146,9 @@ export async function start(ctx){
       results.innerHTML = '';
       const q = input.value.trim().toLowerCase();
       if(!q) return;
-      const hits = sortedCharKeys().filter(k => inDb.has(k) && !bestTeamsChars.includes(k) && (
-        charLabel(k).toLowerCase().includes(q) || ((names[k] || {}).name || k).toLowerCase().includes(q)
-      )).slice(0, 8);
+      const hits = sortedCharKeys().filter(k =>
+        inDb.has(k) && !bestTeamsChars.includes(k) && matchesCharacter(k, q)
+      ).slice(0, 8);
       for(const key of hits){
         const b = createEl('button','char-filter-hit');
         b.type = 'button';

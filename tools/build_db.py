@@ -64,6 +64,17 @@ RU_SET_FALLBACKS = {
     "heartofthefurnace": "Сердце горна",
     "scarletproof": "Багряное доказательство",
 }
+CATALOG_FALLBACKS = {
+    "weapon": {
+        "15517": {"rank": 5, "type": "WEAPON_BOW", "icon": "UI_EquipIcon_Bow_Ullr",
+                  "en": "Silverdawn", "ru": "Серебряный рассвет"},
+        "12517": {"rank": 5, "type": "WEAPON_CLAYMORE", "icon": "UI_EquipIcon_Claymore_Anchor",
+                  "en": "Torrents of Spring", "ru": "Вешнее половодье"},
+    },
+    "reliquary": {
+        "15049": {"icon": "UI_RelicIcon_15049_4", "en": "Epochal Advent", "ru": "Эпохальное пришествие"},
+    },
+}
 IN_CI = os.environ.get("GITHUB_ACTIONS") == "true"
 
 
@@ -298,6 +309,11 @@ def audit_community_sim(sim: dict) -> dict:
     supported = legacy or kqm_47a6 or sim.get("simVersion") in {"0d2fce5ef2d2aa7a254ad023c85c6250544ec9ff", "498f60f0071dfb7c2efea9771a2c440cbcc797b1"}
     config = sim.get("config") or ""
     members = sim.get("team") or []
+    kqmsim = sim.get("engine") == "kqmsim"
+    danica_c1 = (sim.get("engine") == "soldanto" and len(members) == 4
+                 and any(m["name"] == "danica" and m.get("cons", 0) >= 1 for m in members)
+                 and all((m.get("mods") or {}).get("atk") == 400
+                         for m in members if m["name"] != "danica"))
     remaining, sources = {}, {}
 
     def original(member):
@@ -322,7 +338,7 @@ def audit_community_sim(sim: dict) -> dict:
         remaining[member["name"]] = dict(member.get("mods") or {})
         sources[member["name"]] = []
         proxy = original(member)
-        if ((legacy or kqm_47a6) and member["name"] in ("vesna", "odette") and proxy["weapon"] == "ironsting"
+        if ((legacy or kqm_47a6 or kqmsim) and member["name"] in ("vesna", "odette") and proxy["weapon"] == "ironsting"
                 and proxy["refine"] == 5 and close(member.get("mods", {}).get("atk%", 0), 0.32)
                 and member.get("mods", {}).get("em", 0) >= 135
                 and re.search(rf"{member['name']}\s+add\s+stats[^\n]*крафт\s*[рr]\s*5", config, re.I)):
@@ -339,16 +355,23 @@ def audit_community_sim(sim: dict) -> dict:
                 and re.search(r'linnea\s+add\s+weapon[^\n]*#\s*new bp bow', config, re.I)):
             replace_weapon(member, "jadevista", 1)
             allocate(member, "jadevista", {"em": 128, "cr": -0.036})
-        if (kqm_47a6 and member["name"] == "odette" and proxy == {"weapon": "lionsroar", "refine": 1}
-                and re.search(r"odette\s+add\s+stats[^\n]*новая ветвь\s*[рr]\s*1", config, re.I)):
-            bonus = {"atk%": -0.233, "stellar-swirl%": 0.24, "cd": 0.551}
-            if all(close(member["mods"].get(stat, 0), value) for stat, value in bonus.items()):
-                replace_weapon(member, "newbough", 1)
-                allocate(member, "newbough", bonus)
-        if (supported and member["name"] == "odette" and proxy["weapon"] == "lionsroar"
-                and re.search(r"odette\s+add\s+stats[^\n]*ивент\s*[рr]\s*5", config, re.I)):
-            em = member.get("mods", {}).get("em", 0)
-            if any(close(em, n) for n in (204, 208, 309)):
+        if member["name"] == "odette" and proxy["weapon"] in ("lionsroar", "exaiphanesblade"):
+            mods = member.get("mods") or {}
+            if ((kqm_47a6 or kqmsim) and proxy == {"weapon": "lionsroar", "refine": 1}
+                    and re.search(r"odette\s+add\s+stats[^\n]*\bветвь\b", config, re.I)):
+                for reaction in ("stellar-swirl%", "stellar-conduct%"):
+                    bonus = {"atk%": -0.233, reaction: 0.24, "cd": 0.551}
+                    if all(close(mods.get(stat, 0), value) for stat, value in bonus.items()):
+                        replace_weapon(member, "newbough", 1)
+                        allocate(member, "newbough", bonus)
+                        break
+            em = mods.get("em", 0)
+            event_r5 = re.search(r"odette\s+add\s+stats[^\n]*ивент\s*[рr]\s*5", config, re.I)
+            event_proxy = proxy["weapon"] == "lionsroar" or (
+                kqmsim and proxy["refine"] == 5 and close(em, 208))
+            labeled = (supported or kqmsim) and event_r5 and any(close(em, n) for n in (204, 208, 309))
+            two_stacks = kqmsim and proxy["weapon"] == "lionsroar" and close(em, 208) and set(mods) == {"em"}
+            if (event_proxy and labeled) or two_stacks:
                 replace_weapon(member, "silverlight", 5)
                 allocate(member, "silverlight", {"em": 204 if close(em, 204) else 208})
 
@@ -367,6 +390,8 @@ def audit_community_sim(sim: dict) -> dict:
 
     for member in members:
         unknown = {stat: value for stat, value in remaining[member["name"]].items() if abs(value) > 0.001}
+        if danica_c1 and member["name"] != "danica":
+            unknown.pop("atk")
         if (kqm_47a6 and member["name"] == "albedo" and close(unknown.get("geo%", 0), 0.125)
                 and re.search(r"albedo\s+add\s+stats\s+geo%=0\.125;\s*#albedo A1\b", config)):
             unknown.pop("geo%")
@@ -483,6 +508,10 @@ def fetch_all_sims(alias: Optional[Dict[str, str]] = None, pause: float = 0.12) 
 @lru_cache(maxsize=None)
 def game_catalog(kind: str):
     localized = {lang: fetch_json(f"{YATTA_BASE}/{lang}/{kind}")["data"]["items"] for lang in LANGS}
+    for item_id, item in CATALOG_FALLBACKS.get(kind, {}).items():
+        fields = {k: v for k, v in item.items() if k not in LANGS}
+        for lang in LANGS:
+            localized[lang].setdefault(item_id, {"id": int(item_id), **fields, "name": item[lang]})
     english = {}
     for item_id in sorted(set().union(*(items.keys() for items in localized.values()))):
         primary = localized["en"].get(item_id) or {}
@@ -649,6 +678,8 @@ def build_char_index(names: Dict[str, dict], alias: Dict[str, str]) -> Dict[str,
             idx.setdefault(canon, short)
     # Итто: в names.json имя сокращено ("Itto"), канон — aratakiitto
     idx.setdefault("aratakiitto", "itto")
+    if "anastasya" in names:
+        idx.setdefault("tsaritsa", "anastasya")
     # Путешественник: API отдаёт оба пола, в names.json обычно только lumine*.
     # GOOD-экспорты пишут его как TravelerAnemo и т.п.
     for k in list(idx):

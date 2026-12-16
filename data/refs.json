@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-14T14:08:27Z",
+ "generated": "2026-12-16T11:46:09Z",
  "weapons": {
   "absolution": {
    "gameId": 11515,
@@ -1087,6 +1087,13 @@
    "type": "bow",
    "icon": "UI_EquipIcon_Bow_Arjuna"
   },
+  "silverdawn": {
+   "gameId": 15517,
+   "name": "Silverdawn",
+   "rarity": 5,
+   "type": "bow",
+   "icon": "UI_EquipIcon_Bow_Ullr"
+  },
   "silverlight": {
    "gameId": 11438,
    "name": "Silver Light",
@@ -1366,6 +1373,13 @@
    "rarity": 5,
    "type": "catalyst",
    "icon": "UI_EquipIcon_Catalyst_Iudex"
+  },
+  "torrentsofspring": {
+   "gameId": 12517,
+   "name": "Torrents of Spring",
+   "rarity": 5,
+   "type": "claymore",
+   "icon": "UI_EquipIcon_Claymore_Anchor"
   },
   "toukaboushigure": {
    "gameId": 11422,
@@ -1907,7 +1921,7 @@
    "rarity": 5,
    "type": "bow",
    "icon": "UI_EquipIcon_Bow_Ullr",
-   "inDb": false
+   "inDb": true
   },
   "silvershowerheartstrings": {
    "gameId": 15513,
@@ -2083,7 +2097,7 @@
    "rarity": 5,
    "type": "claymore",
    "icon": "UI_EquipIcon_Claymore_Anchor",
-   "inDb": false
+   "inDb": true
   },
   "tulaytullahsremembrance": {
    "gameId": 14512,
@@ -2338,6 +2352,10 @@
   "maidenbeloved": {
    "name": "Maiden Beloved",
    "icon": "UI_RelicIcon_14004_4"
+  },
+  "epochaladvent": {
+   "name": "Epochal Advent",
+   "icon": "UI_RelicIcon_15049_4"
   }
  },
  "charAliases": {
@@ -2371,6 +2389,7 @@
   "travelergeo": "luminegeo",
   "travelerhydro": "luminehydro",
   "travelerpyro": "luminepyro",
+  "tsaritsa": "anastasya",
   "yumemizukimizuki": "mizuki"
  }
 }

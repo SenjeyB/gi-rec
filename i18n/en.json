@@ -361,6 +361,7 @@
     "cryoPct": "Cryo DMG",
     "anemoPct": "Anemo DMG",
     "stellar-swirlPct": "Stellar Glimmer reaction DMG",
+    "stellar-conductPct": "Stellar-Conduct DMG",
     "geoPct": "Geo DMG",
     "dendroPct": "Dendro DMG"
   },

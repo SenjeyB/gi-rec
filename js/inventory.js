@@ -1,6 +1,6 @@
 import * as store from "./store.js";
 import { t, onChange as onLangChange } from "./i18n.js";
-import { charLabel, weaponLabel } from "./labels.js";
+import { charLabel, matchesCharacter, weaponLabel } from "./labels.js";
 import { openSheet } from "./sheet.js";
 
 const ELEMENTS = ["pyro", "hydro", "anemo", "electro", "dendro", "cryo", "geo"];
@@ -128,7 +128,7 @@ function characterList() {
       if (ui.charRarity === 4 && five) return false;
       if (ui.charElement && e.element !== ui.charElement) return false;
       if (ui.charWeapon && e.weapon !== ui.charWeapon) return false;
-      return matches(q, charLabel(k), e.name, k);
+      return matchesCharacter(k, q);
     })
     .sort((a, b) => {
       const sa = (names[a].stars || 0) >= 3 ? 1 : 0;

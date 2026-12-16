@@ -437,7 +437,7 @@ async function boot() {
   refs = db.references();
   console.info(`gi-rec: база от ${info.generated} — ${info.teams} отрядов, ${info.builds} сборок`);
 
-  await labels.init(names);
+  await labels.init(names, aliases);
   updateKeywords();
   i18n.addLoader(labels.load);
   store.init(names);

@@ -4,6 +4,7 @@ import { siteURL } from "./paths.js";
 const EMPTY = { chars: {}, weapons: {}, sets: {} };
 const cache = new Map();
 let keyByDisplay = {};
+const searchTerms = new Map();
 
 export async function load(code) {
   if (cache.has(code)) return cache.get(code);
@@ -21,11 +22,14 @@ export async function load(code) {
 
 const current = () => cache.get(lang()) || EMPTY;
 
-export async function init(names) {
+export async function init(names, aliases = {}) {
+  searchTerms.clear();
   keyByDisplay = {};
   for (const [key, entry] of Object.entries(names || {})) {
     const disp = (entry && entry.name) || key;
     if (!(disp in keyByDisplay)) keyByDisplay[disp] = key;
+    const terms = [key, disp, entry?.nameRu, ...(aliases.en?.[key] || []), ...(aliases.ru?.[key] || [])];
+    searchTerms.set(key, terms.filter(Boolean).map(s => s.toLowerCase()));
   }
   await load(lang());
 }
@@ -35,6 +39,11 @@ export function charLabel(keyOrDisplay) {
   const { chars } = current();
   const key = chars[keyOrDisplay] ? keyOrDisplay : keyByDisplay[keyOrDisplay];
   return (key && chars[key]) || keyOrDisplay;
+}
+
+export function matchesCharacter(key, query) {
+  return !query || charLabel(key).toLowerCase().includes(query)
+    || searchTerms.get(key)?.some(term => term.includes(query)) || false;
 }
 
 export function weaponLabel(key) {

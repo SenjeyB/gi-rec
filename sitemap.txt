@@ -17,6 +17,8 @@ https://senjeyb.github.io/gi-rec/en/characters/alyosha/
 https://senjeyb.github.io/gi-rec/ru/characters/alyosha/
 https://senjeyb.github.io/gi-rec/en/characters/amber/
 https://senjeyb.github.io/gi-rec/ru/characters/amber/
+https://senjeyb.github.io/gi-rec/en/characters/anastasya/
+https://senjeyb.github.io/gi-rec/ru/characters/anastasya/
 https://senjeyb.github.io/gi-rec/en/characters/arlecchino/
 https://senjeyb.github.io/gi-rec/ru/characters/arlecchino/
 https://senjeyb.github.io/gi-rec/en/characters/ayaka/
@@ -55,6 +57,8 @@ https://senjeyb.github.io/gi-rec/en/characters/cyno/
 https://senjeyb.github.io/gi-rec/ru/characters/cyno/
 https://senjeyb.github.io/gi-rec/en/characters/dahlia/
 https://senjeyb.github.io/gi-rec/ru/characters/dahlia/
+https://senjeyb.github.io/gi-rec/en/characters/danica/
+https://senjeyb.github.io/gi-rec/ru/characters/danica/
 https://senjeyb.github.io/gi-rec/en/characters/dehya/
 https://senjeyb.github.io/gi-rec/ru/characters/dehya/
 https://senjeyb.github.io/gi-rec/en/characters/diluc/

@@ -1,5 +1,6 @@
 {
  "en": {
+  "anastasya": ["Tsaritsa", "Anastaya"],
   "valeriy": ["Valery", "Valera"],
   "arlecchino": ["Arle", "The Knave"],
   "ayaka": ["Ayaka"],
@@ -23,6 +24,7 @@
   "zhongli": ["Zhong Li", "Rex Lapis", "Morax"]
  },
  "ru": {
+  "anastasya": ["Царица"],
   "valeriy": ["Валера"],
   "alhaitham": ["Альхайтам", "Аль-Хайтам"],
   "arlecchino": ["Арле"],

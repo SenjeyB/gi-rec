@@ -108,7 +108,7 @@ def workbook_variants(path, simulations, names, sheet_names=None, excluded=()):
         for label in (key, entry.get("name"), entry.get("nameRu"), localized.get(key)):
             if label:
                 aliases[label_key(label)] = key
-    aliases.update({"алеша": "alyosha", "криогг": "luminecryo"})
+    aliases.update({"алеша": "alyosha", "криогг": "luminecryo", "чичи": "qiqi"})
     pattern = re.compile(r"(.+?)\s+[cс]\s*([0-6])\s+(\d+(?:[.,]\d+)?)\s*([кk]?)", re.I)
     variants = []
     for sheet, cells in workbook_cells(path, sheet_names):
@@ -275,7 +275,7 @@ def normalize_result(result, names, url=None):
                 raise ValueError(f"Config/result stat mismatch for {key}: {stat}")
         if any(abs(v) > 0.005 for v in (member.get("stats") or [])[len(STAT_ORDER):]):
             raise ValueError(f"Unsupported result stat for {key}")
-        if any(stat not in STAT_ORDER and stat != "stellar-swirl%" for stat in slot["sum"]):
+        if any(stat not in STAT_ORDER and stat not in ("stellar-swirl%", "stellar-conduct%") for stat in slot["sum"]):
             raise ValueError(f"Unknown stat for {key}")
         subs = {s: _rolls(s, v) for s, v in slot["subs"].items()}
         total = None
