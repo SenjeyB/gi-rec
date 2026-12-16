@@ -1,23 +1,23 @@
 {
- "generated": "2026-12-14T14:15:10Z",
+ "generated": "2026-12-16T11:50:14Z",
  "abyss": {
-  "start": "2026-11-16",
-  "end": "2026-12-15",
+  "start": "2026-12-16",
+  "end": "2027-01-15",
   "floor": 12,
-  "source": "https://genshin-impact.fandom.com/wiki/Spiral_Abyss/Floors/2026-11-16",
+  "source": "https://genshin-impact.fandom.com/wiki/Spiral_Abyss/Floors/2026-12-16",
   "disorder": {
    "all": [],
    "first": [
     {
-     "en": "Lunar-Crystallize DMG is increased by 75%.",
-     "ru": "Урон от реакции Лунный кристалл увеличен на 75%.",
-     "src": "game"
+     "en": "Characters' Stellar Glimmer DMG increased by 75%.",
+     "ru": "Characters' Stellar Glimmer DMG increased by 75%.",
+     "src": "pattern"
     }
    ],
    "second": [
     {
-     "en": "All party members have their Elemental Mastery increased by 200.",
-     "ru": "Мастерство стихий всех членов отряда увеличено на 200 ед.",
+     "en": "Anemo DMG dealt by the active character is increased by 75%.",
+     "ru": "Анемо урон, наносимый активным персонажем, увеличивается на 75%.",
      "src": "game"
     }
    ]
@@ -29,7 +29,7 @@
     "first": [
      [
       {
-       "id": "battle-hardened-prism-slime",
+       "id": "chimeric-winged-lion",
        "count": 1
       }
      ]
@@ -37,7 +37,7 @@
     "second": [
      [
       {
-       "id": "wavebinder",
+       "id": "the-open-eyed",
        "count": 1
       }
      ]
@@ -49,7 +49,7 @@
     "first": [
      [
       {
-       "id": "frostnight-herra",
+       "id": "immortal-construct",
        "count": 1
       }
      ]
@@ -57,7 +57,7 @@
     "second": [
      [
       {
-       "id": "guardian-blade-of-drifting-snow",
+       "id": "battle-hardened-glacial-wolf",
        "count": 1
       }
      ]
@@ -69,7 +69,7 @@
     "first": [
      [
       {
-       "id": "radiant-moongecko",
+       "id": "battle-hardened-chimeric-volkodlak-archer",
        "count": 1
       }
      ]
@@ -77,7 +77,7 @@
     "second": [
      [
       {
-       "id": "perpetual-mechanical-array",
+       "id": "primo-geovishap-cryo",
        "count": 1
       }
      ]
@@ -827,34 +827,229 @@
   }
  },
  "enemies": {
-  "battle-hardened-prism-slime": {
-   "en": "Battle-Hardened Prism Slime",
-   "ru": "Призматический слайм",
-   "legend": true,
+  "chimeric-winged-lion": {
+   "en": "Chimeric Winged Lion",
+   "ru": "Крылатая химера-лев",
+   "legend": false,
    "res": {
-    "pyro": 55,
-    "hydro": 55,
-    "dendro": 55,
-    "electro": 55,
-    "anemo": 55,
-    "cryo": 55,
-    "geo": 55,
-    "phys": 55
+    "electro": 50,
+    "anemo": 50
    },
    "resStates": [
     {
      "label": {
-      "en": "Light-Gathering and Paralyzed",
-      "ru": "Light-Gathering and Paralyzed"
+      "en": "Paralyzed",
+      "ru": "Парализован"
      },
      "res": {
-      "all": -20,
+      "all": -60,
+      "diff": {
+       "electro": -20,
+       "anemo": -20
+      }
+     }
+    },
+    {
+     "label": {
+      "en": "Beginning of Fight",
+      "ru": "В начале боя"
+     },
+     "res": {
+      "all": 210,
+      "diff": {
+       "electro": 250,
+       "anemo": 250
+      }
+     }
+    }
+   ],
+   "tip": {
+    "en": "The Chimeric Winged Lion will oscillate between two enhanced states: \"Thundercall\" and \"Galeforce.\"\nWhen it is in the Thundercall state, it will become weakened when its Elemental Ward is broken. Additionally, any attempts by it to spread its thunder blades can be disrupted by the Stellar Glimmer reaction.\nWhen it is in the Galeforce state, it will attempt to absorb any Anemo Orbs that are on the field to charge its attack. At this time, destroying the orbs or using the Stellar Glimmer reaction can stop its charging and weaken it.",
+    "ru": "Крылатая химера-лев переключается между двумя усиленными состояниями: Глас грома и Повелитель ветра.\nВ состоянии Глас грома разрушение его Электро барьера ослабляет противника. Кроме того, его попытку произвести расходящиеся атаки громовым мечом можно прервать реакцией Звёздного блеска...\nВ состоянии Повелитель ветра он пытается поглотить Анемо сферы на поле боя, чтобы зарядить свою атаку. В это время уничтожайте сферы или используйте реакцию Звёздного блеска, чтобы остановить зарядку и ослабить его."
+   },
+   "icon": "enemies/chimeric-winged-lion.png"
+  },
+  "the-open-eyed": {
+   "en": "The Open-Eyed",
+   "ru": "The Open-Eyed",
+   "legend": false,
+   "res": {},
+   "resStates": [
+    {
+     "label": {
+      "en": "Inert Elemental Star",
+      "ru": "Inert Elemental Star"
+     },
+     "res": {
+      "all": 80,
       "diff": {}
      }
     }
    ],
    "tip": null,
-   "icon": "enemies/battle-hardened-prism-slime.png"
+   "icon": "enemies/the-open-eyed.png"
+  },
+  "immortal-construct": {
+   "en": "Immortal Construct",
+   "ru": "Бессмертный конструкт",
+   "legend": false,
+   "res": {
+    "pyro": 50
+   },
+   "resStates": [
+    {
+     "label": {
+      "en": "Opening",
+      "ru": "Opening"
+     },
+     "res": {
+      "all": 210,
+      "diff": {
+       "pyro": 250
+      }
+     }
+    },
+    {
+     "label": {
+      "en": "Staggered",
+      "ru": "Staggered"
+     },
+     "res": {
+      "all": -40,
+      "diff": {
+       "pyro": 0
+      }
+     }
+    }
+   ],
+   "tip": {
+    "en": "A nigh-immortal life form created through bio-alchemy. The Immortal Construct burns its life to enter the \"Lifeflare\" state, in which it gains several HP shields at one time. Any DMG dealt by it while in this state will restore its HP.\nWhen the number of HP-restoring shields goes below a certain number or after Lifeflare lasts for a set time, the Immortal Construct will attempt to unleash \"Scorching Radiance.\" To stop it, you must {hl}break all of its HP shields{/hl}.\nThe Immortal Construct will be unable to recover any HP when affected by Stellar Glimmer reactions, no matter what it does...",
+    "ru": "Практически бессмертная форма жизни, созданная с помощью биоалхимии. Бессмертный конструкт, сжигая собственную жизненную силу, входит в состояние Вспышка жизни, в котором получает несколько щитов HP одновременно. Наносимый им при этом урон восстанавливает его HP.\nКогда количество восстанавливающих HP щитов падает ниже определённого значения или через некоторое время действия Вспышки жизни Бессмертный конструкт попытается применить Палящее сияние. Чтобы остановить его, нужно {hl}разбить все его щиты HP{/hl}.\nПод воздействием реакций Звёздного блеска все попытки Бессмертного конструкта восстановиться будут тщетными..."
+   },
+   "icon": "enemies/immortal-construct.png"
+  },
+  "battle-hardened-glacial-wolf": {
+   "en": "Battle-Hardened Glacial Wolf",
+   "ru": "Тоскующий по родине волк-одиночка",
+   "legend": true,
+   "res": {
+    "anemo": 50
+   },
+   "resStates": [
+    {
+     "label": {
+      "en": "Beginning of Fight/With Ancestral Spirit",
+      "ru": "Beginning of Fight/With Ancestral Spirit"
+     },
+     "res": {
+      "all": 110,
+      "diff": {
+       "anemo": 150
+      }
+     }
+    },
+    {
+     "label": {
+      "en": "Paralyzed",
+      "ru": "Парализован"
+     },
+     "res": {
+      "all": -60,
+      "diff": {
+       "anemo": -20
+      }
+     }
+    }
+   ],
+   "tip": null,
+   "icon": "enemies/battle-hardened-glacial-wolf.png"
+  },
+  "battle-hardened-chimeric-volkodlak-archer": {
+   "en": "Battle-Hardened Chimeric Volkodlak Archer",
+   "ru": "Ловчий воющих волков",
+   "legend": true,
+   "res": {
+    "pyro": -20,
+    "dendro": 40,
+    "cryo": 40,
+    "geo": 40
+   },
+   "resStates": [
+    {
+     "label": {
+      "en": "Stunned",
+      "ru": "Оглушён"
+     },
+     "res": {
+      "all": -40,
+      "diff": {
+       "pyro": -70,
+       "dendro": -10,
+       "cryo": -10,
+       "geo": -10
+      }
+     }
+    },
+    {
+     "label": {
+      "en": "During Arrow Shower",
+      "ru": "During Arrow Shower"
+     },
+     "res": {
+      "all": 160,
+      "diff": {
+       "pyro": 130,
+       "dendro": 190,
+       "cryo": 190,
+       "geo": 190
+      }
+     }
+    }
+   ],
+   "tip": null,
+   "icon": "enemies/battle-hardened-chimeric-volkodlak-archer.png"
+  },
+  "primo-geovishap-cryo": {
+   "en": "Primo Geovishap (Cryo)",
+   "ru": "Древний геовишап",
+   "legend": false,
+   "res": {
+    "geo": 50,
+    "phys": 30
+   },
+   "resStates": [
+    {
+     "label": {
+      "en": "Countered (Lasts 5s)",
+      "ru": "Countered (Lasts 5s)"
+     },
+     "res": {
+      "all": -40,
+      "diff": {
+       "geo": 0,
+       "phys": -20
+      }
+     }
+    },
+    {
+     "label": {
+      "en": "Beginning of Fight",
+      "ru": "В начале боя"
+     },
+     "res": {
+      "all": 210,
+      "diff": {
+       "geo": 250,
+       "phys": 230
+      }
+     }
+    }
+   ],
+   "tip": {
+    "en": "A Primo Geovishap awoken from a centuries-long slumber that can absorb different kinds of elemental power to unleash a Primordial Shower infused with Hydro, Pyro, Cryo, or Electro. If this attack hits a character protected by a {hl}shield{/hl}, the Primo Geovishap will take some DMG in return. If {hl}the shield's elemental type is Geo{/hl} or it {hl}matches that of the Primordial Shower{/hl}, the amount of reflected DMG will be increased...",
+    "ru": "Древний геовишап очнулся от многовекового сна. Он может поглощать разные типы элементальной энергии и обрушивать атаку Первобытный поток, заряженную элементами Гидро, Пиро, Крио или Электро. Если эта атака попадёт по персонажу, защищённому {hl}щитом{/hl}, древний геовишап получит некоторый урон. Нанесённый урон увеличится, если элементальным типом щита окажется элемент {hl}Гео{/hl} или если он {hl}соответствует элементу Первобытного потока{/hl}..."
+   },
+   "icon": "enemies/primo-geovishap-cryo.png"
   },
   "wavebinder": {
    "en": "Wavebinder",
@@ -870,120 +1065,6 @@
     "ru": "Чрезвычайно сильное чудовище.\nПериодически оно пьёт горячий напиток, чтобы пополнить свой показатель Храбрости. Когда показатель Храбрости достигает максимума, оно переходит в состояние Отваги: его атаки становятся ещё более яростными, а {hl}сопротивление всем элементам и физ. сопротивление значительно повышаются{/hl}. Когда чудовище пребывает в этом состоянии, Храбрость непрерывно расходуется. Когда её запас иссякнет, чудовище выйдет из этого состояния.\nПолучение {hl}Электро урона или Электро урона, который считается уроном соответствующей реакции Звёздного блеска{/hl} снижает накопленную им Храбрость или заставляет быстрее покинуть состояние Отваги.\nКроме того, похоже, воздействие реакции Звёздного блеска мешает ему пить горячие напитки..."
    },
    "icon": "enemies/wavebinder.png"
-  },
-  "frostnight-herra": {
-   "en": "Frostnight Herra",
-   "ru": "Повелитель морозной ночи",
-   "legend": false,
-   "res": {},
-   "resStates": [
-    {
-     "label": {
-      "en": "Gloomveiled",
-      "ru": "Gloomveiled"
-     },
-     "res": {
-      "all": 130,
-      "diff": {}
-     }
-    },
-    {
-     "label": {
-      "en": "Beginning of Fight",
-      "ru": "В начале боя"
-     },
-     "res": {
-      "all": 210,
-      "diff": {}
-     }
-    }
-   ],
-   "tip": {
-    "en": "An entity deeply affected by the power of the moon, and one of the most exceptional of all the scions. After it changes its form to enter a Gloomveiled state during combat, deal DMG to it to bathe it in light. This will force it to exit this Gloomveiled state and {hl}change its Elemental Type to the element whose DMG it received the most during the time it was Gloomveiled{/hl}. If this was Lunar Reaction DMG, it will change its Elemental Type to Elementless.",
-    "ru": "Самое исключительное создание из Потомков морозной ночи, глубоко подверженное влиянию силы луны. После того как оно изменит форму и войдёт в состояние Вуали мрака, нанесите ему урон, чтобы окутать его светом и заставить выйти из этого состояния. Выходя из состояния Вуали мрака, оно {hl}меняет тип своего элемента на тот, которым ему был нанесён наибольший урон во время действия Вуали мрака{/hl}. Если это были Лунные реакции, то оно утратит тип элемента."
-   },
-   "icon": "enemies/frostnight-herra.png"
-  },
-  "guardian-blade-of-drifting-snow": {
-   "en": "Guardian Blade of Drifting Snow",
-   "ru": "Разящая вьюга",
-   "legend": false,
-   "res": {
-    "cryo": 50
-   },
-   "resStates": [
-    {
-     "label": {
-      "en": "Stunned",
-      "ru": "Оглушён"
-     },
-     "res": {
-      "all": -40,
-      "diff": {
-       "cryo": 0
-      }
-     }
-    }
-   ],
-   "tip": {
-    "en": "When the Guardian Blade of Drifting Snow's HP falls below a certain level, it will ensconce itself in an ice coffin and periodically deal AoE Cryo DMG to nearby opponents.\nIce coffins can become fragile from {hl}Stellar Glimmer reactions{/hl}. When this happens, they are especially vulnerable to Electro and Anemo attacks.\nIf the ice coffin hasn't taken damage, she will recover some HP and forge an ice blade to counterattack. However, if the ice coffin has taken damage, she becomes weakened for some time...",
-    "ru": "Когда HP Разящей вьюги опускается ниже определённого значения, она заключает себя в ледяной гроб и периодически наносит Крио урон по площади врагам поблизости.\nЛедяной гроб можно ослабить {hl}реакциями Звёздного блеска{/hl}, после чего его будет легче разрушить Электро или Анемо атаками.\nЕсли ледяной гроб остался цел, она восстанавливает часть HP, создаёт ледяной клинок и наносит ответный удар. Но если ледяной гроб удалось разбить, Разящая вьюга на некоторое время ослабнет."
-   },
-   "icon": "enemies/guardian-blade-of-drifting-snow.png"
-  },
-  "radiant-moongecko": {
-   "en": "Radiant Moongecko",
-   "ru": "Лучезарный лунный геккон",
-   "legend": false,
-   "res": {
-    "geo": 70
-   },
-   "resStates": [
-    {
-     "label": {
-      "en": "Dull Carapace",
-      "ru": "Dull Carapace"
-     },
-     "res": {
-      "all": 10,
-      "diff": {
-       "geo": 70
-      }
-     }
-    }
-   ],
-   "tip": {
-    "en": "A highly unique species among Radiant creatures, it can trap its enemies in a Radiant Cocoon during combat. Quickly {hl}heal your HP to its maximum{/hl} to escape from a Radiant Cocoon. Doing so will also reduce its Geo RES.\nWhen it prepares to unleash Voidstep Reverberation, {hl}destroy the Moonstone Anchor it leaves behind{/hl} to terminate the preparation of this Skill and deal massive DMG to it.",
-    "ru": "Особенный вид лучезарных зверей. В бою способен захватывать врагов в сияющий кокон. Быстро {hl}восстановите ваше HP лечением до максимума{/hl}, чтобы вырваться из сияющего кокона и тем самым понизить его Гео сопротивление.\nКогда он готовится применить Шаг в пустоту, {hl}уничтожьте оставленный им якорный лунный камень{/hl}, чтобы прервать подготовку навыка и нанести значительный урон."
-   },
-   "icon": "enemies/radiant-moongecko.png"
-  },
-  "perpetual-mechanical-array": {
-   "en": "Perpetual Mechanical Array",
-   "ru": "Бесконечный механический массив",
-   "legend": false,
-   "res": {
-    "phys": 70
-   },
-   "resStates": [
-    {
-     "label": {
-      "en": "Paralyzed",
-      "ru": "Парализован"
-     },
-     "res": {
-      "all": -40,
-      "diff": {
-       "phys": 20
-      }
-     }
-    }
-   ],
-   "tip": {
-    "en": "A mysterious ruin machine that can reconfigure itself into various forms. In battle, the Perpetual Mechanical Array will enter the Absolute Defense state, in which it splits and summons several different kinds of Ruin Sentinels. After {hl}defeating the enhanced Ruin Sentinels{/hl}, Absolute Defense state will be removed and it will enter a weakened state.",
-    "ru": "Таинственный руинный механизм, который может изменять свою конфигурацию и принимать различные формы. В бою бесконечный механический массив входит в состояние Абсолютной защиты, в котором он разделяется и вызывает несколько различных видов Часовых руин. После {hl}победы над усиленными Часовыми руин{/hl}, состояние Абсолютной Защиты исчезнет, и он перейдёт в ослабленное состояние."
-   },
-   "icon": "enemies/perpetual-mechanical-array.png"
   },
   "emperor-of-fire-and-iron": {
    "en": "Emperor of Fire and Iron",
@@ -1023,6 +1104,33 @@
     "ru": "За бесчисленные годы этот Король бронекрабов разросся до невероятных размеров, превзойдя всех инородов Фонтмера. {hl}Двойной рог{/hl} на вершине его панциря - орган {hl}Пиро{/hl}, позволяющий ему совершать свирепые элементальные атаки и предоставляющий надёжную защиту. Когда Король бронекрабов выполняет некоторые атаки, его Двойной рог оказывается {hl}ближе к земле{/hl}. Это отличная возможность, чтобы {hl}элементальными реакциями{/hl} лишить его Пиро."
    },
    "icon": "enemies/emperor-of-fire-and-iron.png"
+  },
+  "radiant-moongecko": {
+   "en": "Radiant Moongecko",
+   "ru": "Лучезарный лунный геккон",
+   "legend": false,
+   "res": {
+    "geo": 70
+   },
+   "resStates": [
+    {
+     "label": {
+      "en": "Dull Carapace",
+      "ru": "Dull Carapace"
+     },
+     "res": {
+      "all": 10,
+      "diff": {
+       "geo": 70
+      }
+     }
+    }
+   ],
+   "tip": {
+    "en": "A highly unique species among Radiant creatures, it can trap its enemies in a Radiant Cocoon during combat. Quickly {hl}heal your HP to its maximum{/hl} to escape from a Radiant Cocoon. Doing so will also reduce its Geo RES.\nWhen it prepares to unleash Voidstep Reverberation, {hl}destroy the Moonstone Anchor it leaves behind{/hl} to terminate the preparation of this Skill and deal massive DMG to it.",
+    "ru": "Особенный вид лучезарных зверей. В бою способен захватывать врагов в сияющий кокон. Быстро {hl}восстановите ваше HP лечением до максимума{/hl}, чтобы вырваться из сияющего кокона и тем самым понизить его Гео сопротивление.\nКогда он готовится применить Шаг в пустоту, {hl}уничтожьте оставленный им якорный лунный камень{/hl}, чтобы прервать подготовку навыка и нанести значительный урон."
+   },
+   "icon": "enemies/radiant-moongecko.png"
   }
  }
 }
