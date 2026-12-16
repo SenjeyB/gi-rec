@@ -5,14 +5,6 @@ let refs = null;
 let names = {};
 let baseCap = {};
 
-const FREE_C1 = new Set([
-  "albedo", "ayaka", "ayato", "baizhu", "chiori", "clorinde", "cyno", "dehya",
-  "diluc", "emilie", "eula", "ganyu", "hutao", "itto", "jean", "keqing", "klee",
-  "kokomi", "lyney", "mizuki", "mona", "navia", "nilou", "qiqi", "shenhe",
-  "sigewinne", "tartaglia", "tighnari", "wanderer", "wriothesley", "xianyun",
-  "xiao", "yaemiko", "yoimiya",
-]);
-
 async function loadJSON(path) {
   const resp = await fetch(siteURL(path), { cache: "no-cache" });
   if (!resp.ok) throw new Error(`${path}: ${resp.status}`);
@@ -129,7 +121,7 @@ export function query(opts = {}, onlyTeam = null) {
     const base = baseCap[charKey] === undefined ? 6 : baseCap[charKey];
     if (consMode === "any" && !strict) return 6;
     if (consMode === "standard" && !strict) return base;
-    if (consMode === "free-c1" && !strict) return FREE_C1.has(charKey) ? 1 : base;
+    if (consMode === "free-c1" && !strict) return names[charKey]?.eventC1 ? 1 : base;
     const own = invCons[charKey];
     if (own === undefined) return base;
     const fiveStar = base < 6;

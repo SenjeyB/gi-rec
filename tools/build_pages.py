@@ -13,8 +13,8 @@ Google видит в нём одну страницу почти без текс
   {lang}/abyss/                    — текущие Витая Бездна (12 этаж) и Мрачный натиск
   sitemap.xml
 
-Отряды выбираются так же, как в приложении по умолчанию: 5★ на C0, 4★ на C6,
-без 5★ оружия. Даты на страницах — из самих данных, поэтому повторный запуск
+На страницах персонажей учитываются бесплатные C1 из события, в общем топе
+5★ остаются на C0. Даты на страницах — из самих данных, поэтому повторный запуск
 без новых данных даёт те же файлы и не порождает коммитов.
 
 Использование:  python tools/build_pages.py
@@ -58,6 +58,7 @@ UI = {
         "teammates": "Most common teammates",
         "teammates_n": "{n} teams",
         "same_element": "Other {element} characters",
+        "char_note": "5★ characters at C0 or with a free event C1, 4★ characters up to C6. No gacha 5★ weapons.",
         "note": "Default view: 5★ characters at C0, 4★ at C6, no gacha 5★ weapons. Other constellations and weapons are in the app.",
         "kqms": "KQMS",
         "best_h1": "Best Genshin Impact teams by DPS",
@@ -104,6 +105,7 @@ UI = {
         "teammates": "Чаще всего в отряде с",
         "teammates_n": "отрядов: {n}",
         "same_element": "Другие персонажи: {element}",
+        "char_note": "5★ на C0 или с бесплатным C1 из события, 4★ до C6. Без 5★ оружия из молитв.",
         "note": "Вид по умолчанию: 5★ персонажи на C0, 4★ на C6, без гача 5★ оружия. Другие созвездия и оружие — в приложении.",
         "kqms": "KQMS",
         "best_h1": "Лучшие отряды Genshin Impact по DPS",
@@ -187,11 +189,11 @@ class Data:
         self.updated = (self.db.get("generated") or "")[:10]
         d = self.db["dict"]
         self.chars, self.weapons, self.sets = d["chars"], d["weapons"], d["sets"]
-        self.teams = self.pick_teams()
+        self.teams = self.pick_teams(allow_event_c1=True)
         self.verified_teams = self.pick_teams(exclude_runs=True, exclude_incomplete=True)
         self.catalog_chars = sorted({k for team in self.teams for k in team["chars"] if k in self.names})
         self.by_char: Dict[str, List[dict]] = defaultdict(list, {k: [] for k in self.catalog_chars})
-        for t in self.verified_teams:
+        for t in self.pick_teams(exclude_runs=True, exclude_incomplete=True, allow_event_c1=True):
             for k in t["chars"]:
                 self.by_char[k].append(t)
 
@@ -205,10 +207,12 @@ class Data:
             return 5
         return 5 if self.five_star(key) else 4
 
-    def pick_teams(self, exclude_runs: bool = False, exclude_incomplete: bool = False) -> List[dict]:
-        """Как в приложении по умолчанию: первая (самая сильная) сборка, где 5★
-        на C0, 4★ на C6 (то есть без ограничений) и нет 5★ оружия."""
+    def pick_teams(self, exclude_runs: bool = False, exclude_incomplete: bool = False,
+                   *, allow_event_c1: bool = False) -> List[dict]:
+        """Для каждого состава берём самую сильную сборку, прошедшую фильтры."""
         meta = self.db.get("weaponMeta") or []
+        caps = {k: 1 if allow_event_c1 and entry.get("eventC1") else 0
+                for k, entry in self.names.items() if self.five_star(k)}
         out = []
         for ti, t in enumerate(self.db["teams"]):
             keys = [self.chars[i] for i in t["chars"]]
@@ -219,7 +223,7 @@ class Data:
                     continue
                 ok = True
                 for k, m in zip(keys, b["members"]):
-                    if self.five_star(k) and m["cons"] > 0:
+                    if m["cons"] > caps.get(k, 6):
                         ok = False
                     w = m.get("weapon")
                     if (w is not None and w < len(meta) and (meta[w] or {}).get("rarity") == 5
@@ -428,7 +432,7 @@ def char_page(data: Data, lang: str, key: str) -> str:
     <ol class="pg-teams">
 {rows}
     </ol>
-    <p class="pg-note">{esc(ui["note"])}</p>
+    <p class="pg-note">{esc(ui["char_note"])}</p>
     <h2>{esc(ui["teammates"])}</h2>
     <ul class="pg-mates">{mates_html}</ul>
     <h2>{esc(ui["same_element"].format(element=data.element(lang, el)))}</h2>

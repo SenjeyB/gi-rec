@@ -1,10 +1,11 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { readFileSync } from "node:fs";
 import { init, matchesBuildFilters, query, teamBuilds } from "../js/db.js";
 
 test("the free C1 mode allows event characters up to C1 without changing standard or inventory limits", async t => {
   const chars = ["yaemiko", "odette", "bennett", "luminecryo"];
-  const names = Object.fromEntries(chars.map((k, i) => [k, { stars: [4, 4, 2, 1][i] }]));
+  const names = JSON.parse(readFileSync(new URL("../names.json", import.meta.url), "utf8"));
   const build = (dps, yae, odette, weapon = null) => ({
     dps, kqmArt: true, kqmCons: !yae && !odette && weapon == null,
     members: [yae, odette, 6, 6].map((cons, i) => ({ cons, weapon: i === 0 ? weapon : null, refine: 1, sets: [] })),
