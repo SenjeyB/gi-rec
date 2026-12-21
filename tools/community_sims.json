@@ -214920,6 +214920,1266 @@
     "to": 2
    },
    "assumed": false
+  },
+  {
+   "id": null,
+   "key": "community-ce4cfd2a4a22108c21ad",
+   "simulator": "sim",
+   "simVersion": "workbook-danica-2026-12",
+   "chars": [
+    "danica",
+    "odette",
+    "anastasya",
+    "yaemiko"
+   ],
+   "dps": 203204,
+   "dur": null,
+   "rotation": 21.8,
+   "iterations": null,
+   "team": [
+    {
+     "name": "danica",
+     "element": "electro",
+     "cons": 0,
+     "weapon": null,
+     "refine": null,
+     "sets": {},
+     "main": [],
+     "subs": {},
+     "kqmArt": false
+    },
+    {
+     "name": "odette",
+     "element": "cryo",
+     "cons": 0,
+     "weapon": null,
+     "refine": null,
+     "sets": {},
+     "main": [],
+     "subs": {},
+     "kqmArt": false
+    },
+    {
+     "name": "anastasya",
+     "element": "cryo",
+     "cons": 0,
+     "weapon": null,
+     "refine": null,
+     "sets": {},
+     "main": [],
+     "subs": {},
+     "kqmArt": false
+    },
+    {
+     "name": "yaemiko",
+     "element": "electro",
+     "cons": 1,
+     "weapon": null,
+     "refine": null,
+     "sets": {},
+     "main": [],
+     "subs": {},
+     "kqmArt": false
+    }
+   ],
+   "sourceCell": "Отряды!F25"
+  },
+  {
+   "id": null,
+   "key": "community-487c68575c6a742a981c",
+   "simulator": "sim",
+   "simVersion": "workbook-danica-2026-12",
+   "chars": [
+    "danica",
+    "odette",
+    "mitya",
+    "yaemiko"
+   ],
+   "dps": 182572,
+   "dur": null,
+   "rotation": 19.8,
+   "iterations": null,
+   "team": [
+    {
+     "name": "danica",
+     "element": "electro",
+     "cons": 0,
+     "weapon": null,
+     "refine": null,
+     "sets": {},
+     "main": [],
+     "subs": {},
+     "kqmArt": false
+    },
+    {
+     "name": "odette",
+     "element": "cryo",
+     "cons": 0,
+     "weapon": null,
+     "refine": null,
+     "sets": {},
+     "main": [],
+     "subs": {},
+     "kqmArt": false
+    },
+    {
+     "name": "mitya",
+     "element": "electro",
+     "cons": 0,
+     "weapon": null,
+     "refine": null,
+     "sets": {},
+     "main": [],
+     "subs": {},
+     "kqmArt": false
+    },
+    {
+     "name": "yaemiko",
+     "element": "electro",
+     "cons": 1,
+     "weapon": null,
+     "refine": null,
+     "sets": {},
+     "main": [],
+     "subs": {},
+     "kqmArt": false
+    }
+   ],
+   "sourceCell": "Отряды!F27"
+  },
+  {
+   "id": null,
+   "key": "community-e33f5187f1a65408e4f8",
+   "simulator": "sim",
+   "simVersion": "workbook-danica-2026-12",
+   "chars": [
+    "danica",
+    "odette",
+    "anastasya",
+    "mitya"
+   ],
+   "dps": 169833,
+   "dur": null,
+   "rotation": 20.9,
+   "iterations": null,
+   "team": [
+    {
+     "name": "danica",
+     "element": "electro",
+     "cons": 0,
+     "weapon": null,
+     "refine": null,
+     "sets": {},
+     "main": [],
+     "subs": {},
+     "kqmArt": false
+    },
+    {
+     "name": "odette",
+     "element": "cryo",
+     "cons": 0,
+     "weapon": null,
+     "refine": null,
+     "sets": {},
+     "main": [],
+     "subs": {},
+     "kqmArt": false
+    },
+    {
+     "name": "anastasya",
+     "element": "cryo",
+     "cons": 0,
+     "weapon": null,
+     "refine": null,
+     "sets": {},
+     "main": [],
+     "subs": {},
+     "kqmArt": false
+    },
+    {
+     "name": "mitya",
+     "element": "electro",
+     "cons": 0,
+     "weapon": null,
+     "refine": null,
+     "sets": {},
+     "main": [],
+     "subs": {},
+     "kqmArt": false
+    }
+   ],
+   "sourceCell": "Отряды!F29"
+  },
+  {
+   "id": null,
+   "key": "community-a03bf86d4aa965b07265",
+   "simulator": "sim",
+   "simVersion": "workbook-danica-2026-12",
+   "chars": [
+    "danica",
+    "anastasya",
+    "mitya",
+    "yaemiko"
+   ],
+   "dps": 166551,
+   "dur": null,
+   "rotation": 20.9,
+   "iterations": null,
+   "team": [
+    {
+     "name": "danica",
+     "element": "electro",
+     "cons": 0,
+     "weapon": null,
+     "refine": null,
+     "sets": {},
+     "main": [],
+     "subs": {},
+     "kqmArt": false
+    },
+    {
+     "name": "anastasya",
+     "element": "cryo",
+     "cons": 0,
+     "weapon": null,
+     "refine": null,
+     "sets": {},
+     "main": [],
+     "subs": {},
+     "kqmArt": false
+    },
+    {
+     "name": "mitya",
+     "element": "electro",
+     "cons": 0,
+     "weapon": null,
+     "refine": null,
+     "sets": {},
+     "main": [],
+     "subs": {},
+     "kqmArt": false
+    },
+    {
+     "name": "yaemiko",
+     "element": "electro",
+     "cons": 1,
+     "weapon": null,
+     "refine": null,
+     "sets": {},
+     "main": [],
+     "subs": {},
+     "kqmArt": false
+    }
+   ],
+   "sourceCell": "Отряды!F31"
+  },
+  {
+   "id": null,
+   "key": "community-728854d4f9f77d56a296",
+   "simulator": "sim",
+   "simVersion": "workbook-danica-2026-12",
+   "chars": [
+    "danica",
+    "odette",
+    "yaemiko",
+    "alyosha"
+   ],
+   "dps": 157745,
+   "dur": null,
+   "rotation": 20.2,
+   "iterations": null,
+   "team": [
+    {
+     "name": "danica",
+     "element": "electro",
+     "cons": 0,
+     "weapon": null,
+     "refine": null,
+     "sets": {},
+     "main": [],
+     "subs": {},
+     "kqmArt": false
+    },
+    {
+     "name": "odette",
+     "element": "cryo",
+     "cons": 0,
+     "weapon": null,
+     "refine": null,
+     "sets": {},
+     "main": [],
+     "subs": {},
+     "kqmArt": false
+    },
+    {
+     "name": "yaemiko",
+     "element": "electro",
+     "cons": 1,
+     "weapon": null,
+     "refine": null,
+     "sets": {},
+     "main": [],
+     "subs": {},
+     "kqmArt": false
+    },
+    {
+     "name": "alyosha",
+     "element": "electro",
+     "cons": 6,
+     "weapon": null,
+     "refine": null,
+     "sets": {},
+     "main": [],
+     "subs": {},
+     "kqmArt": false
+    }
+   ],
+   "sourceCell": "Отряды!F33"
+  },
+  {
+   "id": null,
+   "key": "community-972eb34a424f8c7fc22a",
+   "simulator": "sim",
+   "simVersion": "workbook-danica-2026-12",
+   "chars": [
+    "danica",
+    "odette",
+    "anastasya",
+    "alyosha"
+   ],
+   "dps": 156401,
+   "dur": null,
+   "rotation": 21.3,
+   "iterations": null,
+   "team": [
+    {
+     "name": "danica",
+     "element": "electro",
+     "cons": 0,
+     "weapon": null,
+     "refine": null,
+     "sets": {},
+     "main": [],
+     "subs": {},
+     "kqmArt": false
+    },
+    {
+     "name": "odette",
+     "element": "cryo",
+     "cons": 0,
+     "weapon": null,
+     "refine": null,
+     "sets": {},
+     "main": [],
+     "subs": {},
+     "kqmArt": false
+    },
+    {
+     "name": "anastasya",
+     "element": "cryo",
+     "cons": 0,
+     "weapon": null,
+     "refine": null,
+     "sets": {},
+     "main": [],
+     "subs": {},
+     "kqmArt": false
+    },
+    {
+     "name": "alyosha",
+     "element": "electro",
+     "cons": 6,
+     "weapon": null,
+     "refine": null,
+     "sets": {},
+     "main": [],
+     "subs": {},
+     "kqmArt": false
+    }
+   ],
+   "sourceCell": "Отряды!F35"
+  },
+  {
+   "id": null,
+   "key": "community-b331b892a34619aa694d",
+   "simulator": "sim",
+   "simVersion": "workbook-danica-2026-12",
+   "chars": [
+    "danica",
+    "odette",
+    "yaemiko",
+    "valeriy"
+   ],
+   "dps": 155395,
+   "dur": null,
+   "rotation": 21.8,
+   "iterations": null,
+   "team": [
+    {
+     "name": "danica",
+     "element": "electro",
+     "cons": 0,
+     "weapon": null,
+     "refine": null,
+     "sets": {},
+     "main": [],
+     "subs": {},
+     "kqmArt": false
+    },
+    {
+     "name": "odette",
+     "element": "cryo",
+     "cons": 0,
+     "weapon": null,
+     "refine": null,
+     "sets": {},
+     "main": [],
+     "subs": {},
+     "kqmArt": false
+    },
+    {
+     "name": "yaemiko",
+     "element": "electro",
+     "cons": 1,
+     "weapon": null,
+     "refine": null,
+     "sets": {},
+     "main": [],
+     "subs": {},
+     "kqmArt": false
+    },
+    {
+     "name": "valeriy",
+     "element": "electro",
+     "cons": 6,
+     "weapon": null,
+     "refine": null,
+     "sets": {},
+     "main": [],
+     "subs": {},
+     "kqmArt": false
+    }
+   ],
+   "sourceCell": "Отряды!F37"
+  },
+  {
+   "id": null,
+   "key": "community-251e2958f63e661d2d3f",
+   "simulator": "sim",
+   "simVersion": "workbook-danica-2026-12",
+   "chars": [
+    "danica",
+    "anastasya",
+    "yaemiko",
+    "alyosha"
+   ],
+   "dps": 153842,
+   "dur": null,
+   "rotation": 21.3,
+   "iterations": null,
+   "team": [
+    {
+     "name": "danica",
+     "element": "electro",
+     "cons": 0,
+     "weapon": null,
+     "refine": null,
+     "sets": {},
+     "main": [],
+     "subs": {},
+     "kqmArt": false
+    },
+    {
+     "name": "anastasya",
+     "element": "cryo",
+     "cons": 0,
+     "weapon": null,
+     "refine": null,
+     "sets": {},
+     "main": [],
+     "subs": {},
+     "kqmArt": false
+    },
+    {
+     "name": "yaemiko",
+     "element": "electro",
+     "cons": 1,
+     "weapon": null,
+     "refine": null,
+     "sets": {},
+     "main": [],
+     "subs": {},
+     "kqmArt": false
+    },
+    {
+     "name": "alyosha",
+     "element": "electro",
+     "cons": 6,
+     "weapon": null,
+     "refine": null,
+     "sets": {},
+     "main": [],
+     "subs": {},
+     "kqmArt": false
+    }
+   ],
+   "sourceCell": "Отряды!F39"
+  },
+  {
+   "id": null,
+   "key": "community-ab923cbdbf4be40e89ba",
+   "simulator": "sim",
+   "simVersion": "workbook-danica-2026-12",
+   "chars": [
+    "danica",
+    "anastasya",
+    "yaemiko",
+    "valeriy"
+   ],
+   "dps": 153220,
+   "dur": null,
+   "rotation": 22.9,
+   "iterations": null,
+   "team": [
+    {
+     "name": "danica",
+     "element": "electro",
+     "cons": 0,
+     "weapon": null,
+     "refine": null,
+     "sets": {},
+     "main": [],
+     "subs": {},
+     "kqmArt": false
+    },
+    {
+     "name": "anastasya",
+     "element": "cryo",
+     "cons": 0,
+     "weapon": null,
+     "refine": null,
+     "sets": {},
+     "main": [],
+     "subs": {},
+     "kqmArt": false
+    },
+    {
+     "name": "yaemiko",
+     "element": "electro",
+     "cons": 1,
+     "weapon": null,
+     "refine": null,
+     "sets": {},
+     "main": [],
+     "subs": {},
+     "kqmArt": false
+    },
+    {
+     "name": "valeriy",
+     "element": "electro",
+     "cons": 6,
+     "weapon": null,
+     "refine": null,
+     "sets": {},
+     "main": [],
+     "subs": {},
+     "kqmArt": false
+    }
+   ],
+   "sourceCell": "Отряды!F41"
+  },
+  {
+   "id": null,
+   "key": "community-00a5b911f5b38be2b51b",
+   "simulator": "sim",
+   "simVersion": "workbook-danica-2026-12",
+   "chars": [
+    "danica",
+    "odette",
+    "qiqi",
+    "yaemiko"
+   ],
+   "dps": 148518,
+   "dur": null,
+   "rotation": 19.8,
+   "iterations": null,
+   "team": [
+    {
+     "name": "danica",
+     "element": "electro",
+     "cons": 0,
+     "weapon": null,
+     "refine": null,
+     "sets": {},
+     "main": [],
+     "subs": {},
+     "kqmArt": false
+    },
+    {
+     "name": "odette",
+     "element": "cryo",
+     "cons": 0,
+     "weapon": null,
+     "refine": null,
+     "sets": {},
+     "main": [],
+     "subs": {},
+     "kqmArt": false
+    },
+    {
+     "name": "qiqi",
+     "element": "cryo",
+     "cons": 0,
+     "weapon": null,
+     "refine": null,
+     "sets": {},
+     "main": [],
+     "subs": {},
+     "kqmArt": false
+    },
+    {
+     "name": "yaemiko",
+     "element": "electro",
+     "cons": 1,
+     "weapon": null,
+     "refine": null,
+     "sets": {},
+     "main": [],
+     "subs": {},
+     "kqmArt": false
+    }
+   ],
+   "sourceCell": "Отряды!F43"
+  },
+  {
+   "id": null,
+   "key": "community-7b0a66357688bc362dbc",
+   "simulator": "sim",
+   "simVersion": "workbook-danica-2026-12",
+   "chars": [
+    "danica",
+    "odette",
+    "diona",
+    "yaemiko"
+   ],
+   "dps": 136655,
+   "dur": null,
+   "rotation": 20.6,
+   "iterations": null,
+   "team": [
+    {
+     "name": "danica",
+     "element": "electro",
+     "cons": 0,
+     "weapon": null,
+     "refine": null,
+     "sets": {},
+     "main": [],
+     "subs": {},
+     "kqmArt": false
+    },
+    {
+     "name": "odette",
+     "element": "cryo",
+     "cons": 0,
+     "weapon": null,
+     "refine": null,
+     "sets": {},
+     "main": [],
+     "subs": {},
+     "kqmArt": false
+    },
+    {
+     "name": "diona",
+     "element": "cryo",
+     "cons": 6,
+     "weapon": null,
+     "refine": null,
+     "sets": {},
+     "main": [],
+     "subs": {},
+     "kqmArt": false
+    },
+    {
+     "name": "yaemiko",
+     "element": "electro",
+     "cons": 1,
+     "weapon": null,
+     "refine": null,
+     "sets": {},
+     "main": [],
+     "subs": {},
+     "kqmArt": false
+    }
+   ],
+   "sourceCell": "Отряды!F45"
+  },
+  {
+   "id": null,
+   "key": "community-286997f6844f1ec400d4",
+   "simulator": "sim",
+   "simVersion": "workbook-danica-2026-12",
+   "chars": [
+    "danica",
+    "anastasya",
+    "qiqi",
+    "yaemiko"
+   ],
+   "dps": 135331,
+   "dur": null,
+   "rotation": 20.9,
+   "iterations": null,
+   "team": [
+    {
+     "name": "danica",
+     "element": "electro",
+     "cons": 0,
+     "weapon": null,
+     "refine": null,
+     "sets": {},
+     "main": [],
+     "subs": {},
+     "kqmArt": false
+    },
+    {
+     "name": "anastasya",
+     "element": "cryo",
+     "cons": 0,
+     "weapon": null,
+     "refine": null,
+     "sets": {},
+     "main": [],
+     "subs": {},
+     "kqmArt": false
+    },
+    {
+     "name": "qiqi",
+     "element": "cryo",
+     "cons": 0,
+     "weapon": null,
+     "refine": null,
+     "sets": {},
+     "main": [],
+     "subs": {},
+     "kqmArt": false
+    },
+    {
+     "name": "yaemiko",
+     "element": "electro",
+     "cons": 1,
+     "weapon": null,
+     "refine": null,
+     "sets": {},
+     "main": [],
+     "subs": {},
+     "kqmArt": false
+    }
+   ],
+   "sourceCell": "Отряды!F47"
+  },
+  {
+   "id": null,
+   "key": "community-183d142670f74c270e5a",
+   "simulator": "sim",
+   "simVersion": "workbook-danica-2026-12",
+   "chars": [
+    "danica",
+    "odette",
+    "mitya",
+    "alyosha"
+   ],
+   "dps": 133554,
+   "dur": null,
+   "rotation": 19.3,
+   "iterations": null,
+   "team": [
+    {
+     "name": "danica",
+     "element": "electro",
+     "cons": 0,
+     "weapon": null,
+     "refine": null,
+     "sets": {},
+     "main": [],
+     "subs": {},
+     "kqmArt": false
+    },
+    {
+     "name": "odette",
+     "element": "cryo",
+     "cons": 0,
+     "weapon": null,
+     "refine": null,
+     "sets": {},
+     "main": [],
+     "subs": {},
+     "kqmArt": false
+    },
+    {
+     "name": "mitya",
+     "element": "electro",
+     "cons": 0,
+     "weapon": null,
+     "refine": null,
+     "sets": {},
+     "main": [],
+     "subs": {},
+     "kqmArt": false
+    },
+    {
+     "name": "alyosha",
+     "element": "electro",
+     "cons": 6,
+     "weapon": null,
+     "refine": null,
+     "sets": {},
+     "main": [],
+     "subs": {},
+     "kqmArt": false
+    }
+   ],
+   "sourceCell": "Отряды!F49"
+  },
+  {
+   "id": null,
+   "key": "community-146c84117e31efc58f3e",
+   "simulator": "sim",
+   "simVersion": "workbook-danica-2026-12",
+   "chars": [
+    "danica",
+    "mitya",
+    "yaemiko",
+    "valeriy"
+   ],
+   "dps": 133431,
+   "dur": null,
+   "rotation": 20.9,
+   "iterations": null,
+   "team": [
+    {
+     "name": "danica",
+     "element": "electro",
+     "cons": 0,
+     "weapon": null,
+     "refine": null,
+     "sets": {},
+     "main": [],
+     "subs": {},
+     "kqmArt": false
+    },
+    {
+     "name": "mitya",
+     "element": "electro",
+     "cons": 0,
+     "weapon": null,
+     "refine": null,
+     "sets": {},
+     "main": [],
+     "subs": {},
+     "kqmArt": false
+    },
+    {
+     "name": "yaemiko",
+     "element": "electro",
+     "cons": 1,
+     "weapon": null,
+     "refine": null,
+     "sets": {},
+     "main": [],
+     "subs": {},
+     "kqmArt": false
+    },
+    {
+     "name": "valeriy",
+     "element": "electro",
+     "cons": 6,
+     "weapon": null,
+     "refine": null,
+     "sets": {},
+     "main": [],
+     "subs": {},
+     "kqmArt": false
+    }
+   ],
+   "sourceCell": "Отряды!F51"
+  },
+  {
+   "id": null,
+   "key": "community-e2ab059ae2f5a5dd5087",
+   "simulator": "sim",
+   "simVersion": "workbook-danica-2026-12",
+   "chars": [
+    "danica",
+    "anastasya",
+    "diona",
+    "yaemiko"
+   ],
+   "dps": 133367,
+   "dur": null,
+   "rotation": 21.7,
+   "iterations": null,
+   "team": [
+    {
+     "name": "danica",
+     "element": "electro",
+     "cons": 0,
+     "weapon": null,
+     "refine": null,
+     "sets": {},
+     "main": [],
+     "subs": {},
+     "kqmArt": false
+    },
+    {
+     "name": "anastasya",
+     "element": "cryo",
+     "cons": 0,
+     "weapon": null,
+     "refine": null,
+     "sets": {},
+     "main": [],
+     "subs": {},
+     "kqmArt": false
+    },
+    {
+     "name": "diona",
+     "element": "cryo",
+     "cons": 6,
+     "weapon": null,
+     "refine": null,
+     "sets": {},
+     "main": [],
+     "subs": {},
+     "kqmArt": false
+    },
+    {
+     "name": "yaemiko",
+     "element": "electro",
+     "cons": 1,
+     "weapon": null,
+     "refine": null,
+     "sets": {},
+     "main": [],
+     "subs": {},
+     "kqmArt": false
+    }
+   ],
+   "sourceCell": "Отряды!F53"
+  },
+  {
+   "id": null,
+   "key": "community-2b13aa0b366ab0983526",
+   "simulator": "sim",
+   "simVersion": "workbook-danica-2026-12",
+   "chars": [
+    "danica",
+    "odette",
+    "anastasya",
+    "valeriy"
+   ],
+   "dps": 132448,
+   "dur": null,
+   "rotation": 22.9,
+   "iterations": null,
+   "team": [
+    {
+     "name": "danica",
+     "element": "electro",
+     "cons": 0,
+     "weapon": null,
+     "refine": null,
+     "sets": {},
+     "main": [],
+     "subs": {},
+     "kqmArt": false
+    },
+    {
+     "name": "odette",
+     "element": "cryo",
+     "cons": 0,
+     "weapon": null,
+     "refine": null,
+     "sets": {},
+     "main": [],
+     "subs": {},
+     "kqmArt": false
+    },
+    {
+     "name": "anastasya",
+     "element": "cryo",
+     "cons": 0,
+     "weapon": null,
+     "refine": null,
+     "sets": {},
+     "main": [],
+     "subs": {},
+     "kqmArt": false
+    },
+    {
+     "name": "valeriy",
+     "element": "electro",
+     "cons": 6,
+     "weapon": null,
+     "refine": null,
+     "sets": {},
+     "main": [],
+     "subs": {},
+     "kqmArt": false
+    }
+   ],
+   "sourceCell": "Отряды!F55"
+  },
+  {
+   "id": null,
+   "key": "community-970b00c95718978db6f7",
+   "simulator": "sim",
+   "simVersion": "workbook-danica-2026-12",
+   "chars": [
+    "danica",
+    "mitya",
+    "yaemiko",
+    "alyosha"
+   ],
+   "dps": 127429,
+   "dur": null,
+   "rotation": 19.3,
+   "iterations": null,
+   "team": [
+    {
+     "name": "danica",
+     "element": "electro",
+     "cons": 0,
+     "weapon": null,
+     "refine": null,
+     "sets": {},
+     "main": [],
+     "subs": {},
+     "kqmArt": false
+    },
+    {
+     "name": "mitya",
+     "element": "electro",
+     "cons": 0,
+     "weapon": null,
+     "refine": null,
+     "sets": {},
+     "main": [],
+     "subs": {},
+     "kqmArt": false
+    },
+    {
+     "name": "yaemiko",
+     "element": "electro",
+     "cons": 1,
+     "weapon": null,
+     "refine": null,
+     "sets": {},
+     "main": [],
+     "subs": {},
+     "kqmArt": false
+    },
+    {
+     "name": "alyosha",
+     "element": "electro",
+     "cons": 6,
+     "weapon": null,
+     "refine": null,
+     "sets": {},
+     "main": [],
+     "subs": {},
+     "kqmArt": false
+    }
+   ],
+   "sourceCell": "Отряды!F57"
+  },
+  {
+   "id": null,
+   "key": "community-1795605ba759adcf607f",
+   "simulator": "sim",
+   "simVersion": "workbook-danica-2026-12",
+   "chars": [
+    "danica",
+    "qiqi",
+    "mitya",
+    "yaemiko"
+   ],
+   "dps": 124526,
+   "dur": null,
+   "rotation": 18.9,
+   "iterations": null,
+   "team": [
+    {
+     "name": "danica",
+     "element": "electro",
+     "cons": 0,
+     "weapon": null,
+     "refine": null,
+     "sets": {},
+     "main": [],
+     "subs": {},
+     "kqmArt": false
+    },
+    {
+     "name": "qiqi",
+     "element": "cryo",
+     "cons": 0,
+     "weapon": null,
+     "refine": null,
+     "sets": {},
+     "main": [],
+     "subs": {},
+     "kqmArt": false
+    },
+    {
+     "name": "mitya",
+     "element": "electro",
+     "cons": 0,
+     "weapon": null,
+     "refine": null,
+     "sets": {},
+     "main": [],
+     "subs": {},
+     "kqmArt": false
+    },
+    {
+     "name": "yaemiko",
+     "element": "electro",
+     "cons": 1,
+     "weapon": null,
+     "refine": null,
+     "sets": {},
+     "main": [],
+     "subs": {},
+     "kqmArt": false
+    }
+   ],
+   "sourceCell": "Отряды!F59"
+  },
+  {
+   "id": null,
+   "key": "community-cb71582160c137cc9857",
+   "simulator": "sim",
+   "simVersion": "workbook-danica-2026-12",
+   "chars": [
+    "danica",
+    "odette",
+    "qiqi",
+    "mitya"
+   ],
+   "dps": 124392,
+   "dur": null,
+   "rotation": 18.9,
+   "iterations": null,
+   "team": [
+    {
+     "name": "danica",
+     "element": "electro",
+     "cons": 0,
+     "weapon": null,
+     "refine": null,
+     "sets": {},
+     "main": [],
+     "subs": {},
+     "kqmArt": false
+    },
+    {
+     "name": "odette",
+     "element": "cryo",
+     "cons": 0,
+     "weapon": null,
+     "refine": null,
+     "sets": {},
+     "main": [],
+     "subs": {},
+     "kqmArt": false
+    },
+    {
+     "name": "qiqi",
+     "element": "cryo",
+     "cons": 0,
+     "weapon": null,
+     "refine": null,
+     "sets": {},
+     "main": [],
+     "subs": {},
+     "kqmArt": false
+    },
+    {
+     "name": "mitya",
+     "element": "electro",
+     "cons": 0,
+     "weapon": null,
+     "refine": null,
+     "sets": {},
+     "main": [],
+     "subs": {},
+     "kqmArt": false
+    }
+   ],
+   "sourceCell": "Отряды!F61"
+  },
+  {
+   "id": null,
+   "key": "community-fff3606ad7cc232aaf23",
+   "simulator": "sim",
+   "simVersion": "workbook-danica-2026-12",
+   "chars": [
+    "danica",
+    "yaemiko",
+    "alyosha",
+    "valeriy"
+   ],
+   "dps": 120635,
+   "dur": null,
+   "rotation": 21.3,
+   "iterations": null,
+   "team": [
+    {
+     "name": "danica",
+     "element": "electro",
+     "cons": 0,
+     "weapon": null,
+     "refine": null,
+     "sets": {},
+     "main": [],
+     "subs": {},
+     "kqmArt": false
+    },
+    {
+     "name": "yaemiko",
+     "element": "electro",
+     "cons": 1,
+     "weapon": null,
+     "refine": null,
+     "sets": {},
+     "main": [],
+     "subs": {},
+     "kqmArt": false
+    },
+    {
+     "name": "alyosha",
+     "element": "electro",
+     "cons": 6,
+     "weapon": null,
+     "refine": null,
+     "sets": {},
+     "main": [],
+     "subs": {},
+     "kqmArt": false
+    },
+    {
+     "name": "valeriy",
+     "element": "electro",
+     "cons": 6,
+     "weapon": null,
+     "refine": null,
+     "sets": {},
+     "main": [],
+     "subs": {},
+     "kqmArt": false
+    }
+   ],
+   "sourceCell": "Отряды!F63"
   }
  ]
 }
