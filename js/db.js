@@ -168,6 +168,8 @@ export function query(opts = {}, onlyTeam = null) {
       dps: best.dps,
       sims: best.sims,
       dpsWarning: !!best.dpsWarning,
+      estimated: !!best.estimated,
+      weaponVariant: best.weaponVariant,
       src: best.src,
       key: best.key || "",
       incomplete: !!best.incomplete,

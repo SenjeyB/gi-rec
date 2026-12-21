@@ -192,6 +192,7 @@
     "noSet": "No artifact set",
     "noArtifacts": "Artifacts not specified",
     "calculation": "Calculation",
+    "searchWeapon": "Search by weapon",
     "ysProfile": "Lv. {level} · Talents {talents}",
     "ysWeapon": "Lv. {level}",
     "ysDetails": "Character stats and artifacts",

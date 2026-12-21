@@ -149,8 +149,7 @@ def esc(s) -> str:
 
 
 def dps_text(build: dict) -> str:
-    """DPS сборки; у реальных прохождений Натиска это оценка (HP босса / время)."""
-    return ("~" if build.get("origin") == "clear" else "") + fmt_dps(build["dps"])
+    return ("~" if build.get("estimated") or build.get("origin") == "clear" else "") + fmt_dps(build["dps"])
 
 
 def fmt_dps(n: float) -> str:

@@ -1,6 +1,6 @@
 import { t } from "./i18n.js";
 import { charLabel } from "./labels.js";
-import { markDpsWarning } from "./teamdetail.js";
+import { markDpsWarning, teamDps } from "./teamdetail.js";
 import * as draft from "./draft.js";
 import { openSheet } from "./sheet.js";
 
@@ -25,7 +25,6 @@ function img(src, cls) {
   return i;
 }
 
-const fmt = (n) => Math.round(n || 0).toLocaleString("en-US").replace(/,/g, " ");
 
 function infoCard(key, names, teams) {
   const e = names[key] || {};
@@ -64,7 +63,7 @@ function infoCard(key, names, teams) {
 
   const withChar = teams.filter((tm) => tm.members.includes(key));
   if (withChar.length) {
-    const best = el("div", "cw-best", t("char.bestDps", { value: fmt(withChar[0].dps) }));
+    const best = el("div", "cw-best", t("char.bestDps", { value: teamDps(withChar[0]) }));
     info.appendChild(markDpsWarning(best, withChar[0]));
   }
   card.appendChild(info);

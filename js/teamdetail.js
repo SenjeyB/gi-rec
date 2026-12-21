@@ -225,7 +225,10 @@ function memberBlock(slot, stats, real) {
   return card;
 }
 
-const fmtDps = (n) => Math.round(n || 0).toLocaleString("en-US").replace(/,/g, " ");
+export function teamDps(team) {
+  const prefix = team.estimated || team.origin === "clear" ? "~" : "";
+  return prefix + Math.round(team.dps || 0).toLocaleString("en-US").replace(/,/g, " ");
+}
 
 export function markDpsWarning(node, team) {
   if (team.dpsWarning) {
@@ -238,12 +241,31 @@ export function markDpsWarning(node, team) {
   return node;
 }
 
-function variantsBlock(team, onPick, options) {
+function variantsBlock(team, onPick, options, details, query) {
   const variants = teamBuilds(team.teamIndex, options);
-  const builds = options.allowVariant ? variants.filter(options.allowVariant) : variants;
-  if (builds.length < 2) return null;
+  const all = options.allowVariant ? variants.filter(options.allowVariant) : variants;
+  if (all.length < 2) return null;
   const box = el("div", "td-variants");
-  box.appendChild(el("div", "td-stats-title", t("team.variants", { n: builds.length })));
+  const title = el("div", "td-stats-title");
+  box.appendChild(title);
+  const step = 15;
+  let builds, first, last;
+  const selectedBuild = all.find(v => v.buildIndex === team.buildIndex);
+  const normalize = value => value.toLowerCase().replace(/ё/g, "е").trim();
+  const search = el("input", "td-weapon-search");
+  if (all.length > step && all.some(v => v.weaponVariant)) {
+    search.type = "search";
+    search.value = query;
+    search.placeholder = t("team.searchWeapon");
+    search.setAttribute("aria-label", search.placeholder);
+    search.addEventListener("input", render);
+    box.appendChild(search);
+  }
+  const list = el("div", "td-variant-list");
+  box.appendChild(list);
+  function matchingSlot(v, term) {
+    return v.build.find(slot => slot.weapon && normalize(weaponLabel(slot.weapon) + " R" + slot.refine).includes(term));
+  }
   function variantRow(v) {
     const current = v.buildIndex === team.buildIndex;
     const row = el("button", `td-variant${current ? " is-current" : ""}`);
@@ -263,19 +285,24 @@ function variantsBlock(team, onPick, options) {
       who.appendChild(cell);
     });
     row.appendChild(who);
+    const term = normalize(search.value);
+    const slot = term ? matchingSlot(v, term) : v.build.find(m => m.char === v.weaponVariant);
+    if (slot?.weapon) {
+      const weapon = el("span", "td-variant-weapon");
+      weapon.title = charLabel(slot.char) + " · " + weaponLabel(slot.weapon) + " R" + slot.refine;
+      weapon.append(icon("weapons/" + slot.weapon + ".png", charLabel(slot.char)),
+        el("span", "", weaponLabel(slot.weapon)), el("b", "", "R" + slot.refine));
+      row.appendChild(weapon);
+    }
     if (v.origin === "clear") row.appendChild(el("span", "boss-run-badge", t("team.bossRun")));
     if (v.incomplete) row.appendChild(el("span", "incomplete-badge", "⚑ " + t("team.incomplete")));
     if (v.aboveStandard) row.appendChild(el("span", "td-variant-tag", t("team.aboveStd")));
     if (current) row.appendChild(el("span", "td-variant-tag is-current", t("team.shown")));
-    const dps = el("span", "td-variant-dps", (v.origin === "clear" ? "~" : "") + fmtDps(v.dps));
+    const dps = el("span", "td-variant-dps", teamDps(v));
     row.appendChild(markDpsWarning(dps, v));
-    if (!current) row.addEventListener("click", (e) => { e.stopPropagation(); onPick(v); });
+    if (!current) row.addEventListener("click", (e) => { e.stopPropagation(); onPick(v, search.value); });
     return row;
   }
-  const step = 15;
-  const start = Math.max(0, builds.findIndex(b => b.buildIndex === team.buildIndex));
-  let first = Math.floor(start / step) * step;
-  let last = Math.min(first + step, builds.length);
   const prev = el("button", "macro-btn");
   const next = el("button", "macro-btn");
   prev.type = next.type = "button";
@@ -297,14 +324,26 @@ function variantsBlock(team, onPick, options) {
     last = end;
     updateButtons();
   };
-  box.append(prev, ...builds.slice(first, last).map(variantRow), next);
-  updateButtons();
+  function render() {
+    const term = normalize(search.value);
+    builds = term ? all.filter(v => matchingSlot(v, term)) : all;
+    title.textContent = t("team.variants", { n: builds.length });
+    const start = builds.indexOf(selectedBuild);
+    first = Math.floor(Math.max(0, start) / step) * step;
+    last = Math.min(first + step, builds.length);
+    list.replaceChildren(prev, ...builds.slice(first, last).map(variantRow), next);
+    const selected = list.querySelector(".td-variant.is-current");
+    if (selected) selected.after(details);
+    else if (!term) list.prepend(details);
+    updateButtons();
+  }
+  render();
   return box;
 }
 
 let infoId = 0;
 
-async function fillPanel(panel, team, options = {}, focusVariant = false) {
+async function fillPanel(panel, team, options = {}, focusVariant = false, query = "") {
   const ticket = Symbol();
   panel._ticket = ticket;
   panel.innerHTML = "";
@@ -330,6 +369,8 @@ async function fillPanel(panel, team, options = {}, focusVariant = false) {
   } else if (team.origin === "dummy") {
     meta.appendChild(el("span", "td-meta-item td-origin", t("team.originFull.dummy")));
     meta.appendChild(el("span", "td-meta-item", t("team.runs.dummy", { n: team.sims || 1 })));
+  } else if (team.estimated || team.weaponVariant) {
+    meta.appendChild(el("span", "td-meta-item", t("team.calculation")));
   } else if (team.sims) {
     meta.appendChild(el("span", "td-meta-item", t("team.sims", { n: team.sims })));
   }
@@ -344,11 +385,9 @@ async function fillPanel(panel, team, options = {}, focusVariant = false) {
   }
   const grid = el("div", "td-members");
   details.appendChild(grid);
-  const variants = variantsBlock(team, (v) => fillPanel(panel, v, options, true), options);
+  const variants = variantsBlock(team, (v, term) => fillPanel(panel, v, options, true, term), options, details, query);
+  panel.appendChild(variants || details);
   const currentRow = variants?.querySelector(".td-variant.is-current");
-  if (currentRow) currentRow.after(details);
-  if (variants) panel.appendChild(variants);
-  if (!currentRow) panel.appendChild(details);
 
   if (focusVariant && currentRow) {
     currentRow.focus({ preventScroll: true });

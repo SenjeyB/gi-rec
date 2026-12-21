@@ -1,6 +1,6 @@
 import { t, lang } from './js/i18n.js';
 import { charLabel, matchesCharacter, weaponLabel, setLabel, statLabel } from './js/labels.js';
-import { toggleDetail, sourceLink, markDpsWarning } from './js/teamdetail.js';
+import { toggleDetail, sourceLink, markDpsWarning, teamDps } from './js/teamdetail.js';
 import { copiesNeeded, subtractCopies, haveCopies, hasCompleteEquipment, charactersInDb, builderExamples, meta as dbMeta } from './js/db.js';
 import * as draft from './js/draft.js';
 import { groupKeys } from './js/store.js';
@@ -251,7 +251,7 @@ function renderBuildDifferences(changes,plan){
 function appendComparisonValues(box,team,baseline){
   const delta = (team.dps / baseline.dps - 1) * 100;
   box.appendChild(createEl('span','comparison-values',T('acquisitions.baselineDps','Baseline: {before} → {after} DPS',{
-    before:fmtDps(baseline.dps),after:fmtDps(team.dps),
+    before:teamDps(baseline),after:teamDps(team),
   })));
   const magnitude = Math.abs(delta);
   const difference = delta === 0 ? '0%' : `${delta > 0 ? '+' : '−'}${magnitude < 0.1 ? '<0.1' : magnitude.toFixed(1)}%`;
@@ -330,6 +330,7 @@ export async function start(ctx){
     dps: t.dps != null ? t.dps : 0,
     build: t.build || null, src: t.src || null, origin: t.origin || null, sims: t.sims || 0,
     dpsWarning: !!t.dpsWarning,
+    estimated: !!t.estimated, weaponVariant: t.weaponVariant,
     kqmCons: !!t.kqmCons, kqmArt: !!t.kqmArt,
     incomplete: !!t.incomplete,
     acquisition: t.acquisition,
@@ -699,6 +700,7 @@ export async function start(ctx){
       src: team.src || null, origin: team.origin || null, sims: team.sims || 0, kqmCons: !!team.kqmCons, kqmArt: !!team.kqmArt,
       incomplete: !!team.incomplete,
       dpsWarning: !!team.dpsWarning,
+      estimated: !!team.estimated, weaponVariant: team.weaponVariant,
       teamIndex: team.teamIndex, buildIndex: team.buildIndex, gen,
     });
     const sameMembers = (a, b)=> a.length === b.length && a.every(m => b.includes(m));
@@ -1355,7 +1357,7 @@ export async function start(ctx){
 }
 
 function dpsCell(cls, team){
-  const cell = createEl('div', cls, (team.origin === 'clear' ? '~' : '') + fmtDps(team.dps));
+  const cell = createEl('div', cls, teamDps(team));
   markDpsWarning(cell, team);
   if(team.origin === 'clear' || team.origin === 'dummy'){
     cell.classList.add('is-real');

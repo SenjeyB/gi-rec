@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-21T22:55:40Z",
+ "generated": "2026-12-21T23:23:26Z",
  "weapons": {
   "absolution": {
    "gameId": 11515,
@@ -148,6 +148,13 @@
    "type": "sword",
    "icon": "UI_EquipIcon_Sword_Samosvist"
   },
+  "blackcliffagate": {
+   "gameId": 14408,
+   "name": "Blackcliff Agate",
+   "rarity": 4,
+   "type": "catalyst",
+   "icon": "UI_EquipIcon_Catalyst_Blackrock"
+  },
   "blackclifflongsword": {
    "gameId": 11408,
    "name": "Blackcliff Longsword",
@@ -169,6 +176,13 @@
    "type": "claymore",
    "icon": "UI_EquipIcon_Claymore_Blackrock"
   },
+  "blackcliffwarbow": {
+   "gameId": 15408,
+   "name": "Blackcliff Warbow",
+   "rarity": 4,
+   "type": "bow",
+   "icon": "UI_EquipIcon_Bow_Blackrock"
+  },
   "blackmarrowlantern": {
    "gameId": 14433,
    "name": "Blackmarrow Lantern",
@@ -189,6 +203,13 @@
    "rarity": 4,
    "type": "claymore",
    "icon": "UI_EquipIcon_Claymore_GlintstoneClaymore"
+  },
+  "blazinglionfang": {
+   "gameId": 12438,
+   "name": "Blazing Lionfang",
+   "icon": "UI_EquipIcon_Claymore_NatlanEventVennessa",
+   "rarity": 4,
+   "type": "claymore"
   },
   "bloodsoakedruins": {
    "gameId": 13516,
@@ -259,6 +280,13 @@
    "rarity": 4,
    "type": "bow",
    "icon": "UI_EquipIcon_Bow_Ultimatum"
+  },
+  "compoundbow": {
+   "gameId": 15407,
+   "name": "Compound Bow",
+   "rarity": 4,
+   "type": "bow",
+   "icon": "UI_EquipIcon_Bow_Exotic"
   },
   "coolsteel": {
    "gameId": 11301,
@@ -393,6 +421,13 @@
    "type": "sword",
    "icon": "UI_EquipIcon_Sword_GlintstoneSword"
   },
+  "emeraldorb": {
+   "gameId": 14304,
+   "name": "Emerald Orb",
+   "rarity": 3,
+   "type": "catalyst",
+   "icon": "UI_EquipIcon_Catalyst_Jade"
+  },
   "endoftheline": {
    "gameId": 15418,
    "name": "End of the Line",
@@ -485,12 +520,26 @@
    "type": "bow",
    "icon": "UI_EquipIcon_Bow_Zephyrus"
   },
+  "ferrousshadow": {
+   "gameId": 12301,
+   "name": "Ferrous Shadow",
+   "rarity": 3,
+   "type": "claymore",
+   "icon": "UI_EquipIcon_Claymore_Glaive"
+  },
   "festeringdesire": {
    "gameId": 11413,
    "name": "Festering Desire",
    "rarity": 4,
    "type": "sword",
    "icon": "UI_EquipIcon_Sword_Magnum"
+  },
+  "filletblade": {
+   "gameId": 11305,
+   "name": "Fillet Blade",
+   "rarity": 3,
+   "type": "sword",
+   "icon": "UI_EquipIcon_Sword_Sashimi"
   },
   "finaleofthedeep": {
    "gameId": 11425,
@@ -569,6 +618,13 @@
    "type": "sword",
    "icon": "UI_EquipIcon_Sword_Widsith"
   },
+  "frostbearer": {
+   "gameId": 14412,
+   "name": "Frostbearer",
+   "rarity": 4,
+   "type": "catalyst",
+   "icon": "UI_EquipIcon_Catalyst_Everfrost"
+  },
   "frostbreath": {
    "gameId": 13435,
    "name": "Frostbreath",
@@ -632,6 +688,13 @@
    "type": "sword",
    "icon": "UI_EquipIcon_Sword_Dawn"
   },
+  "hereticsmoltenblade": {
+   "gameId": 11435,
+   "name": "Heretic's Molten Blade",
+   "rarity": 4,
+   "type": "sword",
+   "icon": "UI_EquipIcon_Sword_SerpentTooth"
+  },
   "huntersbow": {
    "gameId": 15101,
    "name": "Hunter's Bow",
@@ -652,6 +715,13 @@
    "rarity": 5,
    "type": "catalyst",
    "icon": "UI_EquipIcon_Catalyst_Bludnye"
+  },
+  "ibispiercer": {
+   "gameId": 15419,
+   "name": "Ibis Piercer",
+   "rarity": 4,
+   "type": "bow",
+   "icon": "UI_EquipIcon_Bow_Ibis"
   },
   "ironsting": {
    "gameId": 11407,
@@ -701,6 +771,13 @@
    "rarity": 5,
    "type": "sword",
    "icon": "UI_EquipIcon_Sword_Deshret"
+  },
+  "kingssquire": {
+   "gameId": 15417,
+   "name": "King's Squire",
+   "rarity": 4,
+   "type": "bow",
+   "icon": "UI_EquipIcon_Bow_Arakalari"
   },
   "kitaincrossspear": {
    "gameId": 13414,
@@ -793,12 +870,26 @@
    "type": "catalyst",
    "icon": "UI_EquipIcon_Catalyst_Exotic"
   },
+  "masterkey": {
+   "gameId": 12433,
+   "name": "Master Key",
+   "rarity": 4,
+   "type": "claymore",
+   "icon": "UI_EquipIcon_Claymore_Ilmarinen"
+  },
   "memoryofdust": {
    "gameId": 14504,
    "name": "Memory of Dust",
    "rarity": 5,
    "type": "catalyst",
    "icon": "UI_EquipIcon_Catalyst_Kunwu"
+  },
+  "messenger": {
+   "gameId": 15305,
+   "name": "Messenger",
+   "rarity": 3,
+   "type": "bow",
+   "icon": "UI_EquipIcon_Bow_Msg"
   },
   "missivewindspear": {
    "gameId": 13419,
@@ -813,6 +904,13 @@
    "rarity": 5,
    "type": "sword",
    "icon": "UI_EquipIcon_Sword_Narukami"
+  },
+  "mitternachtswaltz": {
+   "gameId": 15412,
+   "name": "Mitternachts Waltz",
+   "rarity": 4,
+   "type": "bow",
+   "icon": "UI_EquipIcon_Bow_Nachtblind"
   },
   "moonpiercer": {
    "gameId": 13417,
@@ -877,12 +975,33 @@
    "type": "sword",
    "icon": "UI_EquipIcon_Sword_XochitlsTube"
   },
+  "pocketgrimoire": {
+   "gameId": 14201,
+   "name": "Pocket Grimoire",
+   "rarity": 2,
+   "type": "catalyst",
+   "icon": "UI_EquipIcon_Catalyst_Pocket"
+  },
   "polarstar": {
    "gameId": 15507,
    "name": "Polar Star",
    "rarity": 5,
    "type": "bow",
    "icon": "UI_EquipIcon_Bow_Worldbane"
+  },
+  "portablepowersaw": {
+   "gameId": 12427,
+   "name": "Portable Power Saw",
+   "rarity": 4,
+   "type": "claymore",
+   "icon": "UI_EquipIcon_Claymore_Mechanic"
+  },
+  "predator": {
+   "gameId": 15415,
+   "name": "Predator",
+   "rarity": 4,
+   "type": "bow",
+   "icon": "UI_EquipIcon_Bow_Predator"
   },
   "primordialjadecutter": {
    "gameId": 11505,
@@ -919,6 +1038,13 @@
    "type": "catalyst",
    "icon": "UI_EquipIcon_Catalyst_Proto"
   },
+  "prototypearchaic": {
+   "gameId": 12406,
+   "name": "Prototype Archaic",
+   "rarity": 4,
+   "type": "claymore",
+   "icon": "UI_EquipIcon_Claymore_Proto"
+  },
   "prototypecrescent": {
    "gameId": 15406,
    "name": "Prototype Crescent",
@@ -954,6 +1080,20 @@
    "type": "claymore",
    "icon": "UI_EquipIcon_Claymore_Perdue"
   },
+  "rangegauge": {
+   "gameId": 15427,
+   "name": "Range Gauge",
+   "rarity": 4,
+   "type": "bow",
+   "icon": "UI_EquipIcon_Bow_Mechanic"
+  },
+  "ravenbow": {
+   "gameId": 15301,
+   "name": "Raven Bow",
+   "rarity": 3,
+   "type": "bow",
+   "icon": "UI_EquipIcon_Bow_Crowfeather"
+  },
   "recurvebow": {
    "gameId": 15303,
    "name": "Recurve Bow",
@@ -988,6 +1128,27 @@
    "rarity": 4,
    "type": "catalyst",
    "icon": "UI_EquipIcon_Catalyst_Isikhulu"
+  },
+  "royalbow": {
+   "gameId": 15404,
+   "name": "Royal Bow",
+   "rarity": 4,
+   "type": "bow",
+   "icon": "UI_EquipIcon_Bow_Theocrat"
+  },
+  "royalgreatsword": {
+   "gameId": 12404,
+   "name": "Royal Greatsword",
+   "rarity": 4,
+   "type": "claymore",
+   "icon": "UI_EquipIcon_Claymore_Theocrat"
+  },
+  "royalgrimoire": {
+   "gameId": 14404,
+   "name": "Royal Grimoire",
+   "rarity": 4,
+   "type": "catalyst",
+   "icon": "UI_EquipIcon_Catalyst_Theocrat"
   },
   "royallongsword": {
    "gameId": 11404,
@@ -1059,6 +1220,13 @@
    "type": "bow",
    "icon": "UI_EquipIcon_Bow_Gurabad"
   },
+  "seasonedhuntersbow": {
+   "gameId": 15201,
+   "name": "Seasoned Hunter's Bow",
+   "rarity": 2,
+   "type": "bow",
+   "icon": "UI_EquipIcon_Bow_Old"
+  },
   "sequenceofsolitude": {
    "gameId": 15432,
    "name": "Sequence of Solitude",
@@ -1107,6 +1275,27 @@
    "rarity": 5,
    "type": "bow",
    "icon": "UI_EquipIcon_Bow_Arcdange"
+  },
+  "silversword": {
+   "gameId": 11201,
+   "name": "Silver Sword",
+   "rarity": 2,
+   "type": "sword",
+   "icon": "UI_EquipIcon_Sword_Silver"
+  },
+  "skyridergreatsword": {
+   "gameId": 12306,
+   "name": "Skyrider Greatsword",
+   "rarity": 3,
+   "type": "claymore",
+   "icon": "UI_EquipIcon_Claymore_Mitsurugi"
+  },
+  "skyridersword": {
+   "gameId": 11306,
+   "name": "Skyrider Sword",
+   "rarity": 3,
+   "type": "sword",
+   "icon": "UI_EquipIcon_Sword_Mitsurugi"
   },
   "skywardatlas": {
    "gameId": 14501,
@@ -1220,6 +1409,20 @@
    "type": "catalyst",
    "icon": "UI_EquipIcon_Catalyst_Figurines"
   },
+  "starsealededict": {
+   "gameId": 14525,
+   "name": "Starsealed Edict",
+   "rarity": 5,
+   "type": "catalyst",
+   "icon": "UI_EquipIcon_Catalyst_Chernaya"
+  },
+  "sturdybone": {
+   "gameId": 11430,
+   "name": "Sturdy Bone",
+   "rarity": 4,
+   "type": "sword",
+   "icon": "UI_EquipIcon_Sword_Umpakati"
+  },
   "summitshaper": {
    "gameId": 11504,
    "name": "Summit Shaper",
@@ -1240,6 +1443,13 @@
    "rarity": 5,
    "type": "catalyst",
    "icon": "UI_EquipIcon_Catalyst_MechaPufferfish"
+  },
+  "swordofdescension": {
+   "gameId": 11412,
+   "name": "Sword of Descension",
+   "rarity": 4,
+   "type": "sword",
+   "icon": "UI_EquipIcon_Sword_Psalmus"
   },
   "swordofnarzissenkreuz": {
    "gameId": 11428,
@@ -1317,6 +1527,13 @@
    "rarity": 5,
    "type": "bow",
    "icon": "UI_EquipIcon_Bow_Pledge"
+  },
+  "theflute": {
+   "gameId": 11402,
+   "name": "The Flute",
+   "rarity": 4,
+   "type": "sword",
+   "icon": "UI_EquipIcon_Sword_Troupe"
   },
   "thestringless": {
    "gameId": 15402,
@@ -1402,6 +1619,13 @@
    "type": "catalyst",
    "icon": "UI_EquipIcon_Catalyst_Alaya"
   },
+  "twinnephrite": {
+   "gameId": 14305,
+   "name": "Twin Nephrite",
+   "rarity": 3,
+   "type": "catalyst",
+   "icon": "UI_EquipIcon_Catalyst_Phoney"
+  },
   "ultimateoverlordsmegamagicsword": {
    "gameId": 12426,
    "name": "\"Ultimate Overlord's Mega Magic Sword\"",
@@ -1471,6 +1695,13 @@
    "rarity": 4,
    "type": "claymore",
    "icon": "UI_EquipIcon_Claymore_Exotic"
+  },
+  "whiteirongreatsword": {
+   "gameId": 12303,
+   "name": "White Iron Greatsword",
+   "rarity": 3,
+   "type": "claymore",
+   "icon": "UI_EquipIcon_Claymore_Tin"
   },
   "whitelakefrostfeather": {
    "gameId": 11520,
@@ -2017,7 +2248,7 @@
    "rarity": 5,
    "type": "catalyst",
    "icon": "UI_EquipIcon_Catalyst_Chernaya",
-   "inDb": false
+   "inDb": true
   },
   "summitshaper": {
    "gameId": 11504,

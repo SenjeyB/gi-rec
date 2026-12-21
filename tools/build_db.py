@@ -56,6 +56,7 @@ SITE = os.environ.get("GIREC_SITE") or os.path.dirname(ROOT)
 DATA = os.path.join(SITE, "data")
 STYGIAN = os.path.join(ROOT, "stygian_snapshot.json")
 COMMUNITY = os.path.join(ROOT, "community_sims.json")
+VARIANTS = os.path.join(ROOT, "build_variants.json")
 MHYDPS = os.path.join(ROOT, "mhydps_snapshot.json")
 YSHELPER = os.path.join(ROOT, "yshelper_snapshot.json")
 FREE_WEAPONS = {"exaiphanesblade"}
@@ -652,6 +653,76 @@ def load_mhydps(existing: List[dict]) -> List[dict]:
     return out
 
 
+def expand_variants(sims, variants):
+    if variants.get("version") != 1:
+        raise ValueError("Unsupported build variants version")
+    by_key = {s["key"]: s for s in sims}
+    seen = set()
+
+    def variant(group, change, dps, estimated):
+        base = by_key[group["base"]]
+        char = group["char"]
+        if len(set(base["chars"])) != 4 or char not in base["chars"] or not single_target(base, allow_unknown=True):
+            raise ValueError(f"Invalid source build for {char}")
+        if not 0 < dps < float("inf"):
+            raise ValueError("Invalid variant DPS")
+        key = f"{base['key']}-{char}-{change}"
+        if key in seen:
+            raise ValueError(f"Duplicate variant {key}")
+        seen.add(key)
+        team = [dict(m) for m in base["team"]]
+        member = next(m for m in team if m["name"] == char)
+        sim = {"id": None, "key": key, "chars": base["chars"], "team": team, "dps": dps,
+               "engine": base.get("engine"), "simVersion": base.get("simVersion", ""),
+               "reconstructed": True, "estimated": estimated}
+        return sim, member
+
+    for item in variants["constellations"]:
+        level = item["cons"]
+        sim, member = variant(item, f"c{level}", item["dps"], True)
+        if level == member["cons"] or level not in range(7):
+            raise ValueError(f"Invalid constellation for {item['char']}")
+        member["cons"] = level
+        yield sim
+
+    for group in variants["weapons"]:
+        base = by_key[group["base"]]
+        char = group["char"]
+        source = next(m for m in base["team"] if m["name"] == char)
+        reference = [source["weapon"], source["refine"]]
+        relative = group["relative"]
+        if relative:
+            anchors = [r[2] for r in group["rows"] if r[:2] == reference]
+            if len(anchors) != 1 or anchors[0] <= 0:
+                raise ValueError(f"Missing or ambiguous reference weapon for {char}")
+        for row in group["rows"]:
+            weapon, refine, value, main, *extra = row
+            if relative and [weapon, refine] == reference:
+                continue
+            if not weapon or refine not in range(1, 6) or len(main) not in (0, 3):
+                raise ValueError(f"Invalid equipment for {char}")
+            dps = base["dps"] * value / anchors[0] if relative else value
+            budget = "standard" if group["kqmArt"] else "extra"
+            sim, member = variant(group, f"{weapon}-r{refine}-{budget}", dps, relative)
+            sim["weaponVariant"] = char
+            sim["simVersion"] = f"roster-{base['key']}-{char}-{budget}"
+            if group.get("talents"):
+                for slot in sim["team"]:
+                    slot["talents"] = [group["talents"]] * 3
+            for field in ("weaponProxy", "mods", "modifierSources", "unverifiedModifiers",
+                          "total", "rollCounts", "subValues", "kqmArtOverride"):
+                member.pop(field, None)
+            member.update(weapon=weapon, refine=refine, main=main, subs={}, kqmArt=group["kqmArt"])
+            if extra:
+                rolls, = extra
+                if not rolls.keys() <= SUB_KEYS or any(n < 0 for n in rolls.values()):
+                    raise ValueError(f"Invalid artifact rolls for {char}")
+                member["subs"] = {k: 2 + rolls.get(k, 0) for k in KQM_ROLL}
+                if sum(member["subs"].values()) != 40 or not kqm_artifacts(member["subs"], member["sets"]):
+                    raise ValueError(f"Invalid KQMS budget for {char}")
+            yield sim
+
+
 def load_community() -> List[dict]:
     if not os.path.exists(COMMUNITY):
         return []
@@ -659,7 +730,9 @@ def load_community() -> List[dict]:
         snapshot = json.load(f)
     if snapshot.get("version") != 1:
         raise ValueError("Unsupported community simulation snapshot version")
-    return [audit_community_sim(normalize_sim(s)) for s in snapshot["simulations"]]
+    sims = [audit_community_sim(normalize_sim(s)) for s in snapshot["simulations"]]
+    with open(VARIANTS, encoding="utf-8") as f:
+        return sims + list(expand_variants(sims, json.load(f)))
 
 
 def load_names() -> Dict[str, dict]:
@@ -828,6 +901,10 @@ def build(sims: List[dict], char_idx: Dict[str, str], weapons: Dict[str, dict],
             agg["source"] = s["source"]
         if s.get("reconstructed"):
             agg["reconstructed"] = True
+        if s.get("estimated"):
+            agg["estimated"] = True
+        if s.get("weaponVariant"):
+            agg["weaponVariant"] = s["weaponVariant"]
         if warning:
             agg["dpsWarning"] = True
         agg["dps"].append(s["dps"])
@@ -918,6 +995,9 @@ def build(sims: List[dict], char_idx: Dict[str, str], weapons: Dict[str, dict],
                 out_builds[-1]["key"] = agg["keys"][0]
             if agg.get("reconstructed"):
                 out_builds[-1]["reconstructed"] = True
+            for field in ("estimated", "weaponVariant"):
+                if field in agg:
+                    out_builds[-1][field] = agg[field]
             if agg.get("dpsWarning"):
                 out_builds[-1]["dpsWarning"] = True
             out_stats.append(pack_stats(agg["members"]))
