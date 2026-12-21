@@ -67,6 +67,8 @@ RU_SET_FALLBACKS = {
 }
 CATALOG_FALLBACKS = {
     "weapon": {
+        "12438": {"rank": 4, "type": "WEAPON_CLAYMORE", "icon": "UI_EquipIcon_Claymore_NatlanEventVennessa",
+                  "en": "Blazing Lionfang", "ru": "Пламенный клык льва"},
         "15517": {"rank": 5, "type": "WEAPON_BOW", "icon": "UI_EquipIcon_Bow_Ullr",
                   "en": "Silverdawn", "ru": "Серебряный рассвет"},
         "12517": {"rank": 5, "type": "WEAPON_CLAYMORE", "icon": "UI_EquipIcon_Claymore_Anchor",
@@ -574,8 +576,9 @@ def load_localized() -> Dict[str, Dict[str, Dict[str, str]]]:
             for wid, v in en_items.items():
                 key = slug(v["name"])
                 label = (loc_items.get(wid) or {}).get("name") or v["name"]
-                if kind == "sets" and lang == "ru" and not re.search("[А-Яа-яЁё]", label):
-                    label = RU_SET_FALLBACKS.get(key, label)
+                if lang == "ru" and not re.search("[А-Яа-яЁё]", label):
+                    fallback = CATALOG_FALLBACKS.get(path, {}).get(wid, {}).get("ru")
+                    label = fallback or (RU_SET_FALLBACKS.get(key, label) if kind == "sets" else label)
                 bucket[kind][key] = label
         out[lang] = bucket
         print(f"  {lang}: персонажей {len(bucket['chars'])}, "

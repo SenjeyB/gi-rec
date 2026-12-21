@@ -24,6 +24,22 @@ class LocalizedNamesTest(unittest.TestCase):
         self.assertEqual(chars, {"mitya": "Mitya", "valeriy": "Valeriy", "ayaka": "Kamisato Ayaka", "luminecryo": "MC (Cryo)"})
 
 
+class LocalizedWeaponsTest(unittest.TestCase):
+    def test_blazing_lionfang_fallback_keeps_the_russian_catalog_name_if_present(self):
+        english = {"12438": {"name": "Blazing Lionfang"}}
+        russian = {"12438": {"name": "Blazing Lionfang"}}
+
+        def catalog(kind):
+            if kind == "weapon":
+                return english, {"en": english, "ru": russian}
+            return {}, {"en": {}, "ru": {}}
+
+        with patch("build_db.game_catalog", side_effect=catalog):
+            self.assertEqual(load_localized()["ru"]["weapons"]["blazinglionfang"], "Пламенный клык льва")
+            russian["12438"]["name"] = "Новое название"
+            self.assertEqual(load_localized()["ru"]["weapons"]["blazinglionfang"], "Новое название")
+
+
 class LocalizedSetsTest(unittest.TestCase):
     def test_missing_set_translations_use_fallbacks_but_keep_catalog_translations(self):
         english = {"15047": {"name": "Scarlet Proof"}, "15048": {"name": "Heart of the Furnace"}}
