@@ -207,9 +207,9 @@
   "blazinglionfang": {
    "gameId": 12438,
    "name": "Blazing Lionfang",
-   "icon": "UI_EquipIcon_Claymore_NatlanEventVennessa",
    "rarity": 4,
-   "type": "claymore"
+   "type": "claymore",
+   "icon": "UI_EquipIcon_Claymore_NatlanEventVennessa"
   },
   "bloodsoakedruins": {
    "gameId": 13516,
