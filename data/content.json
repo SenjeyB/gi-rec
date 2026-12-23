@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-16T11:50:14Z",
+ "generated": "2026-12-23T18:26:16Z",
  "abyss": {
   "start": "2026-12-16",
   "end": "2027-01-15",
@@ -86,44 +86,51 @@
   ]
  },
  "onslaught": {
-  "start": "2026-11-11",
-  "end": "2026-12-15",
-  "source": "https://genshin-impact.fandom.com/wiki/Stygian_Onslaught/2026-11-11",
+  "start": "2026-12-23",
+  "end": "2027-01-16",
+  "source": "https://genshin-impact.fandom.com/wiki/Stygian_Onslaught/2026-12-23",
   "bosses": [
    {
-    "id": "wavebinder",
-    "elements": [
-     "electro"
-    ],
+    "id": "chimeric-shellspinner",
+    "elements": [],
     "tags": [
      {
-      "en": "Glimmer",
-      "ru": "Glimmer"
+      "en": "High-frequency DMG",
+      "ru": "High-frequency DMG"
+     },
+     {
+      "en": "Stellar Glimmer",
+      "ru": "Звёздный блеск"
      }
     ]
    },
    {
-    "id": "emperor-of-fire-and-iron",
+    "id": "guardian-blade-of-drifting-snow",
     "elements": [
-     "hydro"
+     "electro",
+     "anemo",
+     "pyro"
     ],
     "tags": []
    },
    {
-    "id": "radiant-moongecko",
+    "id": "battle-hardened-glacial-wolf",
     "elements": [
-     "geo"
+     "pyro",
+     "anemo",
+     "electro",
+     "anemo"
     ],
     "tags": [
      {
-      "en": "Healing",
-      "ru": "Healing"
+      "en": "/ / Reaction Advantage",
+      "ru": "/ / Reaction Advantage"
      }
     ]
    }
   ],
   "details": {
-   "key": "2026-11-11 10:00:00|101301,101302,101303,101304,101305,101306",
+   "key": "2026-12-23 10:00:00|101401,101402,101403,101404,101405,101406",
    "difficulties": [
     {
      "id": 1,
@@ -142,86 +149,83 @@
      "bosses": [
       {
        "form": {
-        "en": "Wavebinder: Normal",
-        "ru": "Удерживающий волны: Обычная форма"
+        "en": "Chimeric Shellspinner: Normal",
+        "ru": "Химерный морской зверь: Обычная форма"
        },
        "advantage": {
-        "en": "Stellar Glimmer characters | {el:electro} characters",
-        "ru": "Персонажи реакции Звёздный блеск | Персонажи {el:electro}"
+        "en": "High-Frequency DMG Characters | Stellar Glimmer Characters",
+        "ru": "Персонажи частого урона | Персонажи Звёздного блеска"
        },
        "mechanics": [
         {
          "title": {
-          "en": "Courage Against the Cold",
-          "ru": "Морозная храбрость"
+          "en": "Sturdy Shell",
+          "ru": "Твёрдый панцирь"
          },
          "text": {
-          "en": "At intervals, this Nemesis will take out a flask and drink deeply to build up Courage. If it is affected by {hl}Radiance: Stellar Glimmer{/hl} while drinking, it will gain Courage at a reduced rate. Dealing {hl}Electro DMG{/hl} to it will also reduce its Courage. {hl}Electro DMG considered to be DMG from the corresponding Stellar Glimmer Reaction{/hl} will reduce Courage by a significantly greater amount.",
-          "ru": "Через определённые промежутки времени сильный противник достаёт термос и пьёт большими глотками, накапливая Храбрость. Если во время питья он находится под действием эффекта {hl}Сияние: Звёздный блеск{/hl}, скорость накопления Храбрости снижается. Кроме того, при получении {hl}урона Электро{/hl} его Храбрость уменьшается; если же полученный {hl}урон Электро считается уроном соответствующей реакции Звёздный блеск{/hl}, Храбрость уменьшается значительно сильнее."
+          "en": "When battle begins, the Nemesis pulls into its hard shell, gaining {hl}high All Elemental RES and Physical RES{/hl}. Each hit builds up Rage, and fully building it up will enrage the Nemesis. After becoming enraged twice, it launches a powerful spinning attack.",
+          "ru": "В начале битвы сильный противник прячется в твёрдом панцире и получает {hl}повышенное сопротивление всем элементам и физ. сопротивление{/hl}. Получая удары, он накапливает гнев. Когда шкала заполняется, противник приходит в ярость. После второго приступа ярости он выполняет мощную Вертушку."
          }
         },
         {
          "title": {
-          "en": "Valiant State",
-          "ru": "Состояние Отваги"
+          "en": "Flip Response",
+          "ru": "Привычка переворачиваться"
          },
          "text": {
-          "en": "Once the Nemesis's Courage is full, it will enter the Valiant state, causing its attacks to become more ferocious and {hl}greatly increasing all Elemental RES and Physical RES{/hl}. While in this state, its Courage will be continuously consumed, and it will exit the state once its Courage is depleted.",
-          "ru": "Когда Храбрость сильного противника накапливается до максимума, он переходит в состояние Отваги: его атаки становятся более яростными, а {hl}сопротивление всем элементам и физ. сопротивление значительно повышаются{/hl}. В этом состоянии Храбрость непрерывно расходуется. Когда она заканчивается, противник выходит из этого состояния."
+          "en": "After the spinning attack ends, the Nemesis enters the Enraged State. If it is affected by {hl}Radiance: Stellar Glimmer{/hl} during the attack, the spin will be interrupted, causing it to enter the Enraged State ahead of time.",
+          "ru": "После завершения Вертушки сильный противник переходит в состояние крайней ярости. Если во время этой атаки на него действует эффект {hl}Сияние: Звёздный блеск{/hl}, Вертушка прерывается, и противник досрочно переходит в это состояние."
+         }
+        },
+        {
+         "title": {
+          "en": "Enraged State",
+          "ru": "Состояние крайней ярости"
+         },
+         "text": {
+          "en": "While in this state, the Nemesis {hl}loses the extra RES gained while turtled up{/hl} and steadily drains Rage. Once its Rage runs out, it exits the state and retreats back into its shell.",
+          "ru": "В этой форме сильный противник {hl}теряет дополнительное сопротивление, полученное при Уходе в панцирь{/hl}. Он непрерывно расходует гнев. Когда гнев иссякает, он выходит из этого состояния и снова прячется в панцирь."
          }
         }
        ]
       },
       {
        "form": {
-        "en": "Emperor of Fire and Iron: Normal",
-        "ru": "Император огня и железа: Обычная форма"
+        "en": "Guardian Blade of Drifting Snow: Normal",
+        "ru": "Разящая вьюга: Обычная форма"
        },
        "advantage": {
-        "en": "{el:hydro} characters",
-        "ru": "{el:hydro}"
+        "en": "Stellar Glimmer characters | {el:electro}{el:anemo}{el:pyro} characters",
+        "ru": "Персонажи реакции Звёздного блеска | Персонажи {el:electro}{el:anemo}{el:pyro}"
        },
        "mechanics": [
         {
          "title": {
-          "en": "Molten Crown",
-          "ru": "Огненная корона-рога"
+          "en": "Ice Coffin",
+          "ru": "Ледяной гроб"
          },
          "text": {
-          "en": "The twin molten horns located high up on the body of the Emperor of Fire and Iron are {hl}Pyro-aligned{/hl} organs that enable it to unleash more vicious elemental attacks and grant it even stronger defensive capabilities. When unleashing certain attacks, its twin molten horns will {hl}stay close to the ground{/hl}, providing an opportunity to {hl}use Elemental Reactions to destroy them{/hl}. Once the Pyro element stored within the twin molten horns is exhausted, they will be destroyed and cannot be restored for a period of time.",
-          "ru": "Двойной рог, расположенный высоко на Императоре огня и железа, является органом {hl}Пиро{/hl}, который позволяет ему использовать более мощные элементальные атаки и наделяют его ещё более сильными оборонительными возможностями. Когда он использует определённые атаки, его Двойной рог находится {hl}близко к земле{/hl}, что даёт отличную возможность {hl}использовать элементальные реакции для уничтожения рогов{/hl}. Как только элемент Пиро внутри Двойного рога исчезнет, рога будут уничтожены и не смогут быть восстановлены в течение некоторого времени."
+          "en": "During battle, when the Nemesis's HP falls below a certain threshold, it will encase itself in an Ice Coffin and gain a {hl}Cryo Ward{/hl} to protect itself. This can only occur once per challenge. While the Ice Coffin is active, the Nemesis will continuously unleash icy storms around itself. If the Ice Coffin is not destroyed, the Nemesis restores a portion of its HP and creates ice swords to launch a counterattack. However, if the Ice Coffin sustaining its life is destroyed, it enters a weakened state for a period of time and takes backlash DMG. If the Nemesis is affected by {hl}Radiance: Stellar Glimmer{/hl}, {hl}Electro and Anemo{/hl} attacks will destroy the Ice Coffin more effectively.",
+          "ru": "Во время боя, когда HP сильного противника опускается ниже определённого значения, он запечатывает себя в ледяном гробу, используя {hl}Крио барьер{/hl} ледяного гроба для защиты. Этот эффект срабатывает лишь один раз за испытание. Пока ледяной гроб активен, сильный противник непрерывно вызывает вокруг себя ледяной шторм. Если ледяной гроб не разбить, то сильный противник восстанавливает часть HP, создаёт ледяной клинок и наносит ответный удар. Но если ледяной гроб, поддерживающий его жизнь, удалось разбить, то он на некоторое время ослабнет и получит отражённый урон. Когда сильный противник находится под воздействием эффекта {hl}Сияние: Звёздный блеск{/hl}, {hl}Электро и Анемо{/hl} атаки эффективнее разрушают этот ледяной гроб."
          }
         }
        ]
       },
       {
        "form": {
-        "en": "Radiant Moongecko: Normal",
-        "ru": "Лучезарный лунный геккон: Обычная форма"
+        "en": "Battle-Hardened Glacial Wolf: Normal",
+        "ru": "Бывалый ледниковый волк: Обычная форма"
        },
-       "advantage": {
-        "en": "{el:geo} Characters | Healing Characters",
-        "ru": "Персонажи {el:geo} | Лечащие персонажи"
-       },
+       "advantage": null,
        "mechanics": [
         {
          "title": {
-          "en": "Radiant Cocoon",
-          "ru": "Сияющий кокон"
+          "en": "Ancestral Wolf Spirit",
+          "ru": "Дух-Предок волка"
          },
          "text": {
-          "en": "After battle begins, the Nemesis harnesses Geo to apply Radiant Cocoon to characters and increase its own Geo RES. Characters afflicted by Radiant Cocoon {hl}deal less DMG and receive less healing{/hl}. {hl}When a character's HP is restored to full through healing{/hl}, they break free from the cocoon and gain the Disentangled effect, which boosts their abilities for a short time. Once any character in the party successfully breaks free, the Nemesis loses the Geo RES granted by Radiant Cocoon.",
-          "ru": "В начале боя сильный противник использует силу Гео, чтобы опутать персонажей сияющим коконом, и повышает своё Гео сопротивление. Персонажи в коконе {hl}наносят меньше урона и получают меньше лечения{/hl}. Когда {hl}лечение восполняет HP персонажа до максимума{/hl}, он разрывает кокон и получает эффект Освобождение, временно повышающий его характеристики. Как только любой персонаж в отряде освободится, противник потеряет Гео сопротивление от сияющего кокона."
-         }
-        },
-        {
-         "title": {
-          "en": "Voidstep Reverberation",
-          "ru": "Шаг в пустоту"
-         },
-         "text": {
-          "en": "During battle, the Nemesis leaves a Moonstone Anchor in its place before leaping to higher ground to prepare for Voidstep Reverberation. Some time later, it unleashes a large and powerful AoE strike. Use {hl}methods suited to dealing with Geo{/hl} to break through the multiple Geo ward layers on the Moonstone Anchor. Destroying the Moonstone Anchor interrupts the skill's charge-up and deals massive DMG to the Nemesis. The more DMG the Moonstone Anchor takes during the preparation phase, the greater the DMG dealt to the Nemesis when the Moonstone Anchor is destroyed.",
-          "ru": "В бою противник оставляет на своём изначальном месте якорный лунный камень и взмывает вверх, готовясь к приёму Шаг в пустоту: через некоторое время он совершит мощную атаку по большой площади. Можно использовать {hl}способы противодействия Гео{/hl}, чтобы разрушить многослойный Гео барьер якорного лунного камня и уничтожить его. Его уничтожение прерывает подготовку атаки и наносит противнику значительный урон. Чем больше урона получит камень во время подготовки, тем больше урона будет нанесено противнику при уничтожении камня."
+          "en": "During the combat, the powerful opponent will summon an \"Ancestral Wolf Spirit\" to fight by its side. While blessed by the spirit, the opponent's {hl}all Elemental and Physical RES are significantly increased{/hl}. As a spiritual entity, the \"Ancestral Wolf Spirit\" is protected by a special Cryo Ward that can only be broken by {hl}Pyro or Electro Swirl Reactions{/hl}. Once the Ward is shattered, the spirit will vanish, leaving the opponent temporarily paralyzed.",
+          "ru": "В бою сильный противник призывает Духа-Предка волка и сражается вместе с ним. Пока противник находится под защитой духа, {hl}физическое сопротивление и сопротивление всем элементам противника значительно повышаются{/hl}. Как духовная сущность, Дух-Предок волка обладает особым Крио барьером, который можно разрушить только с помощью {hl}реакций Пиро Рассеивание или Электро Рассеивание{/hl}. После разрушения барьера Дух-Предок волка исчезает, а противник на короткое время впадает в состояние оглушения."
          }
         }
        ]
@@ -245,86 +249,83 @@
      "bosses": [
       {
        "form": {
-        "en": "Wavebinder: Normal",
-        "ru": "Удерживающий волны: Обычная форма"
+        "en": "Chimeric Shellspinner: Normal",
+        "ru": "Химерный морской зверь: Обычная форма"
        },
        "advantage": {
-        "en": "Stellar Glimmer characters | {el:electro} characters",
-        "ru": "Персонажи реакции Звёздный блеск | Персонажи {el:electro}"
+        "en": "High-Frequency DMG Characters | Stellar Glimmer Characters",
+        "ru": "Персонажи частого урона | Персонажи Звёздного блеска"
        },
        "mechanics": [
         {
          "title": {
-          "en": "Courage Against the Cold",
-          "ru": "Морозная храбрость"
+          "en": "Sturdy Shell",
+          "ru": "Твёрдый панцирь"
          },
          "text": {
-          "en": "At intervals, this Nemesis will take out a flask and drink deeply to build up Courage. If it is affected by {hl}Radiance: Stellar Glimmer{/hl} while drinking, it will gain Courage at a reduced rate. Dealing {hl}Electro DMG{/hl} to it will also reduce its Courage. {hl}Electro DMG considered to be DMG from the corresponding Stellar Glimmer Reaction{/hl} will reduce Courage by a significantly greater amount.",
-          "ru": "Через определённые промежутки времени сильный противник достаёт термос и пьёт большими глотками, накапливая Храбрость. Если во время питья он находится под действием эффекта {hl}Сияние: Звёздный блеск{/hl}, скорость накопления Храбрости снижается. Кроме того, при получении {hl}урона Электро{/hl} его Храбрость уменьшается; если же полученный {hl}урон Электро считается уроном соответствующей реакции Звёздный блеск{/hl}, Храбрость уменьшается значительно сильнее."
+          "en": "When battle begins, the Nemesis pulls into its hard shell, gaining {hl}high All Elemental RES and Physical RES{/hl}. Each hit builds up Rage, and fully building it up will enrage the Nemesis. After becoming enraged twice, it launches a powerful spinning attack.",
+          "ru": "В начале битвы сильный противник прячется в твёрдом панцире и получает {hl}повышенное сопротивление всем элементам и физ. сопротивление{/hl}. Получая удары, он накапливает гнев. Когда шкала заполняется, противник приходит в ярость. После второго приступа ярости он выполняет мощную Вертушку."
          }
         },
         {
          "title": {
-          "en": "Valiant State",
-          "ru": "Состояние Отваги"
+          "en": "Flip Response",
+          "ru": "Привычка переворачиваться"
          },
          "text": {
-          "en": "Once the Nemesis's Courage is full, it will enter the Valiant state, causing its attacks to become more ferocious and {hl}greatly increasing all Elemental RES and Physical RES{/hl}. While in this state, its Courage will be continuously consumed, and it will exit the state once its Courage is depleted.",
-          "ru": "Когда Храбрость сильного противника накапливается до максимума, он переходит в состояние Отваги: его атаки становятся более яростными, а {hl}сопротивление всем элементам и физ. сопротивление значительно повышаются{/hl}. В этом состоянии Храбрость непрерывно расходуется. Когда она заканчивается, противник выходит из этого состояния."
+          "en": "After the spinning attack ends, the Nemesis enters the Enraged State. If it is affected by {hl}Radiance: Stellar Glimmer{/hl} during the attack, the spin will be interrupted, causing it to enter the Enraged State ahead of time.",
+          "ru": "После завершения Вертушки сильный противник переходит в состояние крайней ярости. Если во время этой атаки на него действует эффект {hl}Сияние: Звёздный блеск{/hl}, Вертушка прерывается, и противник досрочно переходит в это состояние."
+         }
+        },
+        {
+         "title": {
+          "en": "Enraged State",
+          "ru": "Состояние крайней ярости"
+         },
+         "text": {
+          "en": "While in this state, the Nemesis {hl}loses the extra RES gained while turtled up{/hl} and steadily drains Rage. Once its Rage runs out, it exits the state and retreats back into its shell.",
+          "ru": "В этой форме сильный противник {hl}теряет дополнительное сопротивление, полученное при Уходе в панцирь{/hl}. Он непрерывно расходует гнев. Когда гнев иссякает, он выходит из этого состояния и снова прячется в панцирь."
          }
         }
        ]
       },
       {
        "form": {
-        "en": "Emperor of Fire and Iron: Normal",
-        "ru": "Император огня и железа: Обычная форма"
+        "en": "Guardian Blade of Drifting Snow: Normal",
+        "ru": "Разящая вьюга: Обычная форма"
        },
        "advantage": {
-        "en": "{el:hydro} characters",
-        "ru": "{el:hydro}"
+        "en": "Stellar Glimmer characters | {el:electro}{el:anemo}{el:pyro} characters",
+        "ru": "Персонажи реакции Звёздного блеска | Персонажи {el:electro}{el:anemo}{el:pyro}"
        },
        "mechanics": [
         {
          "title": {
-          "en": "Molten Crown",
-          "ru": "Огненная корона-рога"
+          "en": "Ice Coffin",
+          "ru": "Ледяной гроб"
          },
          "text": {
-          "en": "The twin molten horns located high up on the body of the Emperor of Fire and Iron are {hl}Pyro-aligned{/hl} organs that enable it to unleash more vicious elemental attacks and grant it even stronger defensive capabilities. When unleashing certain attacks, its twin molten horns will {hl}stay close to the ground{/hl}, providing an opportunity to {hl}use Elemental Reactions to destroy them{/hl}. Once the Pyro element stored within the twin molten horns is exhausted, they will be destroyed and cannot be restored for a period of time.",
-          "ru": "Двойной рог, расположенный высоко на Императоре огня и железа, является органом {hl}Пиро{/hl}, который позволяет ему использовать более мощные элементальные атаки и наделяют его ещё более сильными оборонительными возможностями. Когда он использует определённые атаки, его Двойной рог находится {hl}близко к земле{/hl}, что даёт отличную возможность {hl}использовать элементальные реакции для уничтожения рогов{/hl}. Как только элемент Пиро внутри Двойного рога исчезнет, рога будут уничтожены и не смогут быть восстановлены в течение некоторого времени."
+          "en": "During battle, when the Nemesis's HP falls below a certain threshold, it will encase itself in an Ice Coffin and gain a {hl}Cryo Ward{/hl} to protect itself. This can only occur once per challenge. While the Ice Coffin is active, the Nemesis will continuously unleash icy storms around itself. If the Ice Coffin is not destroyed, the Nemesis restores a portion of its HP and creates ice swords to launch a counterattack. However, if the Ice Coffin sustaining its life is destroyed, it enters a weakened state for a period of time and takes backlash DMG. If the Nemesis is affected by {hl}Radiance: Stellar Glimmer{/hl}, {hl}Electro and Anemo{/hl} attacks will destroy the Ice Coffin more effectively.",
+          "ru": "Во время боя, когда HP сильного противника опускается ниже определённого значения, он запечатывает себя в ледяном гробу, используя {hl}Крио барьер{/hl} ледяного гроба для защиты. Этот эффект срабатывает лишь один раз за испытание. Пока ледяной гроб активен, сильный противник непрерывно вызывает вокруг себя ледяной шторм. Если ледяной гроб не разбить, то сильный противник восстанавливает часть HP, создаёт ледяной клинок и наносит ответный удар. Но если ледяной гроб, поддерживающий его жизнь, удалось разбить, то он на некоторое время ослабнет и получит отражённый урон. Когда сильный противник находится под воздействием эффекта {hl}Сияние: Звёздный блеск{/hl}, {hl}Электро и Анемо{/hl} атаки эффективнее разрушают этот ледяной гроб."
          }
         }
        ]
       },
       {
        "form": {
-        "en": "Radiant Moongecko: Normal",
-        "ru": "Лучезарный лунный геккон: Обычная форма"
+        "en": "Battle-Hardened Glacial Wolf: Normal",
+        "ru": "Бывалый ледниковый волк: Обычная форма"
        },
-       "advantage": {
-        "en": "{el:geo} Characters | Healing Characters",
-        "ru": "Персонажи {el:geo} | Лечащие персонажи"
-       },
+       "advantage": null,
        "mechanics": [
         {
          "title": {
-          "en": "Radiant Cocoon",
-          "ru": "Сияющий кокон"
+          "en": "Ancestral Wolf Spirit",
+          "ru": "Дух-Предок волка"
          },
          "text": {
-          "en": "After battle begins, the Nemesis harnesses Geo to apply Radiant Cocoon to characters and increase its own Geo RES. Characters afflicted by Radiant Cocoon {hl}deal less DMG and receive less healing{/hl}. {hl}When a character's HP is restored to full through healing{/hl}, they break free from the cocoon and gain the Disentangled effect, which boosts their abilities for a short time. Once any character in the party successfully breaks free, the Nemesis loses the Geo RES granted by Radiant Cocoon.",
-          "ru": "В начале боя сильный противник использует силу Гео, чтобы опутать персонажей сияющим коконом, и повышает своё Гео сопротивление. Персонажи в коконе {hl}наносят меньше урона и получают меньше лечения{/hl}. Когда {hl}лечение восполняет HP персонажа до максимума{/hl}, он разрывает кокон и получает эффект Освобождение, временно повышающий его характеристики. Как только любой персонаж в отряде освободится, противник потеряет Гео сопротивление от сияющего кокона."
-         }
-        },
-        {
-         "title": {
-          "en": "Voidstep Reverberation",
-          "ru": "Шаг в пустоту"
-         },
-         "text": {
-          "en": "During battle, the Nemesis leaves a Moonstone Anchor in its place before leaping to higher ground to prepare for Voidstep Reverberation. Some time later, it unleashes a large and powerful AoE strike. Use {hl}methods suited to dealing with Geo{/hl} to break through the multiple Geo ward layers on the Moonstone Anchor. Destroying the Moonstone Anchor interrupts the skill's charge-up and deals massive DMG to the Nemesis. The more DMG the Moonstone Anchor takes during the preparation phase, the greater the DMG dealt to the Nemesis when the Moonstone Anchor is destroyed.",
-          "ru": "В бою противник оставляет на своём изначальном месте якорный лунный камень и взмывает вверх, готовясь к приёму Шаг в пустоту: через некоторое время он совершит мощную атаку по большой площади. Можно использовать {hl}способы противодействия Гео{/hl}, чтобы разрушить многослойный Гео барьер якорного лунного камня и уничтожить его. Его уничтожение прерывает подготовку атаки и наносит противнику значительный урон. Чем больше урона получит камень во время подготовки, тем больше урона будет нанесено противнику при уничтожении камня."
+          "en": "During the combat, the powerful opponent will summon an \"Ancestral Wolf Spirit\" to fight by its side. While blessed by the spirit, the opponent's {hl}all Elemental and Physical RES are significantly increased{/hl}. As a spiritual entity, the \"Ancestral Wolf Spirit\" is protected by a special Cryo Ward that can only be broken by {hl}Pyro or Electro Swirl Reactions{/hl}. Once the Ward is shattered, the spirit will vanish, leaving the opponent temporarily paralyzed.",
+          "ru": "В бою сильный противник призывает Духа-Предка волка и сражается вместе с ним. Пока противник находится под защитой духа, {hl}физическое сопротивление и сопротивление всем элементам противника значительно повышаются{/hl}. Как духовная сущность, Дух-Предок волка обладает особым Крио барьером, который можно разрушить только с помощью {hl}реакций Пиро Рассеивание или Электро Рассеивание{/hl}. После разрушения барьера Дух-Предок волка исчезает, а противник на короткое время впадает в состояние оглушения."
          }
         }
        ]
@@ -348,86 +349,83 @@
      "bosses": [
       {
        "form": {
-        "en": "Wavebinder: Normal",
-        "ru": "Удерживающий волны: Обычная форма"
+        "en": "Chimeric Shellspinner: Normal",
+        "ru": "Химерный морской зверь: Обычная форма"
        },
        "advantage": {
-        "en": "Stellar Glimmer characters | {el:electro} characters",
-        "ru": "Персонажи реакции Звёздный блеск | Персонажи {el:electro}"
+        "en": "High-Frequency DMG Characters | Stellar Glimmer Characters",
+        "ru": "Персонажи частого урона | Персонажи Звёздного блеска"
        },
        "mechanics": [
         {
          "title": {
-          "en": "Courage Against the Cold",
-          "ru": "Морозная храбрость"
+          "en": "Sturdy Shell",
+          "ru": "Твёрдый панцирь"
          },
          "text": {
-          "en": "At intervals, this Nemesis will take out a flask and drink deeply to build up Courage. If it is affected by {hl}Radiance: Stellar Glimmer{/hl} while drinking, it will gain Courage at a reduced rate. Dealing {hl}Electro DMG{/hl} to it will also reduce its Courage. {hl}Electro DMG considered to be DMG from the corresponding Stellar Glimmer Reaction{/hl} will reduce Courage by a significantly greater amount.",
-          "ru": "Через определённые промежутки времени сильный противник достаёт термос и пьёт большими глотками, накапливая Храбрость. Если во время питья он находится под действием эффекта {hl}Сияние: Звёздный блеск{/hl}, скорость накопления Храбрости снижается. Кроме того, при получении {hl}урона Электро{/hl} его Храбрость уменьшается; если же полученный {hl}урон Электро считается уроном соответствующей реакции Звёздный блеск{/hl}, Храбрость уменьшается значительно сильнее."
+          "en": "When battle begins, the Nemesis pulls into its hard shell, gaining {hl}high All Elemental RES and Physical RES{/hl}. Each hit builds up Rage, and fully building it up will enrage the Nemesis. After becoming enraged twice, it launches a powerful spinning attack.",
+          "ru": "В начале битвы сильный противник прячется в твёрдом панцире и получает {hl}повышенное сопротивление всем элементам и физ. сопротивление{/hl}. Получая удары, он накапливает гнев. Когда шкала заполняется, противник приходит в ярость. После второго приступа ярости он выполняет мощную Вертушку."
          }
         },
         {
          "title": {
-          "en": "Valiant State",
-          "ru": "Состояние Отваги"
+          "en": "Flip Response",
+          "ru": "Привычка переворачиваться"
          },
          "text": {
-          "en": "Once the Nemesis's Courage is full, it will enter the Valiant state, causing its attacks to become more ferocious and {hl}greatly increasing all Elemental RES and Physical RES{/hl}. While in this state, its Courage will be continuously consumed, and it will exit the state once its Courage is depleted.",
-          "ru": "Когда Храбрость сильного противника накапливается до максимума, он переходит в состояние Отваги: его атаки становятся более яростными, а {hl}сопротивление всем элементам и физ. сопротивление значительно повышаются{/hl}. В этом состоянии Храбрость непрерывно расходуется. Когда она заканчивается, противник выходит из этого состояния."
+          "en": "After the spinning attack ends, the Nemesis enters the Enraged State. If it is affected by {hl}Radiance: Stellar Glimmer{/hl} during the attack, the spin will be interrupted, causing it to enter the Enraged State ahead of time.",
+          "ru": "После завершения Вертушки сильный противник переходит в состояние крайней ярости. Если во время этой атаки на него действует эффект {hl}Сияние: Звёздный блеск{/hl}, Вертушка прерывается, и противник досрочно переходит в это состояние."
+         }
+        },
+        {
+         "title": {
+          "en": "Enraged State",
+          "ru": "Состояние крайней ярости"
+         },
+         "text": {
+          "en": "While in this state, the Nemesis {hl}loses the extra RES gained while turtled up{/hl} and steadily drains Rage. Once its Rage runs out, it exits the state and retreats back into its shell.",
+          "ru": "В этой форме сильный противник {hl}теряет дополнительное сопротивление, полученное при Уходе в панцирь{/hl}. Он непрерывно расходует гнев. Когда гнев иссякает, он выходит из этого состояния и снова прячется в панцирь."
          }
         }
        ]
       },
       {
        "form": {
-        "en": "Emperor of Fire and Iron: Normal",
-        "ru": "Император огня и железа: Обычная форма"
+        "en": "Guardian Blade of Drifting Snow: Normal",
+        "ru": "Разящая вьюга: Обычная форма"
        },
        "advantage": {
-        "en": "{el:hydro} characters",
-        "ru": "{el:hydro}"
+        "en": "Stellar Glimmer characters | {el:electro}{el:anemo}{el:pyro} characters",
+        "ru": "Персонажи реакции Звёздного блеска | Персонажи {el:electro}{el:anemo}{el:pyro}"
        },
        "mechanics": [
         {
          "title": {
-          "en": "Molten Crown",
-          "ru": "Огненная корона-рога"
+          "en": "Ice Coffin",
+          "ru": "Ледяной гроб"
          },
          "text": {
-          "en": "The twin molten horns located high up on the body of the Emperor of Fire and Iron are {hl}Pyro-aligned{/hl} organs that enable it to unleash more vicious elemental attacks and grant it even stronger defensive capabilities. When unleashing certain attacks, its twin molten horns will {hl}stay close to the ground{/hl}, providing an opportunity to {hl}use Elemental Reactions to destroy them{/hl}. Once the Pyro element stored within the twin molten horns is exhausted, they will be destroyed and cannot be restored for a period of time.",
-          "ru": "Двойной рог, расположенный высоко на Императоре огня и железа, является органом {hl}Пиро{/hl}, который позволяет ему использовать более мощные элементальные атаки и наделяют его ещё более сильными оборонительными возможностями. Когда он использует определённые атаки, его Двойной рог находится {hl}близко к земле{/hl}, что даёт отличную возможность {hl}использовать элементальные реакции для уничтожения рогов{/hl}. Как только элемент Пиро внутри Двойного рога исчезнет, рога будут уничтожены и не смогут быть восстановлены в течение некоторого времени."
+          "en": "During battle, when the Nemesis's HP falls below a certain threshold, it will encase itself in an Ice Coffin and gain a {hl}Cryo Ward{/hl} to protect itself. This can only occur once per challenge. While the Ice Coffin is active, the Nemesis will continuously unleash icy storms around itself. If the Ice Coffin is not destroyed, the Nemesis restores a portion of its HP and creates ice swords to launch a counterattack. However, if the Ice Coffin sustaining its life is destroyed, it enters a weakened state for a period of time and takes backlash DMG. If the Nemesis is affected by {hl}Radiance: Stellar Glimmer{/hl}, {hl}Electro and Anemo{/hl} attacks will destroy the Ice Coffin more effectively.",
+          "ru": "Во время боя, когда HP сильного противника опускается ниже определённого значения, он запечатывает себя в ледяном гробу, используя {hl}Крио барьер{/hl} ледяного гроба для защиты. Этот эффект срабатывает лишь один раз за испытание. Пока ледяной гроб активен, сильный противник непрерывно вызывает вокруг себя ледяной шторм. Если ледяной гроб не разбить, то сильный противник восстанавливает часть HP, создаёт ледяной клинок и наносит ответный удар. Но если ледяной гроб, поддерживающий его жизнь, удалось разбить, то он на некоторое время ослабнет и получит отражённый урон. Когда сильный противник находится под воздействием эффекта {hl}Сияние: Звёздный блеск{/hl}, {hl}Электро и Анемо{/hl} атаки эффективнее разрушают этот ледяной гроб."
          }
         }
        ]
       },
       {
        "form": {
-        "en": "Radiant Moongecko: Normal",
-        "ru": "Лучезарный лунный геккон: Обычная форма"
+        "en": "Battle-Hardened Glacial Wolf: Normal",
+        "ru": "Бывалый ледниковый волк: Обычная форма"
        },
-       "advantage": {
-        "en": "{el:geo} Characters | Healing Characters",
-        "ru": "Персонажи {el:geo} | Лечащие персонажи"
-       },
+       "advantage": null,
        "mechanics": [
         {
          "title": {
-          "en": "Radiant Cocoon",
-          "ru": "Сияющий кокон"
+          "en": "Ancestral Wolf Spirit",
+          "ru": "Дух-Предок волка"
          },
          "text": {
-          "en": "After battle begins, the Nemesis harnesses Geo to apply Radiant Cocoon to characters and increase its own Geo RES. Characters afflicted by Radiant Cocoon {hl}deal less DMG and receive less healing{/hl}. {hl}When a character's HP is restored to full through healing{/hl}, they break free from the cocoon and gain the Disentangled effect, which boosts their abilities for a short time. Once any character in the party successfully breaks free, the Nemesis loses the Geo RES granted by Radiant Cocoon.",
-          "ru": "В начале боя сильный противник использует силу Гео, чтобы опутать персонажей сияющим коконом, и повышает своё Гео сопротивление. Персонажи в коконе {hl}наносят меньше урона и получают меньше лечения{/hl}. Когда {hl}лечение восполняет HP персонажа до максимума{/hl}, он разрывает кокон и получает эффект Освобождение, временно повышающий его характеристики. Как только любой персонаж в отряде освободится, противник потеряет Гео сопротивление от сияющего кокона."
-         }
-        },
-        {
-         "title": {
-          "en": "Voidstep Reverberation",
-          "ru": "Шаг в пустоту"
-         },
-         "text": {
-          "en": "During battle, the Nemesis leaves a Moonstone Anchor in its place before leaping to higher ground to prepare for Voidstep Reverberation. Some time later, it unleashes a large and powerful AoE strike. Use {hl}methods suited to dealing with Geo{/hl} to break through the multiple Geo ward layers on the Moonstone Anchor. Destroying the Moonstone Anchor interrupts the skill's charge-up and deals massive DMG to the Nemesis. The more DMG the Moonstone Anchor takes during the preparation phase, the greater the DMG dealt to the Nemesis when the Moonstone Anchor is destroyed.",
-          "ru": "В бою противник оставляет на своём изначальном месте якорный лунный камень и взмывает вверх, готовясь к приёму Шаг в пустоту: через некоторое время он совершит мощную атаку по большой площади. Можно использовать {hl}способы противодействия Гео{/hl}, чтобы разрушить многослойный Гео барьер якорного лунного камня и уничтожить его. Его уничтожение прерывает подготовку атаки и наносит противнику значительный урон. Чем больше урона получит камень во время подготовки, тем больше урона будет нанесено противнику при уничтожении камня."
+          "en": "During the combat, the powerful opponent will summon an \"Ancestral Wolf Spirit\" to fight by its side. While blessed by the spirit, the opponent's {hl}all Elemental and Physical RES are significantly increased{/hl}. As a spiritual entity, the \"Ancestral Wolf Spirit\" is protected by a special Cryo Ward that can only be broken by {hl}Pyro or Electro Swirl Reactions{/hl}. Once the Ward is shattered, the spirit will vanish, leaving the opponent temporarily paralyzed.",
+          "ru": "В бою сильный противник призывает Духа-Предка волка и сражается вместе с ним. Пока противник находится под защитой духа, {hl}физическое сопротивление и сопротивление всем элементам противника значительно повышаются{/hl}. Как духовная сущность, Дух-Предок волка обладает особым Крио барьером, который можно разрушить только с помощью {hl}реакций Пиро Рассеивание или Электро Рассеивание{/hl}. После разрушения барьера Дух-Предок волка исчезает, а противник на короткое время впадает в состояние оглушения."
          }
         }
        ]
@@ -455,86 +453,83 @@
      "bosses": [
       {
        "form": {
-        "en": "Wavebinder: Valiant Charge",
-        "ru": "Удерживающий волны: Рвение"
+        "en": "Chimeric Shellspinner: Earthen Shell",
+        "ru": "Химерный морской зверь: Земляной панцирь"
        },
        "advantage": {
-        "en": "Stellar Glimmer characters | {el:electro} characters",
-        "ru": "Персонажи реакции Звёздный блеск | Персонажи {el:electro}"
+        "en": "High-Frequency DMG Characters | Stellar Glimmer Characters",
+        "ru": "Персонажи частого урона | Персонажи Звёздного блеска"
        },
        "mechanics": [
         {
          "title": {
-          "en": "Courage Against the Cold",
-          "ru": "Морозная храбрость"
+          "en": "Sturdy Shell",
+          "ru": "Твёрдый панцирь"
          },
          "text": {
-          "en": "When the battle begins, this Nemesis will take out a flask and drink deeply to build up Courage. If it is affected by {hl}Radiance: Stellar Glimmer{/hl} while drinking, it will gain Courage at a reduced rate. Dealing {hl}Electro DMG{/hl} to it will also reduce its Courage. {hl}Electro DMG considered to be DMG from the corresponding Stellar Glimmer Reaction{/hl} will reduce Courage by a significantly greater amount.",
-          "ru": "В начале боя сильный противник достаёт термос и пьёт большими глотками, накапливая Храбрость. Если во время питья он находится под действием эффекта {hl}Сияние: Звёздный блеск{/hl}, скорость накопления Храбрости снижается. Кроме того, при получении {hl}урона Электро{/hl} его Храбрость уменьшается; если же полученный {hl}урон Электро считается уроном соответствующей реакции Звёздный блеск{/hl}, Храбрость уменьшается значительно сильнее."
+          "en": "When battle begins, the Nemesis pulls into its hard shell, gaining {hl}high All Elemental RES and Physical RES{/hl}. Each hit builds up Rage, and fully building it up will enrage the Nemesis. After becoming enraged twice, it launches a powerful spinning attack.",
+          "ru": "В начале битвы сильный противник прячется в твёрдом панцире и получает {hl}повышенное сопротивление всем элементам и физ. сопротивление{/hl}. Получая удары, он накапливает гнев. Когда шкала заполняется, противник приходит в ярость. После второго приступа ярости он выполняет мощную Вертушку."
          }
         },
         {
          "title": {
-          "en": "Valiant State",
-          "ru": "Состояние Отваги"
+          "en": "Flip Response",
+          "ru": "Привычка переворачиваться"
          },
          "text": {
-          "en": "Once the Nemesis's Courage is full, it will enter the Valiant state, causing its attacks to become more ferocious and {hl}greatly increasing all Elemental RES and Physical RES{/hl}. While in this state, its Courage will be continuously consumed, and it will exit the state once its Courage is depleted.",
-          "ru": "Когда Храбрость сильного противника накапливается до максимума, он переходит в состояние Отваги: его атаки становятся более яростными, а {hl}сопротивление всем элементам и физ. сопротивление значительно повышаются{/hl}. В этом состоянии Храбрость непрерывно расходуется. Когда она заканчивается, противник выходит из этого состояния."
+          "en": "After the spinning attack ends, the Nemesis enters the Enraged State. If it is affected by {hl}Radiance: Stellar Glimmer{/hl} during the attack, the spin will be interrupted, causing it to enter the Enraged State ahead of time.",
+          "ru": "После завершения Вертушки сильный противник переходит в состояние крайней ярости. Если во время этой атаки на него действует эффект {hl}Сияние: Звёздный блеск{/hl}, Вертушка прерывается, и противник досрочно переходит в это состояние."
+         }
+        },
+        {
+         "title": {
+          "en": "Enraged State",
+          "ru": "Состояние крайней ярости"
+         },
+         "text": {
+          "en": "While in this state, the Nemesis {hl}loses the extra RES gained while turtled up{/hl} and steadily drains Rage. Once its Rage runs out, it exits the state and retreats back into its shell.",
+          "ru": "В этой форме сильный противник {hl}теряет дополнительное сопротивление, полученное при Уходе в панцирь{/hl}. Он непрерывно расходует гнев. Когда гнев иссякает, он выходит из этого состояния и снова прячется в панцирь."
          }
         }
        ]
       },
       {
        "form": {
-        "en": "Emperor of Fire and Iron: Raid",
-        "ru": "Император огня и железа: Налёт"
+        "en": "Guardian Blade of Drifting Snow: Reprise",
+        "ru": "Разящая вьюга: На бис"
        },
        "advantage": {
-        "en": "{el:hydro} characters",
-        "ru": "{el:hydro}"
+        "en": "Stellar Glimmer characters | {el:electro}{el:anemo}{el:pyro} characters",
+        "ru": "Персонажи реакции Звёздного блеска | Персонажи {el:electro}{el:anemo}{el:pyro}"
        },
        "mechanics": [
         {
          "title": {
-          "en": "Molten Crown",
-          "ru": "Огненная корона-рога"
+          "en": "Ice Coffin",
+          "ru": "Ледяной гроб"
          },
          "text": {
-          "en": "The twin molten horns located high up on the body of the Emperor of Fire and Iron are {hl}Pyro-aligned{/hl} organs that enable it to unleash more vicious elemental attacks and grant it even stronger defensive capabilities. When unleashing certain attacks, its twin molten horns will {hl}stay close to the ground{/hl}, providing an opportunity to {hl}use Elemental Reactions to destroy them{/hl}. Once the Pyro element stored within the twin molten horns is exhausted, they will be destroyed and cannot be restored for a period of time.",
-          "ru": "Двойной рог, расположенный высоко на Императоре огня и железа, является органом {hl}Пиро{/hl}, который позволяет ему использовать более мощные элементальные атаки и наделяют его ещё более сильными оборонительными возможностями. Когда он использует определённые атаки, его Двойной рог находится {hl}близко к земле{/hl}, что даёт отличную возможность {hl}использовать элементальные реакции для уничтожения рогов{/hl}. Как только элемент Пиро внутри Двойного рога исчезнет, рога будут уничтожены и не смогут быть восстановлены в течение некоторого времени."
+          "en": "During battle, when the Nemesis's HP falls below a certain threshold, it will encase itself in an Ice Coffin and gain a {hl}Cryo Ward{/hl} to protect itself. This can only occur once per challenge. While the Ice Coffin is active, the Nemesis will continuously unleash icy storms around itself. If the Ice Coffin is not destroyed, the Nemesis restores a portion of its HP and creates ice swords to launch a counterattack. However, if the Ice Coffin sustaining its life is destroyed, it enters a weakened state for a period of time and takes backlash DMG. If the Nemesis is affected by {hl}Radiance: Stellar Glimmer{/hl}, {hl}Electro and Anemo{/hl} attacks will destroy the Ice Coffin more effectively.",
+          "ru": "Во время боя, когда HP сильного противника опускается ниже определённого значения, он запечатывает себя в ледяном гробу, используя {hl}Крио барьер{/hl} ледяного гроба для защиты. Этот эффект срабатывает лишь один раз за испытание. Пока ледяной гроб активен, сильный противник непрерывно вызывает вокруг себя ледяной шторм. Если ледяной гроб не разбить, то сильный противник восстанавливает часть HP, создаёт ледяной клинок и наносит ответный удар. Но если ледяной гроб, поддерживающий его жизнь, удалось разбить, то он на некоторое время ослабнет и получит отражённый урон. Когда сильный противник находится под воздействием эффекта {hl}Сияние: Звёздный блеск{/hl}, {hl}Электро и Анемо{/hl} атаки эффективнее разрушают этот ледяной гроб."
          }
         }
        ]
       },
       {
        "form": {
-        "en": "Radiant Moongecko: Immovable",
-        "ru": "Лучезарный лунный геккон: Усиленная форма"
+        "en": "Battle-Hardened Glacial Wolf: Resilient Soul",
+        "ru": "Бывалый ледниковый волк: Стойкий дух"
        },
-       "advantage": {
-        "en": "{el:geo} Characters | Healing Characters",
-        "ru": "Персонажи {el:geo} | Лечащие персонажи"
-       },
+       "advantage": null,
        "mechanics": [
         {
          "title": {
-          "en": "Voidstep Reverberation",
-          "ru": "Шаг в пустоту"
+          "en": "Ancestral Wolf Spirit",
+          "ru": "Дух-Предок волка"
          },
          "text": {
-          "en": "After the battle begins, the Nemesis leaves a Moonstone Anchor in its place before leaping to higher ground to prepare for Voidstep Reverberation. Some time later, it unleashes a large and powerful AoE strike. Use {hl}methods suited to dealing with Geo{/hl} to break through the multiple Geo ward layers on the Moonstone Anchor. Destroying the Moonstone Anchor interrupts the skill's charge-up and deals massive DMG to the Nemesis. The more DMG the Moonstone Anchor takes during the preparation phase, the greater the DMG dealt to the Nemesis when the Moonstone Anchor is destroyed.",
-          "ru": "После начала боя сильный противник оставляет на своём изначальном месте якорный лунный камень и взмывает вверх, готовясь к приёму Шаг в пустоту: через некоторое время он совершит мощную атаку по большой площади. Можно использовать {hl}способы противодействия Гео{/hl}, чтобы разрушить многослойный Гео барьер якорного лунного камня и уничтожить его. Его уничтожение прерывает подготовку атаки и наносит противнику значительный урон. Чем больше урона получит камень во время подготовки, тем больше урона будет нанесено противнику при уничтожении камня."
-         }
-        },
-        {
-         "title": {
-          "en": "Radiant Cocoon",
-          "ru": "Сияющий кокон"
-         },
-         "text": {
-          "en": "During battle, the Nemesis harnesses Geo to apply Radiant Cocoon to characters and increase its own Geo RES. Characters afflicted by Radiant Cocoon {hl}deal less DMG and receive less healing{/hl}. {hl}When a character's HP is restored to full through healing{/hl}, they break free from the cocoon and gain the Disentangled effect, which boosts their abilities for a short time. Once any character in the party successfully breaks free, the Nemesis loses the Geo RES granted by Radiant Cocoon.",
-          "ru": "В бою сильный противник использует силу Гео, чтобы опутать персонажей сияющим коконом, и повышает своё Гео сопротивление. Персонажи в коконе {hl}наносят меньше урона и получают меньше лечения{/hl}. Когда {hl}лечение восполняет HP персонажа до максимума{/hl}, он разрывает кокон и получает эффект Освобождение, временно повышающий его характеристики. Как только любой персонаж в отряде освободится, противник потеряет Гео сопротивление от сияющего кокона."
+          "en": "At the start of the combat, the powerful opponent will summon an \"Ancestral Wolf Spirit\" to fight by its side. While blessed by the spirit, the opponent's {hl}all Elemental and Physical RES are significantly increased{/hl}. As a spiritual entity, the \"Ancestral Wolf Spirit\" is protected by a special Cryo Ward that can only be broken by {hl}Pyro or Electro Swirl Reactions{/hl}. Once the Ward is shattered, the spirit will vanish, leaving the opponent temporarily paralyzed.",
+          "ru": "В начале боя сильный противник призывает Духа-Предка волка и сражается вместе с ним. Пока противник находится под защитой духа, {hl}физическое сопротивление и сопротивление всем элементам противника значительно повышаются{/hl}. Как духовная сущность, Дух-Предок волка обладает особым Крио барьером, который можно разрушить только с помощью {hl}реакций Пиро Рассеивание или Электро Рассеивание{/hl}. После разрушения барьера Дух-Предок волка исчезает, а противник на короткое время впадает в состояние оглушения."
          }
         }
        ]
@@ -566,116 +561,93 @@
      "bosses": [
       {
        "form": {
-        "en": "Wavebinder: Stormfang",
-        "ru": "Удерживающий волны: Яростный бросок"
+        "en": "Chimeric Shellspinner: Immutable Chitin",
+        "ru": "Химерный морской зверь: Неизменный хитин"
        },
        "advantage": {
-        "en": "Stellar Glimmer characters | {el:electro} characters",
-        "ru": "Персонажи реакции Звёздный блеск | Персонажи {el:electro}"
+        "en": "{el:cryo} Characters | Stellar Glimmer Characters | High-Frequency DMG Characters",
+        "ru": "Персонажи {el:cryo} | Персонажи Звёздного блеска | Персонажи частого урона"
        },
        "mechanics": [
         {
          "title": {
-          "en": "Courage Against the Cold: Hearty Draught",
-          "ru": "Морозная храбрость: Лихой глоток"
+          "en": "Sturdy Shell: Reinforced",
+          "ru": "Твёрдый панцирь: Упрочнение"
          },
          "text": {
-          "en": "Due to the effects of the Ley Line disturbance, this Nemesis will periodically take out a flask and drink deeply, gaining a large amount of Courage in the process. If it is affected by {hl}Radiance: Stellar Glimmer{/hl} while drinking, it will gain Courage at a reduced rate. Dealing {hl}Electro DMG{/hl} to it will also reduce its Courage. {hl}Electro DMG considered to be DMG from the corresponding Stellar Glimmer Reaction{/hl} will reduce Courage by a significantly greater amount.",
-          "ru": "Под влиянием флуктуации артерий земли сильный противник через определённые промежутки времени достаёт термос и пьёт большими глотками, накапливая большое количество Храбрости. Если во время питья он находится под действием эффекта {hl}Сияние: Звёздный блеск{/hl}, скорость накопления Храбрости снижается. Кроме того, при получении {hl}урона Электро{/hl} его Храбрость уменьшается; если же полученный {hl}урон Электро считается уроном соответствующей реакции Звёздный блеск{/hl}, Храбрость уменьшается значительно сильнее."
+          "en": "Due to the Ley Line disturbance, the Nemesis pulls into its hard shell at the start of battle, gaining {hl}extremely high All Elemental RES and Physical RES{/hl}. Taking hits builds up Rage, and fully building it up will enrage the Nemesis. {hl}Cryo DMG builds up more Rage, while Cryo DMG treated as the corresponding Stellar Glimmer reaction DMG builds up a massive amount of Rage{/hl}.",
+          "ru": "Под воздействием флуктуации артерий земли в начале битвы сильный противник прячется в прочном панцире и получает {hl}чрезвычайно высокое сопротивление всем элементам и физ. сопротивление{/hl}. Получая удары, он накапливает гнев. Когда шкала заполняется, противник приходит в ярость. {hl}При получении Крио урона противник накапливает больше гнева, а при получении Крио урона, засчитываемого как урон соответствующей реакции Звёздного блеска, - чрезвычайно много гнева{/hl}."
          }
         },
         {
          "title": {
-          "en": "Valiant Assault",
-          "ru": "Состояние Отваги: Налёт"
+          "en": "Multi-Stage Flip Response",
+          "ru": "Многоуровневое переворачивание"
          },
          "text": {
-          "en": "Due to the effects of the Ley Line disturbance, once the Nemesis's Courage is full, they will enter the Valiant Assault state. While in this state, their attacks will become more ferocious. They will also {hl}generate a shield and greatly increase all Elemental and Physical RES other than Electro RES, which will receive a small increase.{/hl}. While Valiant Assault is active, the Nemesis's Courage will be continuously consumed. {hl}Electro DMG will also drain more Courage than usual{/hl}. It will exit this state and suffer massive backlash DMG once its Courage is depleted. The more DMG its shield absorbs during Valiant Assault, the greater the backlash DMG it will suffer when the state ends. {hl}Stellar Glimmer reaction DMG{/hl} will increase the backlash DMG taken when the Shield is broken.",
-          "ru": "Под влиянием флуктуации артерий земли, когда Храбрость сильного противника накапливается до максимума, он переходит в Состояние Отваги: Налёт. Его атаки становятся более яростными, а {hl}сам он создаёт щит, значительно повышает сопротивление всем элементам, кроме Электро, и физ. сопротивление, а также немного повышает сопротивление Электро{/hl}. В этом состоянии Храбрость непрерывно расходуется, причём {hl}при получении Электро урона противник теряет больше Храбрости{/hl}. Когда Храбрость заканчивается, противник выходит из этого состояния и получает большой урон от отдачи. Чем больше урона поглотил щит в этом состоянии, тем выше урон от отдачи. {hl}Электро урон реакции Звёздный блеск{/hl} дополнительно повышает урон от отдачи при разрушении щита."
+          "en": "Due to the Ley Line disturbance, the Nemesis {hl}loses some of its extra RES{/hl} the first time it becomes enraged. The second time, it unleashes a powerful spinning attack and enters the Enraged State once the attack ends. If the Nemesis is affected by {hl}Radiance: Stellar Glimmer{/hl} during the attack, the spin will be interrupted, forcing it into the Enraged State early and dealing backlash DMG to it.",
+          "ru": "Под воздействием флуктуации артерий земли после первого приступа ярости сильный противник {hl}теряет часть дополнительного сопротивления{/hl}. После второго приступа он выполняет мощную Вертушку, а затем переходит в состояние крайней ярости. Если во время этой атаки на него действует эффект {hl}Сияние: Звёздный блеск{/hl}, Вертушка прерывается, и противник досрочно переходит в состояние крайней ярости и получает отражённый урон."
+         }
+        },
+        {
+         "title": {
+          "en": "Enraged State",
+          "ru": "Состояние крайней ярости"
+         },
+         "text": {
+          "en": "While in this state, the Nemesis loses the {hl}extra RES gained while turtled up{/hl}, has its Cryo RES further reduced, and steadily drains Rage. Once its Rage runs out, it exits the state and retreats back into its shell.",
+          "ru": "В этой форме сильный противник теряет {hl}дополнительное сопротивление, полученное при Уходе в панцирь{/hl}. Его Крио сопротивление дополнительно снижается. Он непрерывно расходует гнев. Когда гнев иссякает, он выходит из этого состояния и снова прячется в панцирь."
          }
         }
        ]
       },
       {
        "form": {
-        "en": "Emperor of Fire and Iron: Ordained Conquest",
-        "ru": "Император огня и железа: Поход"
+        "en": "Guardian Blade of Drifting Snow: Endless Reverberation",
+        "ru": "Разящая вьюга: Благозвучие струн"
        },
        "advantage": {
-        "en": "{el:hydro} characters",
-        "ru": "{el:hydro}"
+        "en": "Stellar Glimmer characters | {el:pyro} characters",
+        "ru": "Персонажи реакции Звёздного блеска | Персонажи {el:pyro}"
        },
        "mechanics": [
         {
          "title": {
-          "en": "Molten Crown",
-          "ru": "Огненная корона-рога"
+          "en": "Ice Coffin: Twinned Crystal Lattice",
+          "ru": "Ледяной гроб: Двойная кристаллическая решётка"
          },
          "text": {
-          "en": "The twin molten horns located high up on the body of the Emperor of Fire and Iron are {hl}Pyro-aligned{/hl} organs that enable it to unleash more vicious elemental attacks and grant it even stronger defensive capabilities. When unleashing certain attacks, its twin molten horns will {hl}stay close to the ground{/hl}, providing an opportunity to {hl}use Elemental Reactions to destroy them{/hl}. Once the Pyro element stored within the twin molten horns is exhausted, they will be destroyed, causing the powerful foe to take a single instance of immense DMG. Once destroyed, the horns cannot be restored for a period of time.",
-          "ru": "Двойной рог, расположенный высоко на Императоре огня и железа, является органом {hl}Пиро{/hl}, который позволяет ему использовать более мощные элементальные атаки и наделяют его ещё более сильными оборонительными возможностями. Когда он использует определённые атаки, его Двойной рог находится {hl}близко к земле{/hl}, что даёт отличную возможность {hl}использовать элементальные реакции для уничтожения рогов{/hl}. Как только элемент Пиро внутри Двойного рога исчезнет, рога будут уничтожены и не смогут быть восстановлены в течение некоторого времени."
+          "en": "During battle, when the Nemesis's HP falls below a certain threshold, it will encase itself in an Ice Coffin and gain a {hl}Cryo Ward{/hl} to protect itself.\nWhile the Ice Coffin is active, the Nemesis will continuously unleash icy storms around itself. If the Ice Coffin is not destroyed, the Nemesis restores a portion of its HP and creates ice swords to launch a counterattack. However, if the Ice Coffin sustaining its life is destroyed, it enters a weakened state for a period of time and takes backlash DMG. Due to the Ley Line disturbance, {hl}the Ice Coffin will be more durable{/hl}. A short time after it is destroyed for the first time, the Nemesis will {hl}encase itself in another Ice Coffin{/hl}.",
+          "ru": "Во время боя, когда HP сильного противника опускается ниже определённого порога, он запечатывает себя в ледяном гробу, используя {hl}Крио барьер{/hl} ледяного гроба для защиты.\nПока ледяной гроб активен, сильный противник непрерывно вызывает вокруг себя ледяной шторм. Если ледяной гроб не разбить, то сильный противник восстанавливает часть HP, создаёт ледяной клинок и наносит ответный удар. Но если ледяной гроб, поддерживающий его жизнь, удалось разбить, то он на некоторое время ослабнет и получит отражённый урон. Под воздействием флуктуации артерий земли {hl}ледяной гроб становится прочнее{/hl}. Кроме того, спустя некоторое время после первого разрушения ледяного гроба сильный противник {hl}снова запечатывает себя в ледяном гробу{/hl}."
          }
         },
         {
          "title": {
-          "en": "Shield Bearers",
-          "ru": "Щитоносный вассал"
+          "en": "Ice Coffin: Warped Crystal Lattice",
+          "ru": "Ледяной гроб: Искажённая кристаллическая решётка"
          },
          "text": {
-          "en": "Affected by the Ley Line disturbance, the Emperor of Fire and Iron will summon Sternshield Crabs to assist during battle. Sternshield Crabs continuously channel Pyro to the twin molten horns. Once their Pyro is exhausted, the Sternshield Crabs will be defeated. Once a Sternshield Crab is defeated, it will lose control and collide with the Emperor of Fire and Iron, overloading the Pyro element within its twin molten horns and damaging them, causing the Emperor of Fire and Iron to take DMG proportional to the DMG the Sternshield Crab itself has received. A maximum of three Sternshield Crabs can be on the field at once.",
-          "ru": "Под влиянием флуктуации артерий земли, Император огня и железа во время боя призывает себе на помощь бронекрабов-щитовиков. Они постоянно пополняют Пиро в Двойном роге, но когда их собственная энергия Пиро истощается, они терпят поражение. Побеждённые бронекрабы-щитовики теряют контроль и врезаются в Императора огня и железа, что приводит к перегрузке Пиро в его Двойном роге и наносит определённый процент урона Императору огня и железа, основанный на общем уроне, полученном бронекрабами-щитовиками. На поле боя одновременно может находиться не более трёх бронекрабов-щитовиков."
-         }
-        },
-        {
-         "title": {
-          "en": "Radiant Coronation",
-          "ru": "Блистательная коронация"
-         },
-         "text": {
-          "en": "Affected by the Ley Line disturbance, the Emperor of Fire and Iron will perform Radiant Coronation in battle, charging briefly before dealing DMG over a large AoE. Destroy the twin molten horns to interrupt its charging.",
-          "ru": "Под влиянием флуктуации артерий земли Император огня и железа во время боя выполняет Блистательную коронацию: накапливает энергию в течение некоторого времени, после чего наносит урон по большой площади. Разрушение Двойного рога прервёт накопление энергии Императором огня и железа."
+          "en": "While the {hl}Ice Coffin is active{/hl}, if the Nemesis is affected by {hl}Radiance: Stellar Glimmer{/hl}, {hl}the Ice Coffin's Cryo Ward will transform into a shield that absorbs DMG{/hl}. Once the shield is destroyed, the Nemesis will take a large amount of backlash DMG.",
+          "ru": "Пока {hl}ледяной гроб существует{/hl}, если сильный противник находится под воздействием эффекта {hl}Сияние: Звёздный блеск{/hl}, {hl}Крио барьер ледяного гроба превращается в щит{/hl}, поглощающий урон. После разрушения щита сильный противник получит высокий урон от отдачи."
          }
         }
        ]
       },
       {
        "form": {
-        "en": "Radiant Moongecko: Entangled Fangs",
-        "ru": "Лучезарный лунный геккон: Переплетённые клыки"
+        "en": "Battle-Hardened Glacial Wolf: Glacial Soul",
+        "ru": "Бывалый ледниковый волк: Дух мерзлоты"
        },
-       "advantage": {
-        "en": "{el:geo} Characters | Healing Characters",
-        "ru": "Персонажи {el:geo} | Лечащие персонажи"
-       },
+       "advantage": null,
        "mechanics": [
         {
          "title": {
-          "en": "Vagrant Reverberation",
-          "ru": "Несдерживаемый размах"
+          "en": "Ancestral Wolf Spirit: Manifestation",
+          "ru": "Дух-Предок волка: Сошедший дух"
          },
          "text": {
-          "en": "After the battle begins, the Nemesis leaves a Moonstone Anchor in its place before leaping to higher ground to prepare for Vagrant Reverberation. Some time later, it unleashes a large and powerful AoE strike. Use {hl} methods suited to dealing with Geo{/hl} to break through the multiple Geo ward layers on the Moonstone Anchor. Destroying it interrupts the skill's charge-up and deals massive DMG to the Nemesis. The more DMG the Moonstone Anchor takes during the preparation phase, the greater the DMG dealt to the Nemesis when the Moonstone Anchor is destroyed. Due to the effects of the Ley Line disturbance, using {hl}Geo{/hl} attacks against the Moonstone Anchor further increases the DMG dealt to the Nemesis.",
-          "ru": "После начала боя сильный противник оставляет на своём изначальном месте якорный лунный камень и взмывает вверх, готовясь к приёму Несдерживаемый размах: через некоторое время он совершит мощную атаку по большой площади. Можно использовать {hl}способы противодействия Гео{/hl}, чтобы разрушить многослойный Гео барьер якорного лунного камня и уничтожить его. Его уничтожение прерывает подготовку атаки и наносит противнику значительный урон. Чем больше урона получит камень во время подготовки, тем больше урона будет нанесено противник при уничтожении камня. Под влиянием флуктуаций артерий земли {hl}Гео{/hl} атаки по якорному лунному камню дополнительно повышают урон, получаемый сильным противником."
-         }
-        },
-        {
-         "title": {
-          "en": "Unshakable Rock",
-          "ru": "Незыблемый камень"
-         },
-         "text": {
-          "en": "Due to the effects of the Ley Line disturbance, the Moonstone Anchor's multi-layered Geo Ward becomes more resilient.",
-          "ru": "Из-за флуктуации артерий земли многослойный Гео барьер якорного лунного камня становится более прочным."
-         }
-        },
-        {
-         "title": {
-          "en": "Radiant Cocoon",
-          "ru": "Сияющий кокон"
-         },
-         "text": {
-          "en": "During battle, the Nemesis harnesses Geo to apply Radiant Cocoon to characters and increase its own Geo RES. Characters afflicted by Radiant Cocoon {hl}deal less DMG and receive less healing{/hl}. {hl}When a character's HP is restored to full through healing{/hl}, they break free from the cocoon and gain the Disentangled effect, which boosts their abilities for a short time. Once any character in the party successfully breaks free, the Nemesis loses the Geo RES granted by Radiant Cocoon.",
-          "ru": "В бою сильный противник использует силу Гео, чтобы опутать персонажей сияющим коконом, и повышает своё Гео сопротивление. Персонажи в коконе {hl}наносят меньше урона и получают меньше лечения{/hl}. Когда {hl}лечение восполняет HP персонажа до максимума{/hl}, он разрывает кокон и получает эффект Освобождение, временно повышающий его характеристики. Как только любой персонаж в отряде освободится, противник потеряет Гео сопротивление от сияющего кокона."
+          "en": "At the start of the combat, the powerful opponent will summon an \"Ancestral Wolf Spirit\" to fight by its side. Affected by the Ley Line disturbances, the opponent {hl}is invulnerable to all DMG while blessed by the spirit{/hl}. As a spiritual entity, the \"Ancestral Wolf Spirit\" is protected by a special Cryo Ward that can only be broken by {hl}Pyro or Electro Swirl Reactions{/hl}. Once the Ward is shattered, the spirit will vanish, leaving the opponent temporarily paralyzed and dealing massive backlash DMG. The more DMG the Ward absorbs while it is active, the greater the backlash DMG will be; furthermore, {hl}Pyro and Anemo DMG{/hl} will further increase this backlash DMG.",
+          "ru": "В начале боя сильный противник призывает Духа-Предка волка и сражается вместе с ним. Под влиянием флуктуаций артерий земли, {hl}пока противник находится под защитой Духа-Предка волка, он не получает урон{/hl}. Как духовная сущность, Дух-Предок волка обладает особым Крио барьером, который можно разрушить только с помощью {hl}реакций Пиро Рассеивание или Электро Рассеивание{/hl}. После разрушения барьера Дух-Предок волка исчезает, а противник на короткое время впадает в состояние оглушения и получает значительный урон от обратного удара. Пока барьер существует, чем больше урона поглотит барьер противника, тем сильнее будет урон от ответного удара. При этом {hl}Пиро и Анемо урон{/hl} дополнительно усиливают этот эффект."
          }
         }
        ]
@@ -707,116 +679,93 @@
      "bosses": [
       {
        "form": {
-        "en": "Wavebinder: Stormfang",
-        "ru": "Удерживающий волны: Яростный бросок"
+        "en": "Chimeric Shellspinner: Immutable Chitin",
+        "ru": "Химерный морской зверь: Неизменный хитин"
        },
        "advantage": {
-        "en": "Stellar Glimmer characters | {el:electro} characters",
-        "ru": "Персонажи реакции Звёздный блеск | Персонажи {el:electro}"
+        "en": "{el:cryo} Characters | Stellar Glimmer Characters | High-Frequency DMG Characters",
+        "ru": "Персонажи {el:cryo} | Персонажи Звёздного блеска | Персонажи частого урона"
        },
        "mechanics": [
         {
          "title": {
-          "en": "Courage Against the Cold: Hearty Draught",
-          "ru": "Морозная храбрость: Лихой глоток"
+          "en": "Sturdy Shell: Reinforced",
+          "ru": "Твёрдый панцирь: Упрочнение"
          },
          "text": {
-          "en": "Due to the effects of the Ley Line disturbance, this Nemesis will periodically take out a flask and drink deeply, gaining a large amount of Courage in the process. If it is affected by {hl}Radiance: Stellar Glimmer{/hl} while drinking, it will gain Courage at a reduced rate. Dealing {hl}Electro DMG{/hl} to it will also reduce its Courage. {hl}Electro DMG considered to be DMG from the corresponding Stellar Glimmer Reaction{/hl} will reduce Courage by a significantly greater amount.",
-          "ru": "Под влиянием флуктуации артерий земли сильный противник через определённые промежутки времени достаёт термос и пьёт большими глотками, накапливая большое количество Храбрости. Если во время питья он находится под действием эффекта {hl}Сияние: Звёздный блеск{/hl}, скорость накопления Храбрости снижается. Кроме того, при получении {hl}урона Электро{/hl} его Храбрость уменьшается; если же полученный {hl}урон Электро считается уроном соответствующей реакции Звёздный блеск{/hl}, Храбрость уменьшается значительно сильнее."
+          "en": "Due to the Ley Line disturbance, the Nemesis pulls into its hard shell at the start of battle, gaining {hl}extremely high All Elemental RES and Physical RES{/hl}. Taking hits builds up Rage, and fully building it up will enrage the Nemesis. {hl}Cryo DMG builds up more Rage, while Cryo DMG treated as the corresponding Stellar Glimmer reaction DMG builds up a massive amount of Rage{/hl}.",
+          "ru": "Под воздействием флуктуации артерий земли в начале битвы сильный противник прячется в прочном панцире и получает {hl}чрезвычайно высокое сопротивление всем элементам и физ. сопротивление{/hl}. Получая удары, он накапливает гнев. Когда шкала заполняется, противник приходит в ярость. {hl}При получении Крио урона противник накапливает больше гнева, а при получении Крио урона, засчитываемого как урон соответствующей реакции Звёздного блеска, - чрезвычайно много гнева{/hl}."
          }
         },
         {
          "title": {
-          "en": "Valiant Assault",
-          "ru": "Состояние Отваги: Налёт"
+          "en": "Multi-Stage Flip Response",
+          "ru": "Многоуровневое переворачивание"
          },
          "text": {
-          "en": "Due to the effects of the Ley Line disturbance, once the Nemesis's Courage is full, they will enter the Valiant Assault state. While in this state, their attacks will become more ferocious. They will also {hl}generate a shield and greatly increase all Elemental and Physical RES other than Electro RES, which will receive a small increase.{/hl}. While Valiant Assault is active, the Nemesis's Courage will be continuously consumed. {hl}Electro DMG will also drain more Courage than usual{/hl}. It will exit this state and suffer massive backlash DMG once its Courage is depleted. The more DMG its shield absorbs during Valiant Assault, the greater the backlash DMG it will suffer when the state ends. {hl}Stellar Glimmer reaction DMG{/hl} will increase the backlash DMG taken when the Shield is broken.",
-          "ru": "Под влиянием флуктуации артерий земли, когда Храбрость сильного противника накапливается до максимума, он переходит в Состояние Отваги: Налёт. Его атаки становятся более яростными, а {hl}сам он создаёт щит, значительно повышает сопротивление всем элементам, кроме Электро, и физ. сопротивление, а также немного повышает сопротивление Электро{/hl}. В этом состоянии Храбрость непрерывно расходуется, причём {hl}при получении Электро урона противник теряет больше Храбрости{/hl}. Когда Храбрость заканчивается, противник выходит из этого состояния и получает большой урон от отдачи. Чем больше урона поглотил щит в этом состоянии, тем выше урон от отдачи. {hl}Электро урон реакции Звёздный блеск{/hl} дополнительно повышает урон от отдачи при разрушении щита."
+          "en": "Due to the Ley Line disturbance, the Nemesis {hl}loses some of its extra RES{/hl} the first time it becomes enraged. The second time, it unleashes a powerful spinning attack and enters the Enraged State once the attack ends. If the Nemesis is affected by {hl}Radiance: Stellar Glimmer{/hl} during the attack, the spin will be interrupted, forcing it into the Enraged State early and dealing backlash DMG to it.",
+          "ru": "Под воздействием флуктуации артерий земли после первого приступа ярости сильный противник {hl}теряет часть дополнительного сопротивления{/hl}. После второго приступа он выполняет мощную Вертушку, а затем переходит в состояние крайней ярости. Если во время этой атаки на него действует эффект {hl}Сияние: Звёздный блеск{/hl}, Вертушка прерывается, и противник досрочно переходит в состояние крайней ярости и получает отражённый урон."
+         }
+        },
+        {
+         "title": {
+          "en": "Enraged State",
+          "ru": "Состояние крайней ярости"
+         },
+         "text": {
+          "en": "While in this state, the Nemesis loses the {hl}extra RES gained while turtled up{/hl}, has its Cryo RES further reduced, and steadily drains Rage. Once its Rage runs out, it exits the state and retreats back into its shell.",
+          "ru": "В этой форме сильный противник теряет {hl}дополнительное сопротивление, полученное при Уходе в панцирь{/hl}. Его Крио сопротивление дополнительно снижается. Он непрерывно расходует гнев. Когда гнев иссякает, он выходит из этого состояния и снова прячется в панцирь."
          }
         }
        ]
       },
       {
        "form": {
-        "en": "Emperor of Fire and Iron: Ordained Conquest",
-        "ru": "Император огня и железа: Поход"
+        "en": "Guardian Blade of Drifting Snow: Endless Reverberation",
+        "ru": "Разящая вьюга: Благозвучие струн"
        },
        "advantage": {
-        "en": "{el:hydro} characters",
-        "ru": "{el:hydro}"
+        "en": "Stellar Glimmer characters | {el:pyro} characters",
+        "ru": "Персонажи реакции Звёздного блеска | Персонажи {el:pyro}"
        },
        "mechanics": [
         {
          "title": {
-          "en": "Molten Crown",
-          "ru": "Огненная корона-рога"
+          "en": "Ice Coffin: Twinned Crystal Lattice",
+          "ru": "Ледяной гроб: Двойная кристаллическая решётка"
          },
          "text": {
-          "en": "The twin molten horns located high up on the body of the Emperor of Fire and Iron are {hl}Pyro-aligned{/hl} organs that enable it to unleash more vicious elemental attacks and grant it even stronger defensive capabilities. When unleashing certain attacks, its twin molten horns will {hl}stay close to the ground{/hl}, providing an opportunity to {hl}use Elemental Reactions to destroy them{/hl}. Once the Pyro element stored within the twin molten horns is exhausted, they will be destroyed, causing the powerful foe to take a single instance of immense DMG. Once destroyed, the horns cannot be restored for a period of time.",
-          "ru": "Двойной рог, расположенный высоко на Императоре огня и железа, является органом {hl}Пиро{/hl}, который позволяет ему использовать более мощные элементальные атаки и наделяют его ещё более сильными оборонительными возможностями. Когда он использует определённые атаки, его Двойной рог находится {hl}близко к земле{/hl}, что даёт отличную возможность {hl}использовать элементальные реакции для уничтожения рогов{/hl}. Как только элемент Пиро внутри Двойного рога исчезнет, рога будут уничтожены и не смогут быть восстановлены в течение некоторого времени."
+          "en": "During battle, when the Nemesis's HP falls below a certain threshold, it will encase itself in an Ice Coffin and gain a {hl}Cryo Ward{/hl} to protect itself.\nWhile the Ice Coffin is active, the Nemesis will continuously unleash icy storms around itself. If the Ice Coffin is not destroyed, the Nemesis restores a portion of its HP and creates ice swords to launch a counterattack. However, if the Ice Coffin sustaining its life is destroyed, it enters a weakened state for a period of time and takes backlash DMG. Due to the Ley Line disturbance, {hl}the Ice Coffin will be more durable{/hl}. A short time after it is destroyed for the first time, the Nemesis will {hl}encase itself in another Ice Coffin{/hl}.",
+          "ru": "Во время боя, когда HP сильного противника опускается ниже определённого порога, он запечатывает себя в ледяном гробу, используя {hl}Крио барьер{/hl} ледяного гроба для защиты.\nПока ледяной гроб активен, сильный противник непрерывно вызывает вокруг себя ледяной шторм. Если ледяной гроб не разбить, то сильный противник восстанавливает часть HP, создаёт ледяной клинок и наносит ответный удар. Но если ледяной гроб, поддерживающий его жизнь, удалось разбить, то он на некоторое время ослабнет и получит отражённый урон. Под воздействием флуктуации артерий земли {hl}ледяной гроб становится прочнее{/hl}. Кроме того, спустя некоторое время после первого разрушения ледяного гроба сильный противник {hl}снова запечатывает себя в ледяном гробу{/hl}."
          }
         },
         {
          "title": {
-          "en": "Shield Bearers",
-          "ru": "Щитоносный вассал"
+          "en": "Ice Coffin: Warped Crystal Lattice",
+          "ru": "Ледяной гроб: Искажённая кристаллическая решётка"
          },
          "text": {
-          "en": "Affected by the Ley Line disturbance, the Emperor of Fire and Iron will summon Sternshield Crabs to assist during battle. Sternshield Crabs continuously channel Pyro to the twin molten horns. Once their Pyro is exhausted, the Sternshield Crabs will be defeated. Once a Sternshield Crab is defeated, it will lose control and collide with the Emperor of Fire and Iron, overloading the Pyro element within its twin molten horns and damaging them, causing the Emperor of Fire and Iron to take DMG proportional to the DMG the Sternshield Crab itself has received. A maximum of three Sternshield Crabs can be on the field at once.",
-          "ru": "Под влиянием флуктуации артерий земли, Император огня и железа во время боя призывает себе на помощь бронекрабов-щитовиков. Они постоянно пополняют Пиро в Двойном роге, но когда их собственная энергия Пиро истощается, они терпят поражение. Побеждённые бронекрабы-щитовики теряют контроль и врезаются в Императора огня и железа, что приводит к перегрузке Пиро в его Двойном роге и наносит определённый процент урона Императору огня и железа, основанный на общем уроне, полученном бронекрабами-щитовиками. На поле боя одновременно может находиться не более трёх бронекрабов-щитовиков."
-         }
-        },
-        {
-         "title": {
-          "en": "Radiant Coronation",
-          "ru": "Блистательная коронация"
-         },
-         "text": {
-          "en": "Affected by the Ley Line disturbance, the Emperor of Fire and Iron will perform Radiant Coronation in battle, charging briefly before dealing DMG over a large AoE. Destroy the twin molten horns to interrupt its charging.",
-          "ru": "Под влиянием флуктуации артерий земли Император огня и железа во время боя выполняет Блистательную коронацию: накапливает энергию в течение некоторого времени, после чего наносит урон по большой площади. Разрушение Двойного рога прервёт накопление энергии Императором огня и железа."
+          "en": "While the {hl}Ice Coffin is active{/hl}, if the Nemesis is affected by {hl}Radiance: Stellar Glimmer{/hl}, {hl}the Ice Coffin's Cryo Ward will transform into a shield that absorbs DMG{/hl}. Once the shield is destroyed, the Nemesis will take a large amount of backlash DMG.",
+          "ru": "Пока {hl}ледяной гроб существует{/hl}, если сильный противник находится под воздействием эффекта {hl}Сияние: Звёздный блеск{/hl}, {hl}Крио барьер ледяного гроба превращается в щит{/hl}, поглощающий урон. После разрушения щита сильный противник получит высокий урон от отдачи."
          }
         }
        ]
       },
       {
        "form": {
-        "en": "Radiant Moongecko: Entangled Fangs",
-        "ru": "Лучезарный лунный геккон: Переплетённые клыки"
+        "en": "Battle-Hardened Glacial Wolf: Glacial Soul",
+        "ru": "Бывалый ледниковый волк: Дух мерзлоты"
        },
-       "advantage": {
-        "en": "{el:geo} Characters | Healing Characters",
-        "ru": "Персонажи {el:geo} | Лечащие персонажи"
-       },
+       "advantage": null,
        "mechanics": [
         {
          "title": {
-          "en": "Vagrant Reverberation",
-          "ru": "Несдерживаемый размах"
+          "en": "Ancestral Wolf Spirit: Manifestation",
+          "ru": "Дух-Предок волка: Сошедший дух"
          },
          "text": {
-          "en": "After the battle begins, the Nemesis leaves a Moonstone Anchor in its place before leaping to higher ground to prepare for Vagrant Reverberation. Some time later, it unleashes a large and powerful AoE strike. Use {hl} methods suited to dealing with Geo{/hl} to break through the multiple Geo ward layers on the Moonstone Anchor. Destroying it interrupts the skill's charge-up and deals massive DMG to the Nemesis. The more DMG the Moonstone Anchor takes during the preparation phase, the greater the DMG dealt to the Nemesis when the Moonstone Anchor is destroyed. Due to the effects of the Ley Line disturbance, using {hl}Geo{/hl} attacks against the Moonstone Anchor further increases the DMG dealt to the Nemesis.",
-          "ru": "После начала боя сильный противник оставляет на своём изначальном месте якорный лунный камень и взмывает вверх, готовясь к приёму Несдерживаемый размах: через некоторое время он совершит мощную атаку по большой площади. Можно использовать {hl}способы противодействия Гео{/hl}, чтобы разрушить многослойный Гео барьер якорного лунного камня и уничтожить его. Его уничтожение прерывает подготовку атаки и наносит противнику значительный урон. Чем больше урона получит камень во время подготовки, тем больше урона будет нанесено противник при уничтожении камня. Под влиянием флуктуаций артерий земли {hl}Гео{/hl} атаки по якорному лунному камню дополнительно повышают урон, получаемый сильным противником."
-         }
-        },
-        {
-         "title": {
-          "en": "Unshakable Rock",
-          "ru": "Незыблемый камень"
-         },
-         "text": {
-          "en": "Due to the effects of the Ley Line disturbance, the Moonstone Anchor's multi-layered Geo Ward becomes more resilient.",
-          "ru": "Из-за флуктуации артерий земли многослойный Гео барьер якорного лунного камня становится более прочным."
-         }
-        },
-        {
-         "title": {
-          "en": "Radiant Cocoon",
-          "ru": "Сияющий кокон"
-         },
-         "text": {
-          "en": "During battle, the Nemesis harnesses Geo to apply Radiant Cocoon to characters and increase its own Geo RES. Characters afflicted by Radiant Cocoon {hl}deal less DMG and receive less healing{/hl}. {hl}When a character's HP is restored to full through healing{/hl}, they break free from the cocoon and gain the Disentangled effect, which boosts their abilities for a short time. Once any character in the party successfully breaks free, the Nemesis loses the Geo RES granted by Radiant Cocoon.",
-          "ru": "В бою сильный противник использует силу Гео, чтобы опутать персонажей сияющим коконом, и повышает своё Гео сопротивление. Персонажи в коконе {hl}наносят меньше урона и получают меньше лечения{/hl}. Когда {hl}лечение восполняет HP персонажа до максимума{/hl}, он разрывает кокон и получает эффект Освобождение, временно повышающий его характеристики. Как только любой персонаж в отряде освободится, противник потеряет Гео сопротивление от сияющего кокона."
+          "en": "At the start of the combat, the powerful opponent will summon an \"Ancestral Wolf Spirit\" to fight by its side. Affected by the Ley Line disturbances, the opponent {hl}is invulnerable to all DMG while blessed by the spirit{/hl}. As a spiritual entity, the \"Ancestral Wolf Spirit\" is protected by a special Cryo Ward that can only be broken by {hl}Pyro or Electro Swirl Reactions{/hl}. Once the Ward is shattered, the spirit will vanish, leaving the opponent temporarily paralyzed and dealing massive backlash DMG. The more DMG the Ward absorbs while it is active, the greater the backlash DMG will be; furthermore, {hl}Pyro and Anemo DMG{/hl} will further increase this backlash DMG.",
+          "ru": "В начале боя сильный противник призывает Духа-Предка волка и сражается вместе с ним. Под влиянием флуктуаций артерий земли, {hl}пока противник находится под защитой Духа-Предка волка, он не получает урон{/hl}. Как духовная сущность, Дух-Предок волка обладает особым Крио барьером, который можно разрушить только с помощью {hl}реакций Пиро Рассеивание или Электро Рассеивание{/hl}. После разрушения барьера Дух-Предок волка исчезает, а противник на короткое время впадает в состояние оглушения и получает значительный урон от обратного удара. Пока барьер существует, чем больше урона поглотит барьер противника, тем сильнее будет урон от ответного удара. При этом {hl}Пиро и Анемо урон{/hl} дополнительно усиливают этот эффект."
          }
         }
        ]
@@ -827,6 +776,81 @@
   }
  },
  "enemies": {
+  "chimeric-shellspinner": {
+   "en": "Chimeric Shellspinner",
+   "ru": "Химерный морской зверь",
+   "legend": false,
+   "res": {},
+   "resStates": [],
+   "tip": {
+    "en": "A chimeric monster created through alchemy, protected by a sturdy shell. Each time it is attacked, it builds up Rage. After fully building up Rage twice, it flips over and enters the Enraged State.\nIn this state, it launches more aggressive attacks, but also exposes its soft, vulnerable underside.\nBefore entering the Enraged State, it will perform a wide sweeping spin. Interrupting its spinning attack with a Stellar Glimmer reaction is said to stop it in its tracks for a short time...",
+    "ru": "Созданная алхимией химера с твёрдым панцирем. Когда её атакуют, она получает Ярость. Дважды накопив Ярость, химера переворачивается и переходит в состояние Крайней ярости.\nВ этом состоянии она атакует агрессивнее, но при этом раскрывает уязвимую брюшную ногу.\nПеред тем как войти в Крайнюю ярость, химера выполняет одно вращение. Говорят, химеру можно на некоторое время остановить, если прервать её вращение реакцией Звёздного блеска."
+   },
+   "icon": "enemies/chimeric-shellspinner.png"
+  },
+  "guardian-blade-of-drifting-snow": {
+   "en": "Guardian Blade of Drifting Snow",
+   "ru": "Разящая вьюга",
+   "legend": false,
+   "res": {
+    "cryo": 50
+   },
+   "resStates": [
+    {
+     "label": {
+      "en": "Stunned",
+      "ru": "Оглушён"
+     },
+     "res": {
+      "all": -40,
+      "diff": {
+       "cryo": 0
+      }
+     }
+    }
+   ],
+   "tip": {
+    "en": "When the Guardian Blade of Drifting Snow's HP falls below a certain level, it will ensconce itself in an ice coffin and periodically deal AoE Cryo DMG to nearby opponents.\nIce coffins can become fragile from {hl}Stellar Glimmer reactions{/hl}. When this happens, they are especially vulnerable to Electro and Anemo attacks.\nIf the ice coffin hasn't taken damage, she will recover some HP and forge an ice blade to counterattack. However, if the ice coffin has taken damage, she becomes weakened for some time...",
+    "ru": "Когда HP Разящей вьюги опускается ниже определённого значения, она заключает себя в ледяной гроб и периодически наносит Крио урон по площади врагам поблизости.\nЛедяной гроб можно ослабить {hl}реакциями Звёздного блеска{/hl}, после чего его будет легче разрушить Электро или Анемо атаками.\nЕсли ледяной гроб остался цел, она восстанавливает часть HP, создаёт ледяной клинок и наносит ответный удар. Но если ледяной гроб удалось разбить, Разящая вьюга на некоторое время ослабнет."
+   },
+   "icon": "enemies/guardian-blade-of-drifting-snow.png"
+  },
+  "battle-hardened-glacial-wolf": {
+   "en": "Battle-Hardened Glacial Wolf",
+   "ru": "Тоскующий по родине волк-одиночка",
+   "legend": true,
+   "res": {
+    "anemo": 50
+   },
+   "resStates": [
+    {
+     "label": {
+      "en": "Beginning of Fight/With Ancestral Spirit",
+      "ru": "Beginning of Fight/With Ancestral Spirit"
+     },
+     "res": {
+      "all": 110,
+      "diff": {
+       "anemo": 150
+      }
+     }
+    },
+    {
+     "label": {
+      "en": "Paralyzed",
+      "ru": "Парализован"
+     },
+     "res": {
+      "all": -60,
+      "diff": {
+       "anemo": -20
+      }
+     }
+    }
+   ],
+   "tip": null,
+   "icon": "enemies/battle-hardened-glacial-wolf.png"
+  },
   "chimeric-winged-lion": {
    "en": "Chimeric Winged Lion",
    "ru": "Крылатая химера-лев",
@@ -928,42 +952,6 @@
    },
    "icon": "enemies/immortal-construct.png"
   },
-  "battle-hardened-glacial-wolf": {
-   "en": "Battle-Hardened Glacial Wolf",
-   "ru": "Тоскующий по родине волк-одиночка",
-   "legend": true,
-   "res": {
-    "anemo": 50
-   },
-   "resStates": [
-    {
-     "label": {
-      "en": "Beginning of Fight/With Ancestral Spirit",
-      "ru": "Beginning of Fight/With Ancestral Spirit"
-     },
-     "res": {
-      "all": 110,
-      "diff": {
-       "anemo": 150
-      }
-     }
-    },
-    {
-     "label": {
-      "en": "Paralyzed",
-      "ru": "Парализован"
-     },
-     "res": {
-      "all": -60,
-      "diff": {
-       "anemo": -20
-      }
-     }
-    }
-   ],
-   "tip": null,
-   "icon": "enemies/battle-hardened-glacial-wolf.png"
-  },
   "battle-hardened-chimeric-volkodlak-archer": {
    "en": "Battle-Hardened Chimeric Volkodlak Archer",
    "ru": "Ловчий воющих волков",
@@ -1050,87 +1038,6 @@
     "ru": "Древний геовишап очнулся от многовекового сна. Он может поглощать разные типы элементальной энергии и обрушивать атаку Первобытный поток, заряженную элементами Гидро, Пиро, Крио или Электро. Если эта атака попадёт по персонажу, защищённому {hl}щитом{/hl}, древний геовишап получит некоторый урон. Нанесённый урон увеличится, если элементальным типом щита окажется элемент {hl}Гео{/hl} или если он {hl}соответствует элементу Первобытного потока{/hl}..."
    },
    "icon": "enemies/primo-geovishap-cryo.png"
-  },
-  "wavebinder": {
-   "en": "Wavebinder",
-   "ru": "Удерживающий волны",
-   "legend": false,
-   "res": {
-    "hydro": 70,
-    "electro": -10
-   },
-   "resStates": [],
-   "tip": {
-    "en": "A monstrously strong beast.\nAt intervals, it drinks a hot beverage to build up its Courage. Once its Courage is full, it enters the Valiant state, causing its attacks to become more ferocious and {hl}greatly increasing all Elemental RES and Physical RES{/hl}. While in this state, its Courage will be continuously consumed, and it will exit the state once its Courage is depleted.\nTaking {hl}Electro DMG or Electro DMG considered as DMG from the corresponding Stellar Glimmer reaction{/hl} reduces its accumulated Courage, or causes it to exit the Valiant state more quickly.\nAdditionally, Stellar Glimmer reactions also seem to interfere with its attempts to drink hot beverages...",
-    "ru": "Чрезвычайно сильное чудовище.\nПериодически оно пьёт горячий напиток, чтобы пополнить свой показатель Храбрости. Когда показатель Храбрости достигает максимума, оно переходит в состояние Отваги: его атаки становятся ещё более яростными, а {hl}сопротивление всем элементам и физ. сопротивление значительно повышаются{/hl}. Когда чудовище пребывает в этом состоянии, Храбрость непрерывно расходуется. Когда её запас иссякнет, чудовище выйдет из этого состояния.\nПолучение {hl}Электро урона или Электро урона, который считается уроном соответствующей реакции Звёздного блеска{/hl} снижает накопленную им Храбрость или заставляет быстрее покинуть состояние Отваги.\nКроме того, похоже, воздействие реакции Звёздного блеска мешает ему пить горячие напитки..."
-   },
-   "icon": "enemies/wavebinder.png"
-  },
-  "emperor-of-fire-and-iron": {
-   "en": "Emperor of Fire and Iron",
-   "ru": "Император огня и железа",
-   "legend": false,
-   "res": {
-    "pyro": 60
-   },
-   "resStates": [
-    {
-     "label": {
-      "en": "Horns Intact",
-      "ru": "Horns Intact"
-     },
-     "res": {
-      "all": 70,
-      "diff": {
-       "pyro": 120
-      }
-     }
-    },
-    {
-     "label": {
-      "en": "Horns Intact (Spiral Abyss)",
-      "ru": "Horns Intact (Spiral Abyss)"
-     },
-     "res": {
-      "all": 90,
-      "diff": {
-       "pyro": 140
-      }
-     }
-    }
-   ],
-   "tip": {
-    "en": "An Armored Crablord that has survived for countless eons and surpassed almost all other Fontemer Aberrants. The {hl}twin molten horns{/hl} located high up on its body are {hl}Pyro-aligned{/hl} organs that can unleash more vicious elemental attacks and grant it even stronger defensive capabilities. When the Armored Crablord unleashes certain attacks, its twin molten horns are {hl}closer to the ground{/hl}. This provides for a great opportunity to use {hl}Elemental Reactions{/hl} to remove the Pyro element within.",
-    "ru": "За бесчисленные годы этот Король бронекрабов разросся до невероятных размеров, превзойдя всех инородов Фонтмера. {hl}Двойной рог{/hl} на вершине его панциря - орган {hl}Пиро{/hl}, позволяющий ему совершать свирепые элементальные атаки и предоставляющий надёжную защиту. Когда Король бронекрабов выполняет некоторые атаки, его Двойной рог оказывается {hl}ближе к земле{/hl}. Это отличная возможность, чтобы {hl}элементальными реакциями{/hl} лишить его Пиро."
-   },
-   "icon": "enemies/emperor-of-fire-and-iron.png"
-  },
-  "radiant-moongecko": {
-   "en": "Radiant Moongecko",
-   "ru": "Лучезарный лунный геккон",
-   "legend": false,
-   "res": {
-    "geo": 70
-   },
-   "resStates": [
-    {
-     "label": {
-      "en": "Dull Carapace",
-      "ru": "Dull Carapace"
-     },
-     "res": {
-      "all": 10,
-      "diff": {
-       "geo": 70
-      }
-     }
-    }
-   ],
-   "tip": {
-    "en": "A highly unique species among Radiant creatures, it can trap its enemies in a Radiant Cocoon during combat. Quickly {hl}heal your HP to its maximum{/hl} to escape from a Radiant Cocoon. Doing so will also reduce its Geo RES.\nWhen it prepares to unleash Voidstep Reverberation, {hl}destroy the Moonstone Anchor it leaves behind{/hl} to terminate the preparation of this Skill and deal massive DMG to it.",
-    "ru": "Особенный вид лучезарных зверей. В бою способен захватывать врагов в сияющий кокон. Быстро {hl}восстановите ваше HP лечением до максимума{/hl}, чтобы вырваться из сияющего кокона и тем самым понизить его Гео сопротивление.\nКогда он готовится применить Шаг в пустоту, {hl}уничтожьте оставленный им якорный лунный камень{/hl}, чтобы прервать подготовку навыка и нанести значительный урон."
-   },
-   "icon": "enemies/radiant-moongecko.png"
   }
  }
 }
